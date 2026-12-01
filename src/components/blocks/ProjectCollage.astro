@@ -22,7 +22,7 @@ const { projects, typeLabels, heading } = Astro.props;
           project={project}
           typeLabel={typeLabels[project.data.type]}
           heading={heading}
-          eager={i < 2}
+          eager={i === 0}
         />
       </li>
     ))}

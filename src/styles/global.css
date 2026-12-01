@@ -7,3 +7,4 @@
 @import url('./base.css') layer(global);
 @import url('./compositions.css') layer(compositions);
 @import url('./utilities.css') layer(utilities);
+@import url('../generated/images.css');

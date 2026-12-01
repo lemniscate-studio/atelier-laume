@@ -28,4 +28,6 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
   server: { headers },
+  // Une seule feuille pour tout le site (≈ 8 Ko gz) : une requête bloquante, mise en cache entre les pages.
+  vite: { build: { cssCodeSplit: false } },
 });
