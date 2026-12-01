@@ -21,6 +21,8 @@ const jobs = await getCollection('jobs', (j) => j.data.open);
         src={page.images.side.src}
         usage="feature"
         alt={page.images.side.alt}
+        loading="eager"
+        fetchpriority="high"
       />
     </div>
     <div class="join__wide">
