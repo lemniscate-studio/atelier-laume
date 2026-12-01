@@ -1,11 +1,11 @@
 .wrapper {
   margin-inline: auto;
   padding-inline: var(--gutter);
-  max-inline-size: var(--wrapper-max);
+  max-inline-size: var(--grid-max-width);
 }
 
 .region {
-  padding-block: var(--region-space, var(--space-m-2xl));
+  padding-block: var(--region-space, var(--space-s-3xl));
 }
 
 .flow > * + * {

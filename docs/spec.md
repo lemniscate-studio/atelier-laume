@@ -313,19 +313,19 @@ Total ≤ 12 Ko gz par page. Le menu mobile n'utilise **aucun JS** : élément `
 ### 8.4 Architecture CSS (CUBE + Utopia)
 
 - Couches : `@layer reset, tokens, global, compositions, utilities, blocks, exceptions;`
-- **Configuration Utopia** : à arrêter en P0 avec les maquettes du studio (T-P0-01) et à consigner ici. Point de départ proposé :
+- **Configuration Utopia** : arrêtée en P0 (T-P0-01), [calculateur](https://utopia.fyi/type/calculator?c=366,18,1.2,1480,20,1.25,5,2,&s=0.75|0.5|0.25,1.5|2|3|4|6|8,s-l|s-3xl&g=s,l,2xl,12) :
 
 | Paramètre | Valeur proposée |
 |---|---|
-| Viewport min / max | 360 px / 1440 px |
-| Base min / max | 17 px / 20 px |
-| Ratio min / max | 1,2 / 1,333 |
-| Pas | `--step--2` à `--step-6` (les grands pas portent les titres d'affirmation) |
-| Espaces | `3xs`–`3xl`, paires d'un pas, paires `s-l`, `m-2xl` (sections) |
-| Grille | 12 colonnes, gouttière `--space-s-l` |
+| Viewport min / max | 366 px / 1480 px |
+| Base min / max | 18 px / 20 px |
+| Ratio min / max | 1,2 / 1,25 |
+| Pas | `--step--2` à `--step-5` (les grands pas portent les titres d'affirmation) |
+| Espaces | `3xs`–`4xl`, paires d'un pas, paires `s-l` (gouttière), `s-3xl` (sections) |
+| Grille | 12 colonnes, gouttière `--space-s-l`, largeur max 92,5 rem (1480 px) |
 
 - Chaque pas est vérifié pour WCAG 1.4.4 (max ≤ 2,5 × min) et le résultat noté ici en P0.
-  - Résultat avec la configuration proposée (`src/styles/tokens.css`) : rapport max/min de 0,95 (`--step--2`) à 2,21 (`--step-6`), tous ≤ 2,5. À recalculer si la configuration change en T-P0-01.
+  - Résultat (`src/styles/tokens.css`) : rapport max/min de 1,02 (`--step--2`) à 1,36 (`--step-5`), tous ≤ 2,5 (A11Y-001).
 - Compositions : `.wrapper`, `.region`, `.flow`, `.cluster`, `.repel`, `.grid`, `.switcher`, `.frame` (ratios d'image).
 - Utilitaires : couleur et fond par jeton, pas de type, `.visually-hidden`, `.flow-space-*`.
 - Blocs : styles scopés d'Astro dans la couche `blocks` ; variantes et états par `data-*` et attributs ARIA.
@@ -334,7 +334,7 @@ Total ≤ 12 Ko gz par page. Le menu mobile n'utilise **aucun JS** : élément `
 
 ### 8.5 Contrastes (à valider sur les maquettes, T-P0-02)
 
-Palette provisoire de `tokens.css`, en attendant les maquettes : encre `#1f1a16` / papier `#f5f1ea` 15,3:1 ; texte secondaire `#5c5249` / papier 6,8:1 ; papier / brun `#4a3426` 10,3:1 ; texte secondaire `#d9cbbb` / brun 7,3:1 ; focus = couleur du texte de chaque thème (≥ 10:1).
+Palette de marque (`tokens.css`) : brun `#421C14`, ombre 50 `#210E0A`, ombre 90 `#070302`, neutre clair `#FCFCFC`. Thème clair : texte `#070302` / `#FCFCFC` 20,0:1, texte secondaire et focus `#421C14` / `#FCFCFC` 14,5:1. Thème brun : texte, texte secondaire et focus `#FCFCFC` / `#421C14` 14,5:1 (pas de teinte secondaire dans la palette). Les trois teintes sombres entre elles plafonnent à 1,4:1 : jamais de texte sombre sur fond sombre. Reste à mesurer : texte sur image (voile).
 
 | Paire | Exigence |
 |---|---|
@@ -474,7 +474,7 @@ Polices : 1 famille, ≤ 2 fichiers WOFF2, ≤ 60 Ko au total. Lighthouse 100 es
 
 - HTML depuis le cache du CDN.
 - Image LCP : composant `ResponsiveImage` en usage `hero` (`<picture>` AVIF puis WebP, largeurs 480–2400, `sizes` de la configuration), `loading="eager"`, `fetchpriority="high"`, dimensions déclarées ; aucune animation sur l'élément LCP.
-- Pages dont le LCP est un texte : police préchargée avec repli à métriques ajustées (Fonts API d'Astro) **[vérifier la forme de configuration en Astro 7]**.
+- Pages dont le LCP est un texte : Cabinet Grotesk variable (`src/assets/fonts/`, 1 fichier WOFF2, 41 Ko) préchargée, déclarée dans `src/styles/fonts.css` avec un repli Arial à métriques ajustées (valeurs calculées par la Fonts API d'Astro 7). Le composant `<Font>` n'est pas utilisé : il injecte un `<style>` en ligne interdit par la CSP `style-src 'self'`.
 - `motion.ts` chargé après le LCP.
 
 ### 11.3 Images : script Sharp au build (ADR-007)

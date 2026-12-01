@@ -4,6 +4,7 @@
  * JSON-LD et en-tête/pied complets en T-P3-01 et T-P3-02.
  */
 import '@/styles/global.css';
+import fontUrl from '@/assets/fonts/CabinetGrotesk-Variable.woff2?url';
 import '@/generated/images.css';
 import manifest from '@/generated/images.json';
 import type { Manifest } from '../../scripts/images/config.ts';
@@ -48,6 +49,7 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image:width" content={String(og.width)} />
     <meta property="og:image:height" content={String(og.height)} />
     <meta property="og:image:alt" content={ogImageAlt} />
+    <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>

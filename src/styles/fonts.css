@@ -1,0 +1,21 @@
+/*
+ * Cabinet Grotesk variable, auto-hébergée (FE-001). Feuille externe plutôt que la `<Font>` d'Astro,
+ * qui injecte un `<style>` en ligne interdit par la CSP `style-src 'self'` (spec §9.2).
+ * Métriques de repli : valeurs calculées par la Fonts API d'Astro 7 pour Arial.
+ */
+@font-face {
+  font-family: 'Cabinet Grotesk';
+  src: url('../assets/fonts/CabinetGrotesk-Variable.woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Cabinet Grotesk fallback';
+  src: local('Arial');
+  size-adjust: 102.0635%;
+  ascent-override: 85.241%;
+  descent-override: 27.4339%;
+  line-gap-override: 8.818%;
+}
