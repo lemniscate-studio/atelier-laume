@@ -18,41 +18,59 @@ export interface Usage {
 const KB = 1024;
 
 export const USAGES = {
+  /** Plein écran paysage : ouverture de fiche, agence. */
   hero: {
     ratio: 3 / 2,
-    widths: [480, 720, 960, 1440, 1920, 2400],
+    widths: [720, 960, 1440, 1920, 2400],
     formats: { avif: 50, webp: 75 },
     sizes: '100vw',
     minOriginalWidth: 2400,
     budget: { width: 720, format: 'avif', maxBytes: 100 * KB },
   },
-  card: {
-    ratio: 4 / 5,
+  /** Variante portrait des images plein cadre (`<source media="(orientation: portrait)">`). */
+  tall: {
+    ratio: 1 / 2,
     widths: [360, 540, 720, 1080],
+    formats: { avif: 42, webp: 72 },
+    sizes: '100vw',
+    budget: { width: 720, format: 'avif', maxBytes: 100 * KB },
+  },
+  /** Cartes du collage : ratio de l'original, cadré en CSS selon l'emplacement. */
+  card: {
+    ratio: null,
+    widths: [360, 540, 720, 1080, 1440],
     formats: { avif: 50, webp: 75 },
-    sizes: '(min-width: 60em) 33vw, (min-width: 40em) 50vw, 100vw',
+    sizes: '(min-width: 48em) 60vw, 100vw',
     budget: { width: 540, format: 'avif', maxBytes: 45 * KB },
   },
   tile: {
-    ratio: 4 / 5,
+    ratio: 1,
     widths: [480, 720, 960, 1440],
     formats: { avif: 50, webp: 75 },
-    sizes: '(min-width: 40em) 50vw, 100vw',
+    sizes: '(min-width: 48em) 50vw, 100vw',
     budget: { width: 720, format: 'avif', maxBytes: 80 * KB },
+  },
+  /** Images d'accompagnement (approche, recrutement, fiche) : ratio de l'original. */
+  feature: {
+    ratio: null,
+    widths: [480, 720, 1080, 1600, 2000],
+    formats: { avif: 55, webp: 78 },
+    sizes: '(min-width: 48em) 75vw, 100vw',
+    budget: { width: 1080, format: 'avif', maxBytes: 150 * KB },
   },
   gallery: {
     ratio: null,
     widths: [480, 720, 1080, 1600, 2000],
     formats: { avif: 55, webp: 78 },
-    sizes: '(min-width: 60em) 80vw, 100vw',
+    sizes: '(min-width: 48em) 80vw, 100vw',
     budget: { width: 1080, format: 'avif', maxBytes: 150 * KB },
   },
   portrait: {
-    ratio: 4 / 5,
-    widths: [240, 360, 540, 720],
+    ratio: 551 / 510,
+    widths: [360, 540, 720, 1080],
     formats: { avif: 55, webp: 78 },
-    sizes: '(min-width: 60em) 25vw, 50vw',
-    budget: { width: 360, format: 'avif', maxBytes: 30 * KB },
+    sizes: '(min-width: 48em) 50vw, 100vw',
+    budget: { width: 540, format: 'avif', maxBytes: 50 * KB },
   },
   og: {
     ratio: 1200 / 630,
@@ -74,7 +92,8 @@ export const CACHE_DIR = 'node_modules/.cache/images';
 
 /** Forme du manifeste lu par `ResponsiveImage` : manifeste[src][usage]. */
 export interface ManifestEntry {
-  key: string; // `<id>-<usage>`, cible de la couleur d'attente dans images.css
+  key: string; // `<id>-<usage>`, cible de la couleur d'attente et du cadrage dans images.css
+  position: string; // point focal en `object-position`, pour les cadrages faits en CSS
   width: number; // dimensions de la plus grande variante produite
   height: number;
   color: string; // couleur dominante, fond d'attente

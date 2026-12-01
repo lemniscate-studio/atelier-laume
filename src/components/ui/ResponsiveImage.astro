@@ -1,30 +1,74 @@
 ---
 /**
  * Seule façon d'afficher un visuel (ADR-007) : lit le manifeste produit par le script Sharp.
- * Usage `og` exclu : il ne sert qu'aux métadonnées.
+ * `tall` ajoute la variante portrait (usage `tall`) pour les écrans en orientation portrait.
+ * Le cadrage final se fait en CSS (`object-fit: cover`), centré sur le point focal (images.css).
  */
 import manifest from '@/generated/images.json';
 import { USAGES, type Manifest, type UsageName } from '../../../scripts/images/config.ts';
 
 interface Props {
   src: string;
-  usage: Exclude<UsageName, 'og'>;
+  usage: Exclude<UsageName, 'og' | 'tall'>;
   alt: string;
-  loading?: 'lazy' | 'eager';
-  fetchpriority?: 'high' | 'auto';
-  class?: string;
+  tall?: boolean | undefined;
+  loading?: 'lazy' | 'eager' | undefined;
+  fetchpriority?: 'high' | 'auto' | undefined;
+  class?: string | undefined;
 }
 
-const { src, usage, alt, loading = 'lazy', fetchpriority, class: className } = Astro.props;
-const entry = (manifest as Manifest)[src]?.[usage];
-if (!entry)
-  throw new Error(`Image absente du manifeste : ${src} (${usage}). Lancer npm run images.`);
-const { sizes } = USAGES[usage];
+const {
+  src,
+  usage,
+  alt,
+  tall = false,
+  loading = 'lazy',
+  fetchpriority,
+  class: className,
+  ...rest
+} = Astro.props as Props & Record<string, unknown>;
+// Transmet l'attribut de portée d'Astro (`data-astro-cid-*`) : les styles du parent atteignent `picture` et `img`.
+const scope = Object.fromEntries(
+  Object.entries(rest).filter(([k]) => k.startsWith('data-astro-cid')),
+);
+const entries = (manifest as Manifest)[src];
+const entry = entries?.[usage];
+const tallEntry = tall ? entries?.tall : undefined;
+if (!entry || (tall && !tallEntry)) {
+  throw new Error(
+    `Image absente du manifeste : ${src} (${usage}${tall ? ' + tall' : ''}). Lancer npm run images.`,
+  );
+}
+const portrait = '(orientation: portrait)';
 ---
 
-<picture class={className}>
-  {entry.srcset.avif && <source type="image/avif" srcset={entry.srcset.avif} sizes={sizes} />}
-  {entry.srcset.webp && <source type="image/webp" srcset={entry.srcset.webp} sizes={sizes} />}
+<picture class={className} {...scope}>
+  {tallEntry?.srcset.avif && (
+    <source
+      type="image/avif"
+      media={portrait}
+      srcset={tallEntry.srcset.avif}
+      sizes={USAGES.tall.sizes}
+      width={tallEntry.width}
+      height={tallEntry.height}
+    />
+  )}
+  {tallEntry?.srcset.webp && (
+    <source
+      type="image/webp"
+      media={portrait}
+      srcset={tallEntry.srcset.webp}
+      sizes={USAGES.tall.sizes}
+      width={tallEntry.width}
+      height={tallEntry.height}
+    />
+  )}
+  {entry.srcset.avif && (
+    <source type="image/avif" srcset={entry.srcset.avif} sizes={USAGES[usage].sizes} />
+  )}
+  {entry.srcset.webp && (
+    <source type="image/webp" srcset={entry.srcset.webp} sizes={USAGES[usage].sizes} />
+  )}
   <img
     src={entry.fallback}
     alt={alt}
@@ -32,7 +76,8 @@ const { sizes } = USAGES[usage];
     height={entry.height}
     loading={loading}
     fetchpriority={fetchpriority}
-    decoding="async"
+    decoding={loading === 'eager' ? 'auto' : 'async'}
     data-image={entry.key}
+    {...scope}
   />
 </picture>

@@ -23,6 +23,8 @@ Dans un vrai projet, les variantes d'images seraient produites par le CMS à l'u
 - Premier build plus long (≈ 37 originaux × 5 usages au plus) ; les suivants ne retraitent que les changements.
 - Migration vers Payload : la même configuration d'usages devient les tailles d'images de la collection `media` ; les composants ne changent pas s'ils lisent un manifeste de même forme.
 
+- Révision (maquettes, 1er décembre 2026) : les emplacements du collage et des images plein cadre ont des ratios variables. Le script fournit l'original redimensionné (ou un ratio de base) et une variante portrait `tall` (1:2) servie par `<source media="(orientation: portrait)">` ; le cadrage final se fait en CSS autour du point focal, publié dans `src/generated/images.css` (pas d'attribut `style`, CSP).
+
 ## Alternatives écartées
 
 - **`astro:assets` (`<Picture>`) seul** : recadrage au ratio possible, mais sans point focal par image ni contrôle fin des noms, du cache et des budgets par usage.

@@ -9,7 +9,14 @@ import { existsSync } from 'node:fs';
 import { basename, join } from 'node:path';
 import sharp from 'sharp';
 import { parse } from 'yaml';
-import { projectSchema, siteSchema, teamMemberSchema } from '../../src/lib/schemas.ts';
+import {
+  agencySchema,
+  homeSchema,
+  joinUsSchema,
+  projectSchema,
+  siteSchema,
+  teamMemberSchema,
+} from '../../src/lib/schemas.ts';
 import { cropWindow } from './crop.ts';
 import {
   CACHE_DIR,
@@ -34,13 +41,17 @@ interface Job {
 }
 
 const CONTENT = 'src/content';
+/** À incrémenter quand la forme d'une entrée du manifeste change : invalide le cache. */
+const MANIFEST_VERSION = 2;
 const EXT: Record<Format, string> = { avif: 'avif', webp: 'webp', jpeg: 'jpg' };
+
+const readYaml = async (file: string): Promise<unknown> => parse(await readFile(file, 'utf8'));
 
 /** Recense chaque couple (original, usage) déclaré dans le contenu. */
 async function collectJobs(): Promise<Job[]> {
   const jobs: Job[] = [];
-  const add = (src: string, usages: UsageName[], focus: Focus, from: string) =>
-    usages.forEach((usage) => jobs.push({ src, usage, focus, from }));
+  const add = (img: { src: string; focus?: Focus }, usages: UsageName[], from: string) =>
+    usages.forEach((usage) => jobs.push({ src: img.src, usage, focus: img.focus, from }));
 
   const projectsDir = join(CONTENT, 'projects');
   for (const file of existsSync(projectsDir) ? await readdir(projectsDir) : []) {
@@ -48,21 +59,31 @@ async function collectJobs(): Promise<Job[]> {
     const from = join(projectsDir, file);
     const frontmatter = (await readFile(from, 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
     const p = projectSchema.parse(parse(frontmatter));
-    add(p.cover.src, ['hero', 'card', 'tile', 'og'], p.cover.focus, from);
-    for (const g of p.gallery ?? [])
-      if (g.kind === 'render') add(g.src, ['gallery'], g.focus, from);
+    add(p.cover, ['card', 'tall', 'og', ...(p.hasPage ? (['hero'] as const) : [])], from);
+    if (p.storyImage) add(p.storyImage, ['feature'], from);
+    for (const g of p.gallery ?? []) if (g.kind === 'render') add(g, ['gallery'], from);
   }
 
   const teamFile = join(CONTENT, 'team.yml');
-  for (const raw of (parse(await readFile(teamFile, 'utf8')) ?? []) as { id?: unknown }[]) {
+  for (const raw of ((await readYaml(teamFile)) ?? []) as { id?: unknown }[]) {
     const { id: _id, ...member } = raw;
-    const m = teamMemberSchema.parse(member);
-    add(m.portrait.src, ['portrait'], m.portrait.focus, teamFile);
+    add(teamMemberSchema.parse(member).portrait, ['portrait'], teamFile);
   }
 
-  const siteFile = join(CONTENT, 'pages/site.yml');
-  const site = siteSchema.parse(parse(await readFile(siteFile, 'utf8')));
-  add(site.ogImage.src, ['og'], site.ogImage.focus, siteFile);
+  const page = async <T>(name: string, schema: { parse: (v: unknown) => T }) => {
+    const from = join(CONTENT, `pages/${name}.yml`);
+    return { from, data: schema.parse(await readYaml(from)) };
+  };
+  const site = await page('site', siteSchema);
+  add(site.data.ogImage, ['og'], site.from);
+  const home = await page('home', homeSchema);
+  for (const item of home.data.approach.items) add(item.image, ['feature', 'tall'], home.from);
+  for (const tile of home.data.tiles) add(tile.image, ['tile'], home.from);
+  const agency = await page('agency', agencySchema);
+  add(agency.data.image, ['hero', 'tall'], agency.from);
+  const joinUs = await page('joinUs', joinUsSchema);
+  add(joinUs.data.images.side, ['feature'], joinUs.from);
+  add(joinUs.data.images.wide, ['feature', 'tall'], joinUs.from);
 
   return jobs;
 }
@@ -83,7 +104,7 @@ async function processJob({
   const config = USAGES[usage];
   const hash = createHash('sha256')
     .update(original)
-    .update(JSON.stringify({ usage, config, focus }))
+    .update(JSON.stringify({ usage, config, focus, v: MANIFEST_VERSION }))
     .digest('hex')
     .slice(0, 8);
   const id = src.replace(/\.[^.]+$/, '').replaceAll('/', '-');
@@ -140,6 +161,7 @@ async function processJob({
   const fallbackWidth = widths[Math.floor((widths.length - 1) / 2)];
   const entry: ManifestEntry = {
     key: `${id}-${usage}`,
+    position: `${Math.round((focus?.[0] ?? 0.5) * 100)}% ${Math.round((focus?.[1] ?? 0.5) * 100)}%`,
     ...largest,
     color: toHex(dominant),
     fallback: `${PUBLIC_URL}/${id}-${usage}-${fallbackWidth}.${hash}.${EXT[fallbackFormat]}`,
@@ -181,10 +203,12 @@ async function main() {
 
   for (const f of await readdir(PUBLIC_DIR)) if (!keep.has(f)) await rm(join(PUBLIC_DIR, f));
   await writeFile(MANIFEST_PATH, `${JSON.stringify(manifest, null, 2)}\n`);
-  // Couleur d'attente en feuille externe : un attribut `style` violerait la CSP (spec §9.2).
+  // Couleur d'attente et cadrage en feuille externe : un attribut `style` violerait la CSP (spec §9.2).
   const rules = Object.values(manifest)
     .flatMap((usages) => Object.values(usages))
-    .map((e) => `[data-image='${e.key}']{background-color:${e.color}}`);
+    .map(
+      (e) => `[data-image='${e.key}']{background-color:${e.color};object-position:${e.position}}`,
+    );
   await writeFile(STYLES_PATH, `@layer blocks{${rules.join('')}}\n`);
   console.log(
     `images : ${jobs.length} usage(s), ${keep.size} fichier(s) dans ${PUBLIC_DIR}, manifeste ${basename(MANIFEST_PATH)}`,
