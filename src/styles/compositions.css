@@ -1,0 +1,56 @@
+.wrapper {
+  margin-inline: auto;
+  padding-inline: var(--gutter);
+  max-inline-size: var(--wrapper-max);
+}
+
+.region {
+  padding-block: var(--region-space, var(--space-m-2xl));
+}
+
+.flow > * + * {
+  margin-block-start: var(--flow-space, 1em);
+}
+
+.cluster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+  align-items: var(--cluster-align, center);
+}
+
+.repel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+  align-items: center;
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  gap: var(--gutter);
+  grid-template-columns: repeat(auto-fill, minmax(min(var(--grid-min, 16rem), 100%), 1fr));
+}
+
+.switcher {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gutter);
+}
+
+.switcher > * {
+  flex-grow: 1;
+  flex-basis: calc((var(--switcher-threshold, 40rem) - 100%) * 999);
+}
+
+.frame {
+  aspect-ratio: var(--frame-ratio, 3 / 2);
+  overflow: hidden;
+}
+
+.frame > :is(img, picture, picture > img) {
+  inline-size: 100%;
+  block-size: 100%;
+  object-fit: cover;
+}

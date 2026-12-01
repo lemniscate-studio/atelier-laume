@@ -325,6 +325,7 @@ Total ≤ 12 Ko gz par page. Le menu mobile n'utilise **aucun JS** : élément `
 | Grille | 12 colonnes, gouttière `--space-s-l` |
 
 - Chaque pas est vérifié pour WCAG 1.4.4 (max ≤ 2,5 × min) et le résultat noté ici en P0.
+  - Résultat avec la configuration proposée (`src/styles/tokens.css`) : rapport max/min de 0,95 (`--step--2`) à 2,21 (`--step-6`), tous ≤ 2,5. À recalculer si la configuration change en T-P0-01.
 - Compositions : `.wrapper`, `.region`, `.flow`, `.cluster`, `.repel`, `.grid`, `.switcher`, `.frame` (ratios d'image).
 - Utilitaires : couleur et fond par jeton, pas de type, `.visually-hidden`, `.flow-space-*`.
 - Blocs : styles scopés d'Astro dans la couche `blocks` ; variantes et états par `data-*` et attributs ARIA.
@@ -332,6 +333,8 @@ Total ≤ 12 Ko gz par page. Le menu mobile n'utilise **aucun JS** : élément `
 - Navigateurs cibles : `> 0.5% in FR, last 2 versions, not dead`.
 
 ### 8.5 Contrastes (à valider sur les maquettes, T-P0-02)
+
+Palette provisoire de `tokens.css`, en attendant les maquettes : encre `#1f1a16` / papier `#f5f1ea` 15,3:1 ; texte secondaire `#5c5249` / papier 6,8:1 ; papier / brun `#4a3426` 10,3:1 ; texte secondaire `#d9cbbb` / brun 7,3:1 ; focus = couleur du texte de chaque thème (≥ 10:1).
 
 | Paire | Exigence |
 |---|---|

@@ -1,0 +1,71 @@
+/*
+ * Jetons Utopia — viewport 360→1440 px, base 17→20 px, ratio 1,2→1,333 (spec §8.4).
+ * Générés par le calculateur Utopia ; ne pas éditer à la main, recalculer.
+ * Palette provisoire en attente des maquettes (T-P0-02).
+ */
+:root {
+  --step--2: clamp(0.7035rem, 0.7493rem + -0.0509vi, 0.7378rem); /* 11.8→11.3 px, ×0.95 */
+  --step--1: clamp(0.8854rem, 0.868rem + 0.0775vi, 0.9377rem); /* 14.2→15.0 px, ×1.06 */
+  --step-0: clamp(1.0625rem, 1rem + 0.2778vi, 1.25rem); /* 17.0→20.0 px, ×1.18 */
+  --step-1: clamp(1.275rem, 1.1446rem + 0.5796vi, 1.6663rem); /* 20.4→26.7 px, ×1.31 */
+  --step-2: clamp(1.53rem, 1.2996rem + 1.0239vi, 2.2211rem); /* 24.5→35.5 px, ×1.45 */
+  --step-3: clamp(1.836rem, 1.4611rem + 1.6663vi, 2.9607rem); /* 29.4→47.4 px, ×1.61 */
+  --step-4: clamp(2.2032rem, 1.622rem + 2.5829vi, 3.9467rem); /* 35.3→63.1 px, ×1.79 */
+  --step-5: clamp(2.6438rem, 1.7715rem + 3.8771vi, 5.2609rem); /* 42.3→84.2 px, ×1.99 */
+  --step-6: clamp(3.1726rem, 1.8925rem + 5.6892vi, 7.0128rem); /* 50.8→112.2 px, ×2.21 */
+  --space-3xs: clamp(0.2656rem, 0.25rem + 0.0694vi, 0.3125rem);
+  --space-2xs: clamp(0.5313rem, 0.5rem + 0.1389vi, 0.625rem);
+  --space-xs: clamp(0.7969rem, 0.75rem + 0.2083vi, 0.9375rem);
+  --space-s: clamp(1.0625rem, 1rem + 0.2778vi, 1.25rem);
+  --space-m: clamp(1.5938rem, 1.5rem + 0.4167vi, 1.875rem);
+  --space-l: clamp(2.125rem, 2rem + 0.5556vi, 2.5rem);
+  --space-xl: clamp(3.1875rem, 3rem + 0.8333vi, 3.75rem);
+  --space-2xl: clamp(4.25rem, 4rem + 1.1111vi, 5rem);
+  --space-3xl: clamp(6.375rem, 6rem + 1.6667vi, 7.5rem);
+  --space-3xs-2xs: clamp(0.2656rem, 0.1458rem + 0.5324vi, 0.625rem);
+  --space-2xs-xs: clamp(0.5313rem, 0.3958rem + 0.6019vi, 0.9375rem);
+  --space-xs-s: clamp(0.7969rem, 0.6458rem + 0.6713vi, 1.25rem);
+  --space-s-m: clamp(1.0625rem, 0.7917rem + 1.2037vi, 1.875rem);
+  --space-m-l: clamp(1.5938rem, 1.2917rem + 1.3426vi, 2.5rem);
+  --space-l-xl: clamp(2.125rem, 1.5833rem + 2.4074vi, 3.75rem);
+  --space-xl-2xl: clamp(3.1875rem, 2.5833rem + 2.6852vi, 5rem);
+  --space-2xl-3xl: clamp(4.25rem, 3.1667rem + 4.8148vi, 7.5rem);
+  --space-s-l: clamp(1.0625rem, 0.5833rem + 2.1296vi, 2.5rem);
+  --space-m-2xl: clamp(1.5938rem, 0.4583rem + 5.0463vi, 5rem);
+
+  --gutter: var(--space-s-l);
+  --wrapper-max: 90rem;
+  --measure: 65ch;
+
+  --font-base: system-ui, sans-serif; /* Cabinet Grotesk branchée en T-P1-07 */
+  --leading-tight: 1.1;
+  --leading-base: 1.5;
+
+  --color-paper: #f5f1ea;
+  --color-ink: #1f1a16;
+  --color-ink-muted: #5c5249;
+  --color-earth: #4a3426;
+  --color-earth-muted: #d9cbbb;
+
+  --duration-base: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --focus-width: 3px;
+  --focus-offset: 3px;
+}
+
+/* Thèmes : chaque thème réaffecte les rôles, les blocs n'utilisent que les rôles. */
+:root,
+[data-theme='light'] {
+  --surface: var(--color-paper);
+  --text: var(--color-ink);
+  --text-muted: var(--color-ink-muted);
+  --focus: var(--color-ink);
+}
+
+[data-theme='earth'] {
+  --surface: var(--color-earth);
+  --text: var(--color-paper);
+  --text-muted: var(--color-earth-muted);
+  --focus: var(--color-paper);
+}

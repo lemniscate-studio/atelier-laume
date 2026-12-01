@@ -1,0 +1,64 @@
+html {
+  color-scheme: light;
+  scroll-padding-block-start: var(--space-2xl);
+}
+
+body {
+  background: var(--surface);
+  color: var(--text);
+  font-family: var(--font-base);
+  font-size: var(--step-0);
+  line-height: var(--leading-base);
+}
+
+[data-theme] {
+  background: var(--surface);
+  color: var(--text);
+}
+
+h1,
+h2,
+h3 {
+  line-height: var(--leading-tight);
+  text-wrap: balance;
+}
+
+h1 {
+  font-size: var(--step-5);
+}
+
+h2 {
+  font-size: var(--step-3);
+}
+
+h3 {
+  font-size: var(--step-1);
+}
+
+p,
+li,
+figcaption {
+  max-inline-size: var(--measure);
+  text-wrap: pretty;
+}
+
+a {
+  color: currentcolor;
+  text-decoration-thickness: 0.08em;
+  text-underline-offset: 0.2em;
+}
+
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus);
+  outline-offset: var(--focus-offset);
+}
+
+@view-transition {
+  navigation: auto;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  @view-transition {
+    navigation: none;
+  }
+}

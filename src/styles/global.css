@@ -1,0 +1,8 @@
+/* Point d'entrée : ordre des couches CUBE déclaré une seule fois (spec §8.4, FE-002). */
+@layer reset, tokens, global, compositions, utilities, blocks, exceptions;
+
+@import url('./reset.css') layer(reset);
+@import url('./tokens.css') layer(tokens);
+@import url('./base.css') layer(global);
+@import url('./compositions.css') layer(compositions);
+@import url('./utilities.css') layer(utilities);
