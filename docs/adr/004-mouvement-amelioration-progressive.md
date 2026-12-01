@@ -10,8 +10,8 @@ La direction artistique retenue (style monographie, image dominante) prévoit un
 
 | Effet | Technique | Coût |
 |---|---|---|
-| Défilement doux | **Lenis**, réglages prudents (pas d'inertie forte), désactivé sur les appareils tactiles si les tests le montrent gênant | ≈ 4–5 Ko gz **[vérifier]** |
-| Apparitions au défilement | IntersectionObserver qui pose une classe ; animation en CSS (`opacity`, `transform` seulement) | < 1 Ko |
+| Défilement doux | **Lenis 1.3.29** (version épinglée), `lerp` 0,12, molette et trackpad seulement (tactile natif), ancres laissées au navigateur (saut et focus natifs) | 6,1 Ko gz + chargeur ≈ 1,2 Ko |
+| Apparitions au défilement | attribut `data-reveal` ; IntersectionObserver qui pose `.is-revealed` ; fondu et montée en CSS (`opacity`, `translate`), `--duration-slow`, 120 ms d'écart entre éléments entrant ensemble ; rien d'animé de ce qui est déjà à l'écran au démarrage | < 1 Ko |
 | Transitions entre pages | View Transitions natives entre documents (`@view-transition { navigation: auto; }`), sans routeur client | 0 Ko |
 | Survol des images | léger zoom en CSS | 0 Ko |
 
@@ -31,3 +31,4 @@ Règles :
 - **GSAP + ScrollTrigger** : puissant, mais 35 Ko et plus pour des effets que CSS et IntersectionObserver couvrent ici.
 - **Routeur client d'Astro (`<ClientRouter />`)** : ajoute du JS et une gestion du focus à maintenir, alors que les View Transitions natives suffisent.
 - **Animations pilotées par le défilement en CSS seul (`animation-timeline: view()`)** : support encore inégal selon les navigateurs **[vérifier à date]** ; à reconsidérer plus tard pour supprimer l'IntersectionObserver.
+- **Option `anchors` de Lenis** : n'annule pas le saut natif (saut puis animation concurrente) ; le défilement natif des ancres garde aussi le déplacement du focus.

@@ -46,7 +46,7 @@ const { href, label, context } = Astro.props;
     .arrow-link__track {
       position: absolute;
       inset: 0;
-      transition: translate var(--duration-quick) var(--ease-out);
+      transition: translate var(--duration-base) var(--ease-out);
     }
 
     .arrow-link__icon,
@@ -55,9 +55,9 @@ const { href, label, context } = Astro.props;
       place-items: center;
       border: var(--border-thin) solid currentcolor;
       transition:
-        translate var(--duration-quick) var(--ease-out),
-        background-color var(--duration-quick) var(--ease-out),
-        color var(--duration-quick) var(--ease-out);
+        translate var(--duration-base) var(--ease-out),
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
     }
 
     .arrow-link__icon {

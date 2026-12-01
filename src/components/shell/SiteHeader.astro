@@ -34,9 +34,12 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       <span class="visually-hidden">{site.menu.open}</span>
     </button>
   </div>
-  <dialog id="menu" class="menu" aria-label={site.menu.label} closedby="any">
+  <dialog id="menu" class="menu" aria-label={site.menu.label} closedby="any" data-lenis-prevent>
     <button type="button" class="menu__close" commandfor="menu" command="close">
       {site.menu.close}
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M6 6l12 12M18 6 6 18" />
+      </svg>
     </button>
     <nav aria-label={site.menu.open}>
       <ul class="flow" role="list">
@@ -74,25 +77,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       inline-size: var(--space-3xl);
     }
 
-    /* Les liens restent espacés, mais leurs <li> se touchent (demi-gouttière de chaque côté) :
-       le pointeur ne quitte jamais la liste en passant d'un lien à l'autre. */
     .site-header__nav ul {
-      --gutter: 0;
-      --box-pad: var(--space-2xs);
-      --half-gap: calc(var(--space-m-l) / 2);
-
-      position: relative;
-      isolation: isolate;
-      margin-inline: calc(-1 * var(--half-gap));
-    }
-
-    .site-header__nav li {
-      padding-inline: calc(var(--half-gap) - var(--box-pad));
-    }
-
-    .site-header__nav a {
-      display: block;
-      padding: var(--space-3xs) var(--box-pad);
+      --gutter: var(--space-m-l);
     }
 
     .site-header a {
@@ -104,60 +90,33 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       font-weight: 500;
     }
 
-    .site-header a[aria-current='page'] {
-      text-decoration-color: currentcolor;
-    }
-
+    .site-header a[aria-current='page'],
     .menu a:hover {
       text-decoration-color: currentcolor;
     }
 
-    /* Sans JS : fond de marque sur le lien survolé. */
-    .site-header__nav li:is(:hover, :has(:focus-visible)) > a {
-      background: var(--color-brand);
-      color: var(--color-neutral-light);
+    /* Navigation : un trait fin se dessine sous le lien survolé, de gauche à droite, et repart
+       vers la droite à la sortie (bascule de transform-origin). Page courante : trait plein. */
+    .site-header__nav a {
+      position: relative;
+      text-decoration: none;
     }
 
-    /* Case de survol unique pilotée par nav-box.ts (translate + scale). Le texte passe en clair
-       sur le lien où se trouve la case (`data-boxed`), pas sur le <li> survolé : entre deux liens,
-       le texte et la case restent ensemble. Même durée, même courbe que le glissement. */
-    .has-box li > a {
-      transition:
-        color var(--duration-quick) var(--ease-out),
-        text-decoration-color var(--duration-quick) var(--ease-out);
-    }
-
-    .has-box li:is(:hover, :has(:focus-visible)) > a {
-      background: none;
-      color: var(--text-muted);
-    }
-
-    .has-box li > a[data-boxed] {
-      color: var(--color-neutral-light);
-    }
-
-    .has-box::before {
+    .site-header__nav a::after {
       content: '';
       position: absolute;
-      inset: 0;
-      z-index: -1;
-      background: var(--color-brand);
-      opacity: 0;
-      transform-origin: 0 0;
-      translate: var(--box-x) var(--box-y);
-      scale: var(--box-sx) var(--box-sy);
-
-      /* Cachée : apparaît et s'efface sur place (le script la pose avant de l'afficher). */
-      transition: opacity var(--duration-quick) var(--ease-out);
+      inset-inline: 0;
+      inset-block-end: calc(-1 * var(--space-3xs));
+      block-size: var(--border-thin);
+      background: currentcolor;
+      scale: 0 1;
+      transform-origin: right;
+      transition: scale var(--duration-base) var(--ease-out);
     }
 
-    /* Visible : position et largeur glissent ensemble, même durée, même courbe. */
-    .has-box[data-box]::before {
-      opacity: 1;
-      transition:
-        opacity var(--duration-quick) var(--ease-out),
-        translate var(--duration-quick) var(--ease-out),
-        scale var(--duration-quick) var(--ease-out);
+    .site-header__nav a:is(:hover, :focus-visible, [aria-current='page'])::after {
+      scale: 1;
+      transform-origin: left;
     }
 
     .site-header__toggle,
@@ -174,7 +133,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       cursor: pointer;
     }
 
-    .site-header__toggle svg {
+    .site-header__toggle svg,
+    .menu__close svg {
       inline-size: var(--space-m);
       fill: none;
       stroke: currentcolor;
@@ -209,6 +169,8 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     }
 
     .menu__close {
+      grid-auto-flow: column;
+      gap: var(--space-2xs);
       margin-inline-start: auto;
       padding-inline: var(--space-xs);
       font-size: var(--step-0);
@@ -227,7 +189,3 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     }
   }
 </style>
-
-<script>
-  import '@/scripts/nav-box';
-</script>

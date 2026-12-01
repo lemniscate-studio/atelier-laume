@@ -14,7 +14,7 @@ const { tiles } = Astro.props;
 
 <ul class="tiles" role="list">
   {tiles.map((tile) => (
-    <li>
+    <li data-reveal>
       <a class="tile" href={tile.href} data-theme="image">
         <ResponsiveImage class="tile__image" src={tile.image.src} usage="tile" alt="" />
         <span class="tile__body">

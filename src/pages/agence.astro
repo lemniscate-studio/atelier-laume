@@ -32,7 +32,7 @@ const team = (await getCollection('team')).sort(
       <h2 id="equipe">{agency.teamTitle}</h2>
       <ul class="agency__grid" role="list">
         {team.map(({ data }) => (
-          <li>
+          <li data-reveal>
             <figure>
               <ResponsiveImage
                 src={data.portrait.src}
@@ -62,6 +62,7 @@ const team = (await getCollection('team')).sort(
     }
 
     .agency__hero {
+      container: agency-hero / inline-size;
       display: grid;
       aspect-ratio: 3 / 2;
       overflow: hidden;
@@ -89,9 +90,15 @@ const team = (await getCollection('team')).sort(
       align-self: start;
       max-inline-size: 28ch;
       padding: var(--space-m-l);
-      font-size: var(--step-6);
+      font-size: var(--step-5);
       font-weight: 700;
       color: var(--text);
+    }
+
+    @container agency-hero (inline-size > 48rem) {
+      .agency__hero h1 {
+        font-size: var(--step-6);
+      }
     }
 
     #equipe {

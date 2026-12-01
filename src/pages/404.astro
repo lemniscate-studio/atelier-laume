@@ -7,7 +7,7 @@ import { getPage } from '@/lib/content';
 const { notFound } = await getPage('site');
 ---
 
-<BaseLayout title={notFound.title}>
+<BaseLayout title={notFound.title} motion={false}>
   <div class="wrapper not-found flow">
     <h1>{notFound.title}</h1>
     <p>{notFound.text}</p>

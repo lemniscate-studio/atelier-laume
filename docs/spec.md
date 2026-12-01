@@ -288,8 +288,7 @@ Aucun framework, aucune île React. Scripts Astro en modules différés.
 
 | Module | Pages | Rôle | Chargement | Budget gz | Sans JS |
 |---|---|---|---|---|---|
-| `motion.ts` | toutes sauf texte et 404 | défilement doux (Lenis), apparitions au défilement (IntersectionObserver + transitions CSS) | après le LCP ; **non chargé** si `prefers-reduced-motion: reduce` (import dynamique) | ≤ 8 Ko (Lenis compris) **[vérifier le poids de la version épinglée]** | défilement natif, contenu visible d'emblée |
-| `nav-box.ts` | toutes (en-tête) | case de survol unique qui glisse d'un lien de navigation à l'autre (`translate` + `scale`) | module différé | ≤ 0,5 Ko | fond gris sur le lien survolé, sans glissement |
+| `motion.ts` | toutes sauf texte et 404 | défilement doux (Lenis), apparitions au défilement (IntersectionObserver + transitions CSS) | après le LCP (chargement de la page puis inactivité) ; **non chargé** si `prefers-reduced-motion: reduce` (import dynamique) ; coupé sur les pages texte, contact et 404 (prop `motion` de `BaseLayout`) | ≤ 8 Ko (Lenis 1.3.29 épinglé : 6,1 Ko ; chargeur ≈ 1,2 Ko) | défilement natif, contenu visible d'emblée |
 | `study-dialog.ts` | contact, pied de page (toutes) | complément des *invoker commands* pour les navigateurs qui ne les gèrent pas | différé | ≤ 1 Ko | coordonnées en texte simple, aucun message (ADR-005) |
 
 Total ≤ 12 Ko gz par page. Le menu mobile n'utilise **aucun JS** : élément `<dialog>` ouvert par un bouton à *invoker command* (`commandfor`/`command="show-modal"`) **[vérifier le support Safari et Firefox à date ; sinon complément de 0,5 Ko dans `study-dialog.ts`, renommé `invokers.ts`]**, ou repli `<details>` si le support est insuffisant.
@@ -530,7 +529,7 @@ Ratios réservés (`aspect-ratio`, ou `width`/`height` du manifeste) sur toutes 
 
 - Préchargement des liens internes au survol (préchargement d'Astro, stratégie `hover`) ; pas de préchargement au viewport sur une liste d'images.
 - Transitions entre pages : **View Transitions natives entre documents** (`@view-transition { navigation: auto; }`) en amélioration progressive, sans le routeur client d'Astro (zéro JS) ; coupées sous reduced-motion (ADR-004).
-- Rythme du mouvement : une seule courbe (`--ease-out`, décélération longue sans rebond) et trois durées (`--duration-quick` 400 ms pour couleurs, soulignés et petits déplacements (flèche des liens d'appel, case de survol de la navigation), `--duration-base` 700 ms pour fondus et transitions de page, `--duration-slow` 1 200 ms pour les zooms d'image) ; aucune autre valeur dans les composants.
+- Rythme du mouvement : une seule courbe (`--ease-out`, décélération longue sans rebond) et trois durées : `--duration-quick` 400 ms pour les changements de couleur seuls (soulignés, filtres), `--duration-base` 700 ms pour tout déplacement et tout fondu (flèche des liens d'appel, trait de survol de la navigation, légendes, transitions de page) — les couleurs qui accompagnent un déplacement prennent sa durée —, `--duration-slow` 1 200 ms pour les images et les apparitions ; aucune autre valeur dans les composants. Défilement : Lenis (`lerp` 0,12) lisse le scroll à la molette et au trackpad ; tactile et ancres restent natifs. Apparitions (`data-reveal` : principes de l'approche, repères, tuiles, cartes de projet, portraits, galerie) : fondu et montée de `--space-m` à l'entrée dans l'écran, 120 ms d'écart entre éléments qui entrent ensemble ; ce qui est déjà à l'écran quand le script démarre (dont l'élément LCP) n'est pas animé.
 - Compatible bfcache : aucun gestionnaire `unload`.
 
 ### 11.5 Contrôle

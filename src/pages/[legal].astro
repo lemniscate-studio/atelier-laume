@@ -17,7 +17,7 @@ const updated = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 
 );
 ---
 
-<BaseLayout title={page.data.seo.title} description={page.data.seo.description}>
+<BaseLayout title={page.data.seo.title} description={page.data.seo.description} motion={false}>
   <article class="wrapper text-page flow">
     <h1>{page.data.title}</h1>
     <p class="text-page__warning">{page.data.warning}</p>

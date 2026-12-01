@@ -9,7 +9,7 @@ const page = await getPage('contact');
 const { contact } = await getPage('site');
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description}>
+<BaseLayout title={page.seo.title} description={page.seo.description} motion={false}>
   <div class="wrapper contact flow">
     <header class="flow contact__header">
       <h1>{page.h1}</h1>

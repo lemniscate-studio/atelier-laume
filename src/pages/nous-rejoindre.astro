@@ -9,7 +9,7 @@ const page = await getPage('joinUs');
 const jobs = await getCollection('jobs', (j) => j.data.open);
 ---
 
-<BaseLayout title={page.seo.title} description={page.seo.description}>
+<BaseLayout title={page.seo.title} description={page.seo.description} motion={false}>
   <div class="join">
     <div class="wrapper join__intro">
       <div class="flow">

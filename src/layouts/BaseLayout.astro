@@ -18,6 +18,8 @@ interface Props {
   /** chemin de l'original dont l'usage `og` sert d'image de partage */
   ogImage?: string | undefined;
   ogImageAlt?: string | undefined;
+  /** défilement doux (motion.ts) ; coupé sur les pages texte et la 404 (spec §8.4) */
+  motion?: boolean | undefined;
 }
 
 const site = await getPage('site');
@@ -26,6 +28,7 @@ const {
   description = site.seo.description,
   ogImage = site.ogImage.src,
   ogImageAlt = site.ogImageAlt,
+  motion = true,
 } = Astro.props;
 const og = (manifest as Manifest)[ogImage]?.og;
 if (!og) throw new Error(`Image Open Graph absente du manifeste : ${ogImage}`);
@@ -64,5 +67,6 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     </main>
     <SiteFooter />
     <StudyDialog dialog={site.studyDialog} />
+    {motion && <script src="../scripts/motion.ts"></script>}
   </body>
 </html>

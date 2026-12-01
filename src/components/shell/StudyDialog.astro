@@ -11,6 +11,7 @@ const { dialog } = Astro.props;
   class="study-dialog flow"
   aria-labelledby="study-dialog-title"
   closedby="any"
+  data-lenis-prevent
 >
   <h2 id="study-dialog-title" tabindex="-1">
     {dialog.title}
@@ -32,6 +33,7 @@ const { dialog } = Astro.props;
       --flow-space: var(--space-s);
 
       max-inline-size: min(36rem, 100% - 2 * var(--gutter));
+      margin: auto; /* centrage natif des dialogues modales, annulé par le reset */
       padding: var(--space-m-l);
       border: 0;
       background: var(--surface);

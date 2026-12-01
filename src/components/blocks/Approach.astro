@@ -13,7 +13,7 @@ const { title, items } = Astro.props;
   <h2 id="approche">{title}</h2>
   <ol class="approach__list" role="list">
     {items.map((item, i) => (
-      <li class="approach__item">
+      <li class="approach__item" data-reveal>
         <span class="approach__number" aria-hidden="true">
           {String(i + 1).padStart(2, '0')}
         </span>

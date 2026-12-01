@@ -8,7 +8,7 @@ const { figures } = Astro.props;
 
 <ul class="figures" role="list">
   {figures.map(({ value, label }) => (
-    <li data-theme="earth">
+    <li data-theme="earth" data-reveal>
       <span class="figures__value">{value}</span>
       <span class="figures__label">{label}</span>
     </li>

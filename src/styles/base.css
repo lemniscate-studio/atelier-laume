@@ -62,6 +62,34 @@ button {
   outline-offset: var(--focus-offset);
 }
 
+/* Apparitions au défilement (motion.ts, ADR-004). L'état caché n'existe que sous .js-motion,
+   posé par le script : sans JS ou sous « réduire les animations », tout est visible. Transition
+   seulement à l'apparition : la mise en état caché au démarrage est instantanée. */
+.js-motion [data-reveal].is-revealed {
+  transition:
+    opacity var(--duration-slow) var(--ease-out),
+    translate var(--duration-slow) var(--ease-out);
+}
+
+.js-motion [data-reveal]:not(.is-revealed) {
+  opacity: 0;
+  translate: 0 var(--space-m);
+}
+
+/* Lenis (motion.ts) : extrait utile de lenis/dist/lenis.css, sans seconde feuille. */
+html.lenis,
+html.lenis body {
+  block-size: auto;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
+}
+
+.lenis [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
 @view-transition {
   navigation: auto;
 }
