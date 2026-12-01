@@ -155,3 +155,10 @@ vite.config.ts.timestamp-*
 .nx/cache
 .nx/workspace-data
 .nx/migrate-runs
+
+# Atelier Laume — fichiers produits (ADR-007, tests)
+public/img/
+src/generated/
+.lighthouseci/
+test-results/
+playwright-report/

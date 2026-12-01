@@ -1,0 +1,6 @@
+dist/
+.astro/
+public/img/
+src/generated/
+docs/
+package-lock.json

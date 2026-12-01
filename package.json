@@ -1,0 +1,51 @@
+{
+  "name": "atelier-laume",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.11.0"
+  },
+  "scripts": {
+    "images": "tsx scripts/images/build-images.ts",
+    "dev": "astro dev",
+    "prebuild": "npm run images",
+    "build": "astro build",
+    "preview": "astro preview",
+    "check": "astro check && tsc --noEmit",
+    "lint": "eslint . && stylelint \"src/**/*.{css,astro}\" && html-validate \"dist/**/*.html\"",
+    "format": "prettier --write .",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "lhci": "lhci autorun",
+    "links": "lychee --offline --include-fragments --root-dir \"$PWD/dist\" \"dist/**/*.html\"",
+    "size": "node scripts/size.mjs"
+  },
+  "dependencies": {
+    "astro": "7.4.13"
+  },
+  "devDependencies": {
+    "@astrojs/check": "0.9.12",
+    "@axe-core/playwright": "4.14.1",
+    "@eslint/js": "10.0.1",
+    "@lhci/cli": "0.16.1",
+    "@playwright/test": "1.65.1",
+    "eslint": "10.16.0",
+    "eslint-plugin-astro": "3.2.2",
+    "globals": "17.14.0",
+    "html-validate": "11.23.0",
+    "postcss-html": "2.0.1",
+    "prettier": "3.10.1",
+    "prettier-plugin-astro": "1.1.2",
+    "sharp": "0.35.5",
+    "stylelint": "18.1.0",
+    "stylelint-config-standard": "41.1.0",
+    "tsx": "4.23.15",
+    "typescript": "6.0.3",
+    "typescript-eslint": "8.74.0",
+    "vitest": "5.1.2"
+  },
+  "allowScripts": {
+    "esbuild@0.28.2": true,
+    "sharp@0.35.5": true
+  }
+}
