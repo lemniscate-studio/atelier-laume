@@ -22,7 +22,16 @@ export default {
     'custom-property-empty-line-before': null,
   },
   overrides: [
-    { files: ['**/*.astro'], customSyntax: 'postcss-html', rules: noRawValues },
+    {
+      files: ['**/*.astro'],
+      customSyntax: 'postcss-html',
+      rules: {
+        ...noRawValues,
+        'selector-pseudo-class-no-unknown': [true, { ignorePseudoClasses: ['global'] }],
+        // Styles scopés : l'ordre de spécificité entre composants n'a pas de sens.
+        'no-descending-specificity': null,
+      },
+    },
     {
       files: ['src/styles/reset.css', 'src/styles/utilities.css'],
       rules: { 'declaration-no-important': null },

@@ -1,6 +1,6 @@
 /*
  * Cabinet Grotesk variable, auto-hébergée (FE-001). Feuille externe plutôt que la `<Font>` d'Astro,
- * qui injecte un `<style>` en ligne interdit par la CSP `style-src 'self'` (spec §9.2).
+ * qui injecte un `\3c style>` en ligne interdit par la CSP `style-src 'self'` (spec §9.2).
  * Métriques de repli : valeurs calculées par la Fonts API d'Astro 7 pour Arial.
  */
 @font-face {

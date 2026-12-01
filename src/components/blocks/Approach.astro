@@ -1,0 +1,98 @@
+---
+/** « Notre approche » : trois principes numérotés, chacun avec sa matière en image. */
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+
+interface Props {
+  title: string;
+  items: { text: string; image: { src: string; alt: string } }[];
+}
+const { title, items } = Astro.props;
+---
+
+<section class="approach" aria-labelledby="approche">
+  <h2 id="approche">{title}</h2>
+  <ol class="approach__list" role="list">
+    {items.map((item, i) => (
+      <li class="approach__item">
+        <span class="approach__number" aria-hidden="true">
+          {String(i + 1).padStart(2, '0')}
+        </span>
+        <p>{item.text}</p>
+        <ResponsiveImage
+          class="approach__image"
+          src={item.image.src}
+          usage="feature"
+          tall
+          alt={item.image.alt}
+        />
+      </li>
+    ))}
+  </ol>
+</section>
+
+<style>
+  @layer blocks {
+    .approach {
+      container: approach / inline-size;
+    }
+
+    .approach h2 {
+      font-size: var(--step-4);
+    }
+
+    .approach__list {
+      display: grid;
+      gap: var(--space-xl-2xl);
+      margin-block-start: var(--space-l-xl);
+      padding: 0;
+    }
+
+    .approach__item {
+      display: grid;
+      gap: var(--space-s);
+      grid-template-areas: 'number' 'text' 'image';
+    }
+
+    .approach__number {
+      grid-area: number;
+      font-size: var(--step-5);
+      line-height: 1;
+      color: var(--text-muted);
+    }
+
+    .approach__item p {
+      grid-area: text;
+    }
+
+    .approach__image {
+      grid-area: image;
+      aspect-ratio: 9 / 20;
+    }
+
+    .approach__image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    @container approach (inline-size > 48rem) {
+      .approach__item {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 3.5fr);
+        grid-template-areas: 'number image' 'text image';
+        column-gap: var(--space-2xs);
+      }
+
+      .approach__number {
+        font-size: calc(var(--step-5) * 2.6);
+      }
+
+      .approach__item p {
+        align-self: end;
+      }
+
+      .approach__image {
+        aspect-ratio: 11 / 7;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,141 @@
+---
+/** Pied de page (thème brun) : logo, réseaux, coordonnées inactives (ADR-005), navigation, mention d'étude. */
+import Logo from '@/assets/icons/logo.svg';
+import facebook from '@/assets/icons/facebook-circle.svg';
+import instagram from '@/assets/icons/instagram.svg';
+import linkedin from '@/assets/icons/linkedin-square.svg';
+import twitter from '@/assets/icons/twitter-x.svg';
+import StudyButton from './StudyButton.astro';
+import { getPage } from '@/lib/content';
+
+const site = await getPage('site');
+const icons = {
+  'facebook-circle': facebook,
+  instagram,
+  'twitter-x': twitter,
+  'linkedin-square': linkedin,
+};
+---
+
+<footer class="site-footer region" data-theme="earth">
+  <div class="wrapper flow">
+    <Logo class="site-footer__logo" aria-hidden="true" />
+    <ul class="site-footer__socials cluster" role="list" aria-label={site.footer.socials}>
+      {site.socials.map(({ label, icon }) => {
+        const Icon = icons[icon];
+        return (
+          <li>
+            <StudyButton label={label}>
+              <Icon aria-hidden="true" />
+            </StudyButton>
+          </li>
+        );
+      })}
+    </ul>
+    <div class="site-footer__columns">
+      <section aria-labelledby="footer-agency">
+        <h2 id="footer-agency">{site.footer.agency}</h2>
+        <ul role="list">
+          <li>{site.contact.address}</li>
+          <li>
+            <StudyButton>{site.contact.phone}</StudyButton>
+          </li>
+          <li>
+            <StudyButton>{site.contact.email}</StudyButton>
+          </li>
+          <li>{site.contact.hours}</li>
+        </ul>
+      </section>
+      <nav aria-labelledby="footer-nav">
+        <h2 id="footer-nav">{site.footer.navigation}</h2>
+        <ul role="list">
+          {site.nav.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+      <nav aria-labelledby="footer-legal">
+        <h2 id="footer-legal">{site.footer.legal}</h2>
+        <ul role="list">
+          {site.legalNav.map(({ label, href }) => (
+            <li>
+              <a href={href}>{label}</a>
+            </li>
+          ))}
+        </ul>
+      </nav>
+    </div>
+    <div class="site-footer__notice flow">
+      <p>{site.studyNotice}</p>
+      <p>{site.copyright}</p>
+    </div>
+  </div>
+</footer>
+
+<style>
+  @layer blocks {
+    .site-footer {
+      --flow-space: var(--space-m);
+
+      font-size: var(--step--1);
+      color: var(--text-muted);
+    }
+
+    .site-footer__logo {
+      inline-size: var(--space-3xl);
+    }
+
+    .site-footer__socials {
+      --gutter: var(--space-2xs);
+
+      padding: 0;
+    }
+
+    .site-footer__socials button {
+      display: grid;
+      place-items: center;
+      min-inline-size: var(--space-l);
+      min-block-size: var(--space-l);
+    }
+
+    .site-footer__socials svg {
+      inline-size: var(--space-s-m);
+    }
+
+    .site-footer__columns {
+      display: grid;
+      gap: var(--space-l) var(--gutter);
+      grid-template-columns: repeat(auto-fit, minmax(min(16rem, 100%), 1fr));
+      padding-block-start: var(--space-m);
+    }
+
+    .site-footer h2 {
+      margin-block-end: var(--space-xs);
+      font-size: var(--step--1);
+      font-weight: 500;
+      color: var(--text);
+    }
+
+    .site-footer__columns ul {
+      display: grid;
+      gap: var(--space-2xs);
+      padding: 0;
+    }
+
+    .site-footer a {
+      text-decoration: none;
+    }
+
+    .site-footer a:hover {
+      text-decoration: underline;
+    }
+
+    .site-footer__notice {
+      --flow-space: var(--space-s);
+
+      padding-block-start: var(--space-m);
+    }
+  }
+</style>

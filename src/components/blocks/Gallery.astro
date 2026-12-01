@@ -1,0 +1,107 @@
+---
+/**
+ * Galerie de fiche : `figure` + `figcaption` par image, crédit IA sous chaque rendu (FE-005).
+ * Rythme des maquettes : deux demi-largeurs, une pleine largeur, puis centrée / large en alternance.
+ */
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+
+type Item =
+  | { kind: 'render'; src: string; alt: string; caption: string }
+  | { kind: 'drawing'; src: string; alt: string; caption: string };
+
+interface Props {
+  items: Item[];
+  label: string;
+  aiCredit: string;
+}
+const { items, label, aiCredit } = Astro.props;
+const drawings = import.meta.glob<string>('/src/assets/drawings/*.svg', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+});
+---
+
+<section class="gallery" aria-label={label}>
+  <ul class="gallery__list" role="list">
+    {items.map((item) => (
+      <li>
+        <figure>
+          {item.kind === 'render' ? (
+            <ResponsiveImage src={item.src} usage="gallery" alt={item.alt} />
+          ) : (
+            <div
+              class="gallery__drawing"
+              role="img"
+              aria-label={item.alt}
+              set:html={drawings[`/src/assets/drawings/${item.src}`]}
+            />
+          )}
+          <figcaption>
+            {item.caption}
+            {item.kind === 'render' && <span class="gallery__credit"> · {aiCredit}</span>}
+          </figcaption>
+        </figure>
+      </li>
+    ))}
+  </ul>
+</section>
+
+<style>
+  @layer blocks {
+    .gallery {
+      container: gallery / inline-size;
+      padding-block: var(--space-xl) var(--space-xl-2xl);
+    }
+
+    .gallery__list {
+      display: grid;
+      gap: var(--space-l);
+      padding: 0;
+    }
+
+    .gallery__list > li {
+      padding-inline: var(--gutter);
+    }
+
+    .gallery figcaption {
+      margin-block-start: var(--space-3xs);
+      font-size: var(--step--2);
+      color: var(--text-muted);
+    }
+
+    .gallery img {
+      inline-size: 100%;
+    }
+
+    @container gallery (inline-size > 48rem) {
+      .gallery__list {
+        grid-template-columns: repeat(var(--grid-columns), 1fr);
+        column-gap: var(--gutter);
+        padding-inline: var(--gutter);
+      }
+
+      .gallery__list > li {
+        grid-column: 1 / -1;
+        padding-inline: 0;
+      }
+
+      .gallery__list > li:nth-child(1) {
+        grid-column: 1 / 7;
+      }
+
+      .gallery__list > li:nth-child(2) {
+        grid-column: 7 / 13;
+      }
+
+      /* Pleine largeur, hors gouttières. */
+      .gallery__list > li:nth-child(3) {
+        margin-inline: calc(var(--gutter) * -1);
+      }
+
+      .gallery__list > li:nth-child(2n + 4) {
+        grid-column: 4 / 10;
+      }
+    }
+  }
+</style>

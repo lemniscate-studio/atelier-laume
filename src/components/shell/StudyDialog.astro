@@ -1,0 +1,68 @@
+---
+/** Message du prototype (ADR-005) : un seul `<dialog>` partagé par toutes les coordonnées. */
+interface Props {
+  dialog: { title: string; text: string; cta: { label: string; href: string }; close: string };
+}
+const { dialog } = Astro.props;
+---
+
+<dialog
+  id="study-dialog"
+  class="study-dialog flow"
+  aria-labelledby="study-dialog-title"
+  closedby="any"
+>
+  <h2 id="study-dialog-title" tabindex="-1">
+    {dialog.title}
+  </h2>
+  <p>{dialog.text}</p>
+  <div class="cluster">
+    <a class="study-dialog__cta" href={dialog.cta.href}>
+      {dialog.cta.label}
+    </a>
+    <button type="button" class="study-dialog__close" commandfor="study-dialog" command="close">
+      {dialog.close}
+    </button>
+  </div>
+</dialog>
+
+<style>
+  @layer blocks {
+    .study-dialog {
+      --flow-space: var(--space-s);
+
+      max-inline-size: min(36rem, 100% - 2 * var(--gutter));
+      padding: var(--space-m-l);
+      border: 0;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .study-dialog::backdrop {
+      background: var(--color-overlay);
+    }
+
+    .study-dialog h2 {
+      font-size: var(--step-2);
+    }
+
+    .study-dialog :is(a, button) {
+      padding: var(--space-2xs) var(--space-s);
+      border: var(--border-thin) solid currentcolor;
+      background: none;
+      color: var(--text-muted);
+      font: inherit;
+      text-decoration: none;
+      cursor: pointer;
+    }
+
+    .study-dialog__cta {
+      background-color: var(--text-muted);
+      color: var(--surface);
+    }
+
+    .study-dialog__cta:is(a) {
+      color: var(--surface);
+    }
+  }
+</style>

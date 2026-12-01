@@ -24,6 +24,11 @@ svg {
   block-size: auto;
 }
 
+ul[role='list'],
+ol[role='list'] {
+  list-style: none;
+}
+
 input,
 button,
 textarea,

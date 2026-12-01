@@ -1,7 +1,7 @@
 ---
 /**
  * Coque de toutes les pages : head, SEO, Open Graph, `noindex` (ADR-003), lien d'évitement, landmarks.
- * JSON-LD et en-tête/pied complets en T-P3-01 et T-P3-02.
+ * JSON-LD en T-P3-01.
  */
 import '@/styles/global.css';
 import fontUrl from '@/assets/fonts/CabinetGrotesk-Variable.woff2?url';
@@ -9,13 +9,16 @@ import '@/generated/images.css';
 import manifest from '@/generated/images.json';
 import type { Manifest } from '../../scripts/images/config.ts';
 import { getPage } from '@/lib/content';
+import SiteHeader from '@/components/shell/SiteHeader.astro';
+import SiteFooter from '@/components/shell/SiteFooter.astro';
+import StudyDialog from '@/components/shell/StudyDialog.astro';
 
 interface Props {
-  title?: string;
-  description?: string;
+  title?: string | undefined;
+  description?: string | undefined;
   /** chemin de l'original dont l'usage `og` sert d'image de partage */
-  ogImage?: string;
-  ogImageAlt?: string;
+  ogImage?: string | undefined;
+  ogImageAlt?: string | undefined;
 }
 
 const site = await getPage('site');
@@ -53,17 +56,14 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="visually-hidden" href="#contenu">
+    <a class="skip-link" href="#contenu">
       {site.skipLink}
     </a>
+    <SiteHeader />
     <main id="contenu" tabindex="-1">
       <slot />
     </main>
-    <footer data-theme="earth" class="region">
-      <div class="wrapper flow">
-        <p>{site.studyNotice}</p>
-        <p class="step--1 text-muted">{site.copyright}</p>
-      </div>
-    </footer>
+    <SiteFooter />
+    <StudyDialog dialog={site.studyDialog} />
   </body>
 </html>

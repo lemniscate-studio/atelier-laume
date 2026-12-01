@@ -1,0 +1,46 @@
+---
+/** Repères chiffrés de l'accueil, sur fond brun. */
+interface Props {
+  figures: { value: string; label: string }[];
+}
+const { figures } = Astro.props;
+---
+
+<ul class="figures" role="list">
+  {figures.map(({ value, label }) => (
+    <li data-theme="earth">
+      <span class="figures__value">{value}</span>
+      <span class="figures__label">{label}</span>
+    </li>
+  ))}
+</ul>
+
+<style>
+  @layer blocks {
+    .figures {
+      display: grid;
+      gap: var(--space-xs-s);
+      grid-template-columns: repeat(auto-fit, minmax(min(17rem, 100%), 1fr));
+      padding: 0;
+    }
+
+    .figures li {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-xl);
+      min-block-size: calc(var(--space-3xl) * 2);
+      padding: var(--space-xs-s);
+    }
+
+    .figures__value {
+      font-size: var(--step-5);
+      line-height: 1;
+    }
+
+    .figures__label {
+      font-size: var(--step-1);
+      line-height: var(--leading-tight);
+    }
+  }
+</style>

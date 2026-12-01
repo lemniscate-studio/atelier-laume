@@ -1,0 +1,62 @@
+---
+/** Lien d'appel des maquettes : case flèche + case libellé. `context` complète le nom accessible. */
+import Arrow from '@/assets/icons/arrow-right.svg';
+
+interface Props {
+  href: string;
+  label: string;
+  context?: string | undefined;
+}
+const { href, label, context } = Astro.props;
+---
+
+<a class="arrow-link" href={href}>
+  <span class="arrow-link__icon">
+    <Arrow aria-hidden="true" />
+  </span>
+  <span class="arrow-link__label">
+    {label}
+    {context && <span class="visually-hidden"> {context}</span>}
+  </span>
+</a>
+
+<style>
+  @layer blocks {
+    .arrow-link {
+      display: inline-flex;
+      gap: var(--space-3xs);
+      color: var(--text-muted);
+      text-decoration: none;
+      font-size: var(--step--1);
+      min-block-size: var(--space-xl);
+    }
+
+    .arrow-link > span {
+      display: grid;
+      place-items: center;
+      border: var(--border-thin) solid currentcolor;
+      transition:
+        background-color var(--duration-base) var(--ease-out),
+        color var(--duration-base) var(--ease-out);
+    }
+
+    .arrow-link__icon {
+      aspect-ratio: 1;
+      inline-size: var(--space-xl);
+    }
+
+    .arrow-link__icon svg {
+      inline-size: var(--space-s);
+    }
+
+    .arrow-link__label {
+      padding-inline: var(--space-xs-s);
+    }
+
+    .arrow-link:hover > span,
+    .arrow-link:focus-visible > span {
+      background-color: var(--text-muted);
+      color: var(--surface);
+    }
+  }
+</style>

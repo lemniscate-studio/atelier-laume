@@ -1,0 +1,154 @@
+---
+// | `/projets/[slug]/` | `projects` où `hasPage: true` (2) | ProjectPage | image principale | `motion` | `getStaticPaths` ; fil d'Ariane |
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FactSheet from '@/components/blocks/FactSheet.astro';
+import Gallery from '@/components/blocks/Gallery.astro';
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+import { getPage } from '@/lib/content';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('projects', (p) => p.data.hasPage)).map((project) => ({
+    params: { slug: project.id },
+    props: { project },
+  }))) satisfies GetStaticPaths;
+
+const { project } = Astro.props;
+const { data } = project;
+const { Content } = await render(project);
+const labels = await getPage('projectsPage');
+const site = await getPage('site');
+---
+
+<BaseLayout
+  title={data.seo?.title ?? `${data.title}, ${data.commune} · ${site.name}`}
+  description={data.seo?.description ?? data.summary}
+  ogImage={data.cover.src}
+  ogImageAlt={data.coverAlt}
+>
+  <article class="project">
+    <header class="project__hero" data-theme="image">
+      <ResponsiveImage
+        class="project__hero-image"
+        src={data.cover.src}
+        usage="hero"
+        tall
+        alt={data.coverAlt}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <div class="project__hero-text wrapper">
+        <h1>{data.title}</h1>
+        <p>
+          {data.commune} ({data.department})
+        </p>
+        <p>{data.year}</p>
+      </div>
+    </header>
+
+    <div class="project__story">
+      {data.storyImage && (
+        <ResponsiveImage
+          class="project__story-image"
+          src={data.storyImage.src}
+          usage="feature"
+          alt={data.storyImage.alt}
+        />
+      )}
+      <div class="project__story-text flow">
+        {data.facts && <FactSheet title={data.title} project={data} labels={labels} />}
+        <div class="project__prose flow">
+          <Content />
+        </div>
+      </div>
+    </div>
+
+    {data.gallery && (
+      <Gallery items={data.gallery} label={labels.galleryLabel} aiCredit={labels.aiCredit} />
+    )}
+  </article>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .project__hero {
+      display: grid;
+      block-size: 100svh;
+      max-block-size: calc(var(--grid-max-width) * 0.65);
+      overflow: hidden;
+    }
+
+    .project__hero > * {
+      grid-area: 1 / 1;
+    }
+
+    .project__hero-image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .project__hero-text {
+      align-self: center;
+      inline-size: 100%;
+      background: linear-gradient(transparent, var(--color-overlay) 25% 75%, transparent);
+      padding-block: var(--space-l);
+      text-align: end;
+      color: var(--text);
+    }
+
+    .project__hero h1 {
+      font-size: var(--step-5);
+      font-weight: 800;
+      text-transform: uppercase;
+      overflow-wrap: anywhere;
+    }
+
+    .project__hero p {
+      max-inline-size: none;
+      margin-block-start: var(--space-2xs);
+      font-size: var(--step-1);
+    }
+
+    .project {
+      container: project / inline-size;
+    }
+
+    .project__story {
+      display: grid;
+    }
+
+    .project__story-image {
+      order: 1;
+    }
+
+    .project__story-image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .project__story-text {
+      --flow-space: var(--space-l);
+
+      padding: var(--space-m) var(--gutter);
+    }
+
+    .project__prose {
+      --flow-space: var(--space-s);
+
+      font-size: var(--step-2);
+    }
+
+    @container project (inline-size > 48rem) {
+      .project__story {
+        grid-template-columns: 1fr 1fr;
+      }
+
+      .project__story-image {
+        order: 0;
+      }
+    }
+  }
+</style>

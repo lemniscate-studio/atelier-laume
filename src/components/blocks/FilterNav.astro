@@ -1,0 +1,52 @@
+---
+/** Filtres de la liste des projets (ADR-006) : des liens, `aria-current` sur le filtre actif. */
+interface Props {
+  label: string;
+  filters: { label: string; href: string; count: number; current: boolean }[];
+  countLabel: string;
+}
+const { label, filters, countLabel } = Astro.props;
+---
+
+<nav class="filter-nav" aria-label={label}>
+  <ul class="cluster" role="list">
+    {filters.map((f) => (
+      <li>
+        <a href={f.href} aria-current={f.current ? 'page' : undefined}>
+          {f.label}
+          <span class="visually-hidden">
+            {' '}
+            ({f.count} {countLabel})
+          </span>
+        </a>
+      </li>
+    ))}
+  </ul>
+</nav>
+
+<style>
+  @layer blocks {
+    .filter-nav ul {
+      --gutter: var(--space-3xs);
+
+      padding: 0;
+    }
+
+    .filter-nav a {
+      display: grid;
+      place-items: center;
+      min-block-size: var(--space-xl);
+      padding-inline: var(--space-xs);
+      border: var(--border-thin) solid currentcolor;
+      color: var(--text-muted);
+      font-size: var(--step--1);
+      text-decoration: none;
+    }
+
+    .filter-nav a:hover,
+    .filter-nav a[aria-current='page'] {
+      background-color: var(--text-muted);
+      color: var(--surface);
+    }
+  }
+</style>

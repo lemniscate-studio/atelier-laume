@@ -1,0 +1,50 @@
+---
+// | `/mentions-legales/`, `/confidentialite/`, `/accessibilite/` | `legal` (Markdown) | TextPage | titre (texte) | — | avertissements de la copie en tête |
+import type { GetStaticPaths } from 'astro';
+import { getCollection, render } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+
+export const getStaticPaths = (async () =>
+  (await getCollection('legal')).map((page) => ({
+    params: { legal: page.id },
+    props: { page },
+  }))) satisfies GetStaticPaths;
+
+const { page } = Astro.props;
+const { Content } = await render(page);
+const updated = new Intl.DateTimeFormat('fr-FR', { dateStyle: 'long', timeZone: 'UTC' }).format(
+  page.data.updated,
+);
+---
+
+<BaseLayout title={page.data.seo.title} description={page.data.seo.description}>
+  <article class="wrapper text-page flow">
+    <h1>{page.data.title}</h1>
+    <p class="text-page__warning">{page.data.warning}</p>
+    <p class="text-page__date">
+      <time datetime={page.data.updated.toISOString().slice(0, 10)}>{updated}</time>
+    </p>
+    <div class="flow">
+      <Content />
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .text-page {
+      padding-block: var(--space-s-3xl) var(--space-xl-2xl);
+    }
+
+    .text-page__warning {
+      padding: var(--space-s);
+      border: var(--border-thin) solid var(--heading);
+      color: var(--heading);
+    }
+
+    .text-page__date {
+      font-size: var(--step--1);
+      color: var(--text-muted);
+    }
+  }
+</style>

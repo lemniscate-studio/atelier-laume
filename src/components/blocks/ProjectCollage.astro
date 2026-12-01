@@ -1,0 +1,153 @@
+---
+/**
+ * Collage éditorial des maquettes : une colonne sur mobile ; sur grand conteneur, une grille de
+ * 12 colonnes où chaque emplacement (motif de 16) a sa position, sa largeur et son ratio.
+ */
+import ProjectCard from './ProjectCard.astro';
+import type { Project } from '@/lib/projects';
+
+interface Props {
+  projects: Project[];
+  typeLabels: Record<Project['data']['type'], string>;
+  heading?: 'h2' | 'h3' | undefined;
+}
+const { projects, typeLabels, heading } = Astro.props;
+---
+
+<div class="collage">
+  <ul class="collage__list" role="list">
+    {projects.map((project, i) => (
+      <li>
+        <ProjectCard
+          project={project}
+          typeLabel={typeLabels[project.data.type]}
+          heading={heading}
+          eager={i < 2}
+        />
+      </li>
+    ))}
+  </ul>
+</div>
+
+<style>
+  @layer blocks {
+    .collage {
+      container: collage / inline-size;
+    }
+
+    .collage__list {
+      display: grid;
+      gap: var(--space-m-l);
+      padding: 0;
+    }
+
+    .collage__list > li {
+      aspect-ratio: var(--ratio, 4 / 5);
+    }
+
+    /* Rythme mobile des maquettes : portraits hauts, un paysage sur quatre. */
+    .collage__list > li:nth-child(4n + 2) {
+      --ratio: 9 / 8;
+    }
+
+    .collage__list > li:nth-child(4n + 3) {
+      --ratio: 3 / 5;
+    }
+
+    @container collage (inline-size > 48rem) {
+      .collage__list {
+        grid-template-columns: repeat(var(--grid-columns), 1fr);
+        gap: var(--space-l-xl) var(--gutter);
+        align-items: start;
+      }
+
+      .collage__list > li {
+        grid-column: var(--col, 1 / 6);
+        margin-block-start: var(--shift, 0);
+      }
+
+      .collage__list > li:nth-child(16n + 1) {
+        --col: 1 / 6;
+        --ratio: 3 / 2;
+      }
+
+      .collage__list > li:nth-child(16n + 2) {
+        --col: 7 / 12;
+        --ratio: 3 / 2;
+      }
+
+      .collage__list > li:nth-child(16n + 3) {
+        --col: 2 / 7;
+        --ratio: 3 / 4;
+      }
+
+      .collage__list > li:nth-child(16n + 4) {
+        --col: 8 / 13;
+        --ratio: 3 / 4;
+        --shift: var(--space-xl);
+      }
+
+      .collage__list > li:nth-child(16n + 5) {
+        --col: 3 / 12;
+        --ratio: 4 / 3;
+      }
+
+      .collage__list > li:nth-child(16n + 6) {
+        --col: 1 / 6;
+        --ratio: 3 / 2;
+      }
+
+      .collage__list > li:nth-child(16n + 7) {
+        --col: 7 / 12;
+        --ratio: 5 / 4;
+        --shift: var(--space-xl);
+      }
+
+      .collage__list > li:nth-child(16n + 8) {
+        --col: 1 / 10;
+        --ratio: 8 / 7;
+      }
+
+      .collage__list > li:nth-child(16n + 9) {
+        --col: 1 / 6;
+        --ratio: 3 / 4;
+      }
+
+      .collage__list > li:nth-child(16n + 10) {
+        --col: 7 / 13;
+        --ratio: 2 / 3;
+        --shift: var(--space-2xl);
+      }
+
+      .collage__list > li:nth-child(16n + 11) {
+        --col: 8 / 13;
+        --ratio: 4 / 3;
+      }
+
+      .collage__list > li:nth-child(16n + 12) {
+        --col: 1 / 13;
+        --ratio: 14 / 5;
+      }
+
+      .collage__list > li:nth-child(16n + 13) {
+        --col: 1 / 9;
+        --ratio: 2 / 1;
+      }
+
+      .collage__list > li:nth-child(16n + 14) {
+        --col: 8 / 12;
+        --ratio: 3 / 2;
+      }
+
+      .collage__list > li:nth-child(16n + 15) {
+        --col: 4 / 10;
+        --ratio: 6 / 5;
+      }
+
+      .collage__list > li:nth-child(16n + 16) {
+        --col: 5 / 10;
+        --ratio: 3 / 5;
+      }
+    }
+  }
+</style>

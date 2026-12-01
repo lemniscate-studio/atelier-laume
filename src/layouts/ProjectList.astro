@@ -1,0 +1,51 @@
+---
+/** Gabarit ProjectList : `/projets/` et ses trois filtres (spec §5, ADR-006). */
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import FilterNav from '@/components/blocks/FilterNav.astro';
+import ProjectCollage from '@/components/blocks/ProjectCollage.astro';
+import { getPage } from '@/lib/content';
+import { byYearDesc, FILTER_SLUGS, type ProjectType } from '@/lib/projects';
+
+interface Props {
+  type?: ProjectType | undefined;
+}
+const { type } = Astro.props;
+const page = await getPage('projectsPage');
+const all = (await getCollection('projects')).sort(byYearDesc);
+const projects = type ? all.filter((p) => p.data.type === type) : all;
+const types = Object.keys(FILTER_SLUGS) as ProjectType[];
+const filters = [
+  { label: page.all, href: '/projets/', count: all.length, current: !type },
+  ...types.map((t) => ({
+    label: page.types[t].filter,
+    href: `/projets/${FILTER_SLUGS[t]}/`,
+    count: all.filter((p) => p.data.type === t).length,
+    current: t === type,
+  })),
+];
+const typeLabels = {
+  public: page.types.public.label,
+  house: page.types.house.label,
+  renovation: page.types.renovation.label,
+};
+const title = type ? `${page.types[type].filter} · ${page.seo.title}` : page.seo.title;
+---
+
+<BaseLayout title={title} description={page.seo.description}>
+  <div class="wrapper project-list flow">
+    <h1 class="visually-hidden">{type ? `${page.h1} : ${page.types[type].filter}` : page.h1}</h1>
+    <FilterNav label={page.filtersLabel} filters={filters} countLabel={page.count} />
+    <ProjectCollage projects={projects} typeLabels={typeLabels} heading="h2" />
+  </div>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .project-list {
+      --flow-space: var(--space-l);
+
+      padding-block: var(--space-m) var(--space-xl-2xl);
+    }
+  }
+</style>

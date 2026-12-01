@@ -1,14 +1,63 @@
 ---
 // | `/` | `home`, `projects` (sélection ordonnée), `site` | Home | image d'ouverture (École de Saint-Pierre) | `motion` | tuiles « Votre maison » → `/contact/#avant-de-nous-ecrire`, « Votre commune » → `/projets/equipements-publics/` |
-// Page témoin (M1) : remplacée par l'accueil complet en T-P3-03.
+import { getCollection } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import Approach from '@/components/blocks/Approach.astro';
+import AudienceTiles from '@/components/blocks/AudienceTiles.astro';
+import Figures from '@/components/blocks/Figures.astro';
+import ProjectCollage from '@/components/blocks/ProjectCollage.astro';
+import ArrowLink from '@/components/ui/ArrowLink.astro';
 import { getPage } from '@/lib/content';
 
-const site = await getPage('site');
+const home = await getPage('home');
+const { types } = await getPage('projectsPage');
+const selection = (await getCollection('projects', (p) => p.data.homeOrder !== undefined)).sort(
+  (a, b) => (a.data.homeOrder ?? 0) - (b.data.homeOrder ?? 0),
+);
+const typeLabels = {
+  public: types.public.label,
+  house: types.house.label,
+  renovation: types.renovation.label,
+};
 ---
 
-<BaseLayout>
-  <div class="wrapper region">
-    <h1>{site.name}</h1>
+<BaseLayout title={home.seo.title} description={home.seo.description}>
+  <div class="wrapper home flow">
+    <h1>{home.h1}</h1>
+    <ProjectCollage projects={selection} typeLabels={typeLabels} heading="h2" />
+    <ArrowLink href={home.projectsCta.href} label={home.projectsCta.label} />
+    <Approach title={home.approach.title} items={home.approach.items} />
+    <ArrowLink
+      href={home.approach.cta.href}
+      label={home.approach.cta.label}
+      context={home.approach.cta.context}
+    />
+    <Figures figures={home.figures} />
+  </div>
+  <div class="home__tiles">
+    <AudienceTiles tiles={home.tiles} />
   </div>
 </BaseLayout>
+
+<style>
+  @layer blocks {
+    .home {
+      --flow-space: var(--space-xl-2xl);
+
+      padding-block: var(--space-2xs) var(--space-xl-2xl);
+    }
+
+    .home h1 {
+      max-inline-size: 20ch;
+      padding-block-start: var(--space-s-3xl);
+    }
+
+    .home :global(.arrow-link) {
+      margin-block-start: var(--space-l);
+    }
+
+    .home__tiles {
+      padding-block-end: var(--space-xl-2xl);
+    }
+  }
+</style>

@@ -1,0 +1,156 @@
+---
+// | `/nous-rejoindre/` | `joinUs`, `jobs` | TextPage | titre (texte) | — | H3 ; état « aucun poste » géré |
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+import { getPage } from '@/lib/content';
+
+const page = await getPage('joinUs');
+const jobs = await getCollection('jobs', (j) => j.data.open);
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="join">
+    <div class="wrapper join__intro">
+      <div class="flow">
+        <h1>{page.h1}</h1>
+        <p class="join__lead">{page.intro}</p>
+      </div>
+      <ResponsiveImage
+        class="join__side"
+        src={page.images.side.src}
+        usage="feature"
+        alt={page.images.side.alt}
+      />
+    </div>
+    <div class="join__wide">
+      <ResponsiveImage src={page.images.wide.src} usage="feature" tall alt={page.images.wide.alt} />
+    </div>
+    <div class="wrapper flow join__body">
+      <section aria-labelledby="postes">
+        <h2 id="postes" class="join__rule">
+          {page.openTitle}
+        </h2>
+        {jobs.length === 0 ? (
+          <p>{page.empty}</p>
+        ) : (
+          jobs.map(({ data }) => (
+            <article class="join__job flow">
+              <h3>{data.title}</h3>
+              <p class="join__contract">{data.contract}</p>
+              <p>
+                <span class="join__label">{page.labels.experience}</span> {data.experience}
+              </p>
+              <p>
+                <span class="join__label">{page.labels.missions}</span> {data.missions.join(' ; ')}
+              </p>
+              <p>
+                <span class="join__label">{page.labels.apply}</span> {data.apply}
+              </p>
+            </article>
+          ))
+        )}
+      </section>
+      <section class="flow join__spontaneous" aria-labelledby="spontanee">
+        <h2 id="spontanee">{page.spontaneous.title}</h2>
+        <p>{page.spontaneous.text}</p>
+      </section>
+    </div>
+  </div>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .join {
+      container: join / inline-size;
+      padding-block: var(--space-m) var(--space-xl-2xl);
+    }
+
+    .join__intro {
+      display: grid;
+      gap: var(--space-m);
+      padding-block-end: var(--space-l);
+    }
+
+    .join__lead {
+      font-size: var(--step-2);
+      line-height: 1.2;
+      color: var(--heading);
+      font-weight: 400;
+    }
+
+    .join__side img,
+    .join__wide img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .join__wide {
+      aspect-ratio: 366 / 370;
+    }
+
+    .join__body {
+      --flow-space: var(--space-xl-2xl);
+
+      padding-block-start: var(--space-l);
+    }
+
+    .join__rule {
+      padding-block-end: var(--space-s);
+      border-block-end: var(--border-thin) solid var(--heading);
+      font-size: var(--step-3);
+    }
+
+    .join__job {
+      --flow-space: var(--space-s);
+
+      padding-block-start: var(--space-s);
+    }
+
+    .join__job h3 {
+      font-size: var(--step-2);
+    }
+
+    .join__contract {
+      margin-block-start: var(--space-3xs);
+    }
+
+    .join__job p {
+      max-inline-size: none;
+    }
+
+    .join__label {
+      color: var(--text-muted);
+    }
+
+    .join__spontaneous {
+      --flow-space: var(--space-xs);
+    }
+
+    .join__spontaneous h2 {
+      font-size: var(--step-3);
+    }
+
+    .join__spontaneous p {
+      color: var(--text-muted);
+    }
+
+    @container join (inline-size > 48rem) {
+      .join__intro {
+        grid-template-columns: 3fr 2fr;
+        align-items: start;
+      }
+
+      .join__wide {
+        aspect-ratio: auto;
+        block-size: auto;
+        margin-inline: var(--gutter);
+      }
+
+      .join__wide img {
+        aspect-ratio: 19 / 5;
+      }
+    }
+  }
+</style>

@@ -1,0 +1,16 @@
+---
+// | `/projets/equipements-publics/`, `/projets/maisons/`, `/projets/rehabilitations/` | `projects` filtrés par `type` | ProjectList | première vignette | `motion` | ADR-006 ; garde de collision avec les slugs de projet (FE-006) |
+import type { GetStaticPaths } from 'astro';
+import ProjectList from '@/layouts/ProjectList.astro';
+import { FILTER_SLUGS, type ProjectType } from '@/lib/projects';
+
+export const getStaticPaths = (() =>
+  (Object.entries(FILTER_SLUGS) as [ProjectType, string][]).map(([type, filter]) => ({
+    params: { filter },
+    props: { type },
+  }))) satisfies GetStaticPaths;
+
+const { type } = Astro.props;
+---
+
+<ProjectList type={type} />

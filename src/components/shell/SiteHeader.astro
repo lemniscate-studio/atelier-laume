@@ -1,0 +1,160 @@
+---
+/**
+ * En-tête : logo, navigation, menu mobile en `<dialog>` ouvert par invoker command (spec §8.3).
+ * Le passage menu/navigation se fait par requête de conteneur, sans point de rupture de viewport.
+ */
+import Logo from '@/assets/icons/logo.svg';
+import { getPage } from '@/lib/content';
+
+const site = await getPage('site');
+const path = Astro.url.pathname;
+const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWith(href));
+---
+
+<header class="site-header">
+  <div class="site-header__inner wrapper">
+    <a class="site-header__logo" href="/" aria-label={site.logoAlt}>
+      <Logo aria-hidden="true" />
+    </a>
+    <nav class="site-header__nav" aria-label={site.menu.label}>
+      <ul class="cluster" role="list">
+        {site.nav.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <button type="button" class="site-header__toggle" commandfor="menu" command="show-modal">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M3 6h18M3 12h18M3 18h18" />
+      </svg>
+      <span class="visually-hidden">{site.menu.open}</span>
+    </button>
+  </div>
+  <dialog id="menu" class="menu" aria-label={site.menu.label} closedby="any">
+    <button type="button" class="menu__close" commandfor="menu" command="close">
+      {site.menu.close}
+    </button>
+    <nav aria-label={site.menu.open}>
+      <ul class="flow" role="list">
+        {site.nav.map(({ label, href }) => (
+          <li>
+            <a href={href} aria-current={isCurrent(href) ? 'page' : undefined}>
+              {label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+  </dialog>
+</header>
+
+<style>
+  @layer blocks {
+    .site-header {
+      container: site-header / inline-size;
+    }
+
+    .site-header__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--gutter);
+      padding-block: var(--space-s);
+    }
+
+    .site-header__logo {
+      color: var(--text-muted);
+    }
+
+    .site-header__logo svg {
+      inline-size: var(--space-3xl);
+    }
+
+    .site-header__nav ul {
+      --gutter: var(--space-m-l);
+    }
+
+    .site-header a {
+      font-size: var(--step-1);
+      color: var(--text-muted);
+      text-decoration: none;
+    }
+
+    .site-header__nav a:hover,
+    .site-header a[aria-current='page'] {
+      text-decoration: underline;
+      text-decoration-thickness: var(--border-thin);
+      text-underline-offset: 0.3em;
+    }
+
+    .site-header__toggle,
+    .menu__close {
+      display: grid;
+      place-items: center;
+      min-inline-size: var(--space-xl);
+      min-block-size: var(--space-xl);
+      padding: 0;
+      border: 0;
+      background: none;
+      color: var(--text-muted);
+      font: inherit;
+      cursor: pointer;
+    }
+
+    .site-header__toggle svg {
+      inline-size: var(--space-m);
+      fill: none;
+      stroke: currentcolor;
+      stroke-width: 1.5;
+    }
+
+    /* Mobile d'abord : menu ; navigation en ligne dès que l'en-tête a la place. */
+    .site-header__nav {
+      display: none;
+    }
+
+    @container site-header (inline-size > 48rem) {
+      .site-header__nav {
+        display: block;
+      }
+
+      .site-header__toggle {
+        display: none;
+      }
+    }
+
+    .menu {
+      inline-size: 100%;
+      max-inline-size: none;
+      block-size: 100%;
+      max-block-size: none;
+      margin: 0;
+      padding: var(--space-s) var(--gutter);
+      border: 0;
+      background: var(--surface);
+      color: var(--text);
+    }
+
+    .menu__close {
+      margin-inline-start: auto;
+      padding-inline: var(--space-xs);
+      font-size: var(--step-0);
+    }
+
+    .menu ul {
+      --flow-space: var(--space-s);
+
+      margin-block-start: var(--space-l);
+      padding: 0;
+    }
+
+    .menu li > a {
+      font-size: var(--step-4);
+      color: var(--text-muted);
+    }
+  }
+</style>

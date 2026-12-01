@@ -1,0 +1,132 @@
+---
+// | `/agence/` | `agency`, `team`, `jobs` | Agency | statement (texte) | `motion` | portraits en grille |
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArrowLink from '@/components/ui/ArrowLink.astro';
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+import { getPage } from '@/lib/content';
+
+const agency = await getPage('agency');
+// Associés d'abord, puis ordre manuel (spec §7.2).
+const team = (await getCollection('team')).sort(
+  (a, b) => Number(b.data.partner) - Number(a.data.partner) || a.data.order - b.data.order,
+);
+---
+
+<BaseLayout title={agency.seo.title} description={agency.seo.description}>
+  <div class="wrapper agency">
+    <header class="agency__hero" data-theme="image">
+      <ResponsiveImage
+        class="agency__hero-image"
+        src={agency.image.src}
+        usage="hero"
+        tall
+        alt={agency.image.alt}
+        loading="eager"
+        fetchpriority="high"
+      />
+      <h1>{agency.h1}</h1>
+    </header>
+
+    <section class="agency__team" aria-labelledby="equipe">
+      <h2 id="equipe">{agency.teamTitle}</h2>
+      <ul class="agency__grid" role="list">
+        {team.map(({ data }) => (
+          <li>
+            <figure>
+              <ResponsiveImage
+                src={data.portrait.src}
+                usage="portrait"
+                alt={agency.portraitAlt.replace('{name}', data.name)}
+              />
+              <figcaption>
+                {data.name}, {data.role}
+              </figcaption>
+            </figure>
+          </li>
+        ))}
+      </ul>
+    </section>
+
+    <section class="agency__join">
+      <p>{agency.join.text}</p>
+      <ArrowLink href={agency.join.cta.href} label={agency.join.cta.label} />
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .agency {
+      padding-block: var(--space-xs) var(--space-xl-2xl);
+    }
+
+    .agency__hero {
+      display: grid;
+      aspect-ratio: 3 / 2;
+      overflow: hidden;
+    }
+
+    .agency__hero > * {
+      grid-area: 1 / 1;
+    }
+
+    .agency__hero-image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+    }
+
+    .agency__hero h1 {
+      align-self: start;
+      max-inline-size: 28ch;
+      padding: var(--space-m-l);
+      background: linear-gradient(var(--color-overlay), transparent);
+      font-size: var(--step-5);
+      color: var(--text);
+    }
+
+    @media (orientation: portrait) {
+      .agency__hero {
+        aspect-ratio: 6 / 11;
+      }
+    }
+
+    .agency__team {
+      padding-block-start: var(--space-l-xl);
+    }
+
+    .agency__team h2 {
+      font-size: var(--step-3);
+      font-weight: 400;
+    }
+
+    .agency__grid {
+      display: grid;
+      gap: var(--space-m) var(--gutter);
+      grid-template-columns: repeat(auto-fill, minmax(min(32rem, 100%), 1fr));
+      margin-block-start: var(--space-l);
+      padding: 0;
+    }
+
+    .agency__grid img {
+      inline-size: 100%;
+    }
+
+    .agency__grid figcaption {
+      margin-block-start: var(--space-3xs);
+      font-size: var(--step--1);
+      color: var(--text-muted);
+    }
+
+    .agency__join {
+      display: grid;
+      justify-items: center;
+      gap: var(--space-s);
+      padding-block-start: var(--space-2xl-3xl);
+      text-align: center;
+      font-size: var(--step-2);
+      color: var(--heading);
+    }
+  }
+</style>

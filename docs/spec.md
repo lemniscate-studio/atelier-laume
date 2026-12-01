@@ -201,8 +201,9 @@ Fichiers `src/content/projects/<slug>.md` (frontmatter YAML + corps Markdown pou
 | `summary` | string | si `hasPage` | ≤ 100 car. | meta description de la fiche |
 | `cover` | `{src, focus?}` + `coverAlt` | oui | `src` = chemin dans `images/originals/` ; original ≥ 2400 px de large ; `focus` = point focal `[x, y]` entre 0 et 1 (défaut centre) ; alt 5–180 car. | usages `hero`, `card`, `tile`, `og` (§11.3) |
 | `facts` | objet | si `hasPage` | voir 7.1.1 | fiche technique |
-| `wood` | objet | si `hasPage` | `summary` ≤ 120 ; `items` 3–8 entrées `{label, text}` | section « Le bois et la construction » |
+| `wood` | objet | non | `summary` ≤ 120 ; `items` 3–8 entrées `{label, text}` | section « Le bois et la construction », rendue si présente (absente des maquettes) |
 | `gallery` | liste `{src, alt, caption, kind, focus?}` | si `hasPage` | 4–10 entrées ; `kind` ∈ `render` (original traité par le script, usage `gallery`) \| `drawing` (SVG de `src/assets/drawings/`, hors script) ; `caption` ≤ 100 | galerie verticale |
+| `storyImage` | `{src, alt, focus?}` | non | alt 5–180 car. | image à côté de la fiche technique et du récit (maquette), usage `feature` |
 | `seo` | `{title?, description?}` | non | ≤ 60 / ≤ 155 | surcharge des valeurs par défaut (§11b) |
 | corps Markdown | — | si `hasPage` | 2–3 paragraphes, aucun titre | section « Le projet » |
 
@@ -214,7 +215,7 @@ Fichiers `src/content/projects/<slug>.md` (frontmatter YAML + corps Markdown pou
 | `programme` | string | ≤ 90 car. |
 | `surface` | number | m² de surface de plancher |
 | `delivery` | string (`YYYY-MM`) | affiché « septembre 2021 » |
-| `mission` | string | ≤ 80 car. |
+| `mission` | string \| absent | ≤ 80 car. (absente de la maquette de fiche) |
 | `cost` | number \| absent | € HT ; **interdit si `type: house`** |
 | `award` | string \| absent | ex. « Prix régional de la construction bois, 2022 » |
 
@@ -230,7 +231,7 @@ Fichier `src/content/team.yml`, 9 entrées.
 | `role` | string | ≤ 60, rôle seul (« fondatrice et architecte ») |
 | `partner` | boolean | les associés sont affichés en premier |
 | `order` | number | unique |
-| `portrait` | `{src, focus?}` | original ≥ 1200 px de haut ; usage `portrait` (§11.3) |
+| `portrait` | `{src, focus?}` | usage `portrait` (§11.3) |
 
 Texte alternatif généré : « Portrait de {name} ». Légende visible : `{name}, {role}`.
 
@@ -244,10 +245,10 @@ Fichiers `src/content/pages/<id>.yml` (et `.md` pour les pages légales), charg�
 
 | `id` | Contenu (textes de la copie) |
 |---|---|
-| `site` | nom, texte alternatif du logo, menu, lien d'évitement, libellés du menu mobile, coordonnées (adresse, téléphone, emails, horaires), réseaux, bandeau de recrutement, mention du projet d'étude, copyright, textes de la 404, titres et descriptions par défaut |
-| `home` | H1 (+ variante non affichée), phrase d'accompagnement (facultative : question ouverte §2.2), légende d'ouverture, intertitres, principes ×3, repères ×3, tuiles ×2 (intitulé, ligne, destination, projet image) |
+| `site` | nom, texte alternatif du logo, menu, lien d'évitement, libellés du menu mobile, coordonnées (adresse, téléphone, emails, horaires), réseaux, bandeau de recrutement, mention du projet d'étude, copyright, textes de la 404, titres et descriptions par défaut | ; message du prototype (ADR-005, partagé par toutes les pages)
+| `home` | H1, lien « Voir tous les projets », approche (titre, principes ×3 avec image, lien), repères ×3, tuiles ×2 (intitulé, ligne, destination, image). La sélection compte 4 projets (maquette) |
 | `projectsPage` | H1, phrase, libellés des filtres et du groupe, appel final |
-| `agency` | H1, statement, intro de l'équipe, phrase et lien « Nous rejoindre » |
+| `agency` | H1 sur image, intertitre de l'équipe, modèle du texte alternatif des portraits, phrase et lien « Nous rejoindre » |
 | `joinUs` | H1, paragraphe, intertitres, état vide, candidature spontanée |
 | `contact` | H1, phrase, coordonnées (référence à `site`), « Pour un premier message », « Avant de nous écrire » (deux listes + renvoi), bloc collectivités, message du prototype (ADR-005) |
 | `legal` | 3 fichiers Markdown : `mentions-legales.md`, `confidentialite.md`, `accessibilite.md` (frontmatter : titre, avertissement, date de mise à jour) |
@@ -367,7 +368,7 @@ Tout le contenu est dans le HTML initial ; le JS n'ajoute aucun texte (sauf l'ou
 Strict-Transport-Security: max-age=31536000; includeSubDomains
 X-Content-Type-Options: nosniff
 Referrer-Policy: strict-origin-when-cross-origin
-Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()
+Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=(), usb=()
 Cross-Origin-Opener-Policy: same-origin
 X-Frame-Options: DENY
 X-Robots-Tag: noindex, nofollow
@@ -490,14 +491,16 @@ Sans CMS, rien ne produit de variantes à l'upload : un script Node qui utilise 
 
 | Usage | Où | Ratio | Largeurs (px) | Formats et qualité de départ | `sizes` (à caler sur les maquettes) | Budget |
 |---|---|---|---|---|---|---|
-| `hero` | ouverture de l'accueil, image principale de fiche | 3:2 | 480, 720, 960, 1440, 1920, 2400 | AVIF q50, WebP q75 | `100vw` | variante 720 AVIF ≤ 100 Ko |
-| `card` | cartes de l'accueil et de la liste | 4:5 | 360, 540, 720, 1080 | AVIF q50, WebP q75 | `(min-width: 60em) 33vw, (min-width: 40em) 50vw, 100vw` | variante 540 AVIF ≤ 45 Ko |
-| `tile` | tuiles « Votre maison » / « Votre commune » | 4:5 | 480, 720, 960, 1440 | AVIF q50, WebP q75 | `(min-width: 40em) 50vw, 100vw` | variante 720 AVIF ≤ 80 Ko |
-| `gallery` | galerie de fiche | ratio de l'original (aucun recadrage) | 480, 720, 1080, 1600, 2000 | AVIF q55, WebP q78 | `(min-width: 60em) 80vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
-| `portrait` | équipe | 4:5 | 240, 360, 540, 720 | AVIF q55, WebP q78 | `(min-width: 60em) 25vw, 50vw` | variante 360 AVIF ≤ 30 Ko |
+| `hero` | image principale de fiche, ouverture de l'agence | 3:2 | 720, 960, 1440, 1920, 2400 | AVIF q50, WebP q75 | `100vw` | variante 720 AVIF ≤ 100 Ko |
+| `tall` | variante portrait des images plein cadre (`hero`, cartes, approche, recrutement), servie par `<source media="(orientation: portrait)">` | 1:2 | 360, 540, 720, 1080 | AVIF q42, WebP q72 | `100vw` | variante 720 AVIF ≤ 100 Ko |
+| `card` | cartes du collage (accueil, liste) | ratio de l'original, cadré en CSS selon l'emplacement | 360, 540, 720, 1080, 1440 | AVIF q50, WebP q75 | `(min-width: 48em) 60vw, 100vw` | variante 540 AVIF ≤ 45 Ko |
+| `tile` | tuiles « Votre maison » / « Votre commune » | 1:1 | 480, 720, 960, 1440 | AVIF q50, WebP q75 | `(min-width: 48em) 50vw, 100vw` | variante 720 AVIF ≤ 80 Ko |
+| `feature` | approche, recrutement, image du récit de fiche | ratio de l'original | 480, 720, 1080, 1600, 2000 | AVIF q55, WebP q78 | `(min-width: 48em) 75vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
+| `gallery` | galerie de fiche | ratio de l'original (aucun recadrage) | 480, 720, 1080, 1600, 2000 | AVIF q55, WebP q78 | `(min-width: 48em) 80vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
+| `portrait` | équipe | 551:510 (maquette) | 360, 540, 720, 1080 | AVIF q55, WebP q78 | `(min-width: 48em) 50vw, 100vw` | variante 540 AVIF ≤ 50 Ko |
 | `og` | Open Graph | 1200 × 630 | 1200 | JPEG q80 progressif | — | ≤ 300 Ko |
 
-Les ratios, largeurs et `sizes` se calent sur les maquettes en P0 (T-P0-01) : seul `config.ts` change.
+Calés sur les maquettes (T-P0-01). Le collage et les images plein cadre changent de ratio selon l'emplacement et l'orientation : le script produit un ratio de base (ou l'original) plus la variante `tall`, et le cadrage final se fait en CSS (`object-fit: cover`, `object-position` = point focal, écrit dans `src/generated/images.css`).
 
 **Traitement**, pour chaque couple (original, usage) déclaré dans le contenu :
 

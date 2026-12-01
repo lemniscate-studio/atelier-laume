@@ -43,7 +43,7 @@
 
   --font-base: 'Cabinet Grotesk', 'Cabinet Grotesk fallback', system-ui, sans-serif;
   --leading-tight: 1.1;
-  --leading-base: 1.5;
+  --leading-base: 1.4;
 
   /* Palette de marque (T-P0-02). */
   --color-brand: #421c14;
@@ -51,9 +51,14 @@
   --color-brand-shade-90: #070302;
   --color-neutral-light: #fcfcfc;
 
+  /* Dérivés : texte secondaire du pied de page, voiles sur image (contrastes en spec §8.5). */
+  --color-neutral-muted: color-mix(in oklab, var(--color-neutral-light) 78%, var(--color-brand));
+  --color-overlay: color-mix(in srgb, var(--color-brand-shade-90) 60%, transparent);
+
   --duration-base: 300ms;
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
+  --border-thin: 1px;
   --focus-width: 3px;
   --focus-offset: 3px;
 }
@@ -64,12 +69,23 @@
   --surface: var(--color-neutral-light);
   --text: var(--color-brand-shade-90);
   --text-muted: var(--color-brand);
+  --heading: var(--color-brand);
   --focus: var(--color-brand);
 }
 
 [data-theme='earth'] {
   --surface: var(--color-brand);
   --text: var(--color-neutral-light);
+  --text-muted: var(--color-neutral-muted);
+  --heading: var(--color-neutral-light);
+  --focus: var(--color-neutral-light);
+}
+
+/* Texte posé sur une image sous voile (tuiles, ouvertures). */
+[data-theme='image'] {
+  --surface: var(--color-brand-shade-90);
+  --text: var(--color-neutral-light);
   --text-muted: var(--color-neutral-light);
+  --heading: var(--color-neutral-light);
   --focus: var(--color-neutral-light);
 }

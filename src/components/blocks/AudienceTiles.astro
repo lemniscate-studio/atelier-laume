@@ -1,0 +1,100 @@
+---
+/**
+ * Tuiles « Votre maison » / « Votre commune » : deux liens-images (spec §8.3). Image décorative,
+ * nom accessible = intitulé + ligne, voile assurant le contraste du texte.
+ */
+import Arrow from '@/assets/icons/arrow-right.svg';
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+
+interface Props {
+  tiles: { title: string; text: string; href: string; image: { src: string } }[];
+}
+const { tiles } = Astro.props;
+---
+
+<ul class="tiles" role="list">
+  {tiles.map((tile) => (
+    <li>
+      <a class="tile" href={tile.href} data-theme="image">
+        <ResponsiveImage class="tile__image" src={tile.image.src} usage="tile" alt="" />
+        <span class="tile__body">
+          <span class="tile__title">
+            {tile.title} <Arrow class="tile__arrow" aria-hidden="true" />
+          </span>
+          <span class="tile__text">{tile.text}</span>
+        </span>
+      </a>
+    </li>
+  ))}
+</ul>
+
+<style>
+  @layer blocks {
+    .tiles {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(24rem, 100%), 1fr));
+      padding: 0;
+    }
+
+    .tile {
+      display: grid;
+      aspect-ratio: 20 / 21;
+      overflow: hidden;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .tile > * {
+      grid-area: 1 / 1;
+    }
+
+    .tile__image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: scale var(--duration-base) var(--ease-out);
+    }
+
+    .tile__body {
+      display: grid;
+      place-content: center;
+      gap: var(--space-2xs);
+      padding: var(--space-s);
+      background: var(--color-overlay);
+      text-align: center;
+    }
+
+    .tile__title {
+      font-size: var(--step-4);
+      line-height: var(--leading-tight);
+    }
+
+    .tile__arrow {
+      display: inline;
+      inline-size: 0.6em;
+      vertical-align: middle;
+    }
+
+    .tile__text {
+      max-inline-size: 26ch;
+      margin-inline: auto;
+      font-size: var(--step-0);
+    }
+
+    .tile:hover .tile__image img,
+    .tile:focus-visible .tile__image img {
+      scale: 1.04;
+    }
+
+    .tile:focus-visible {
+      outline-offset: calc(var(--focus-width) * -2);
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .tile:hover .tile__image img,
+      .tile:focus-visible .tile__image img {
+        scale: none;
+      }
+    }
+  }
+</style>

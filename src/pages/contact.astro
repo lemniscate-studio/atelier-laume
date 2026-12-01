@@ -1,0 +1,141 @@
+---
+// | `/contact/` | `contact`, `site` | Contact | titre (texte) | `study-dialog` | ancre `#avant-de-nous-ecrire` ; ADR-005 |
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import Arrow from '@/assets/icons/arrow-right.svg';
+import StudyButton from '@/components/shell/StudyButton.astro';
+import { getPage } from '@/lib/content';
+
+const page = await getPage('contact');
+const { contact } = await getPage('site');
+---
+
+<BaseLayout title={page.seo.title} description={page.seo.description}>
+  <div class="wrapper contact flow">
+    <header class="flow contact__header">
+      <h1>{page.h1}</h1>
+      <p class="contact__lead">{page.intro}</p>
+    </header>
+
+    <section class="flow" aria-labelledby="coordonnees">
+      <h2 id="coordonnees">{page.detailsTitle}</h2>
+      <address class="flow">
+        <p>
+          <strong>{page.company}</strong>
+        </p>
+        <p>{contact.address}</p>
+        <p>
+          <StudyButton>{contact.phone}</StudyButton> · <StudyButton>{contact.email}</StudyButton>
+        </p>
+        <p>{page.hours}</p>
+      </address>
+      <p>
+        <strong>{page.firstMessage.label}</strong> {page.firstMessage.text}
+      </p>
+    </section>
+
+    <section class="flow" id="avant-de-nous-ecrire" aria-labelledby="avant-titre">
+      <h2 id="avant-titre">{page.before.title}</h2>
+      <h3>{page.before.doTitle}</h3>
+      <ul class="contact__list">
+        {page.before.doItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <h3>{page.before.dontTitle}</h3>
+      <ul class="contact__list">
+        {page.before.dontItems.map((item) => (
+          <li>{item}</li>
+        ))}
+      </ul>
+      <p class="contact__referral">{page.before.referral}</p>
+    </section>
+
+    <section class="flow" aria-labelledby="collectivites">
+      <h2 id="collectivites">{page.publicBodies.title}</h2>
+      <p class="contact__lead-small">{page.publicBodies.text}</p>
+      <p class="contact__email">
+        <Arrow aria-hidden="true" />
+        <StudyButton>{page.publicBodies.email}</StudyButton>
+      </p>
+    </section>
+  </div>
+</BaseLayout>
+
+<style>
+  @layer blocks {
+    .contact {
+      --flow-space: var(--space-xl);
+
+      padding-block: var(--space-m) var(--space-xl-2xl);
+    }
+
+    .contact__header {
+      --flow-space: var(--space-s);
+
+      padding-block-start: var(--space-s-3xl);
+    }
+
+    .contact__lead {
+      font-size: var(--step-2);
+      font-weight: 400;
+      line-height: 1.2;
+      color: var(--heading);
+      max-inline-size: 32ch;
+    }
+
+    .contact section {
+      --flow-space: var(--space-s);
+    }
+
+    .contact h2 {
+      padding-block-end: var(--space-2xs);
+      border-block-end: var(--border-thin) solid var(--heading);
+      font-size: var(--step-3);
+    }
+
+    .contact h3 {
+      font-size: var(--step-0);
+      color: var(--heading);
+    }
+
+    .contact address {
+      --flow-space: var(--space-xs);
+
+      font-style: normal;
+    }
+
+    .contact strong {
+      font-weight: 500;
+    }
+
+    .contact__list {
+      padding-inline-start: var(--space-m);
+      color: var(--text-muted);
+    }
+
+    .contact__referral {
+      font-weight: 500;
+      color: var(--heading);
+      max-inline-size: none;
+    }
+
+    .contact__lead-small {
+      font-size: var(--step-1);
+      color: var(--heading);
+      font-weight: 400;
+    }
+
+    .contact__email {
+      display: flex;
+      align-items: center;
+      gap: var(--space-3xs);
+      font-size: var(--step-1);
+      font-weight: 500;
+      color: var(--heading);
+    }
+
+    .contact__email svg {
+      inline-size: 1em;
+    }
+  }
+</style>

@@ -1,14 +1,28 @@
 ---
 // | `/404.html` | `site` | NotFound | titre (texte) | — | servie avec le statut 404 par le CDN |
 import BaseLayout from '@/layouts/BaseLayout.astro';
+import ArrowLink from '@/components/ui/ArrowLink.astro';
 import { getPage } from '@/lib/content';
 
 const { notFound } = await getPage('site');
 ---
 
 <BaseLayout title={notFound.title}>
-  <div class="wrapper region flow">
+  <div class="wrapper not-found flow">
     <h1>{notFound.title}</h1>
     <p>{notFound.text}</p>
+    <div class="cluster">
+      {notFound.links.map((l) => (
+        <ArrowLink href={l.href} label={l.label} />
+      ))}
+    </div>
   </div>
 </BaseLayout>
+
+<style>
+  @layer blocks {
+    .not-found {
+      padding-block: var(--space-s-3xl) var(--space-xl-2xl);
+    }
+  }
+</style>

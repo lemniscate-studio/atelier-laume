@@ -1,0 +1,126 @@
+---
+/**
+ * Carte de projet (spec §8.3) : un seul lien, sur le titre, étendu à la carte, et seulement si
+ * le projet a une fiche. La légende apparaît au survol ou au focus (maquettes).
+ */
+import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
+import { projectHref, type Project } from '@/lib/projects';
+
+interface Props {
+  project: Project;
+  typeLabel: string;
+  heading?: 'h2' | 'h3' | undefined;
+  eager?: boolean | undefined;
+}
+const { project, typeLabel, heading: Heading = 'h2', eager = false } = Astro.props;
+const { title, commune, year, cover, coverAlt } = project.data;
+const href = projectHref(project);
+---
+
+<article class="project-card">
+  <ResponsiveImage
+    class="project-card__image"
+    src={cover.src}
+    usage="card"
+    tall
+    alt={coverAlt}
+    loading={eager ? 'eager' : 'lazy'}
+    fetchpriority={eager ? 'high' : undefined}
+  />
+  <div class="project-card__caption">
+    <Heading class="project-card__title">{href ? <a href={href}>{title}</a> : title}</Heading>
+    <p>
+      {commune} · {typeLabel} · {year}
+    </p>
+  </div>
+</article>
+
+<style>
+  @layer blocks {
+    .project-card {
+      position: relative;
+      display: grid;
+      grid-template: 100% / 100%;
+      block-size: 100%;
+      overflow: hidden;
+      background-color: var(--color-brand-shade-50);
+      color: var(--color-neutral-light);
+    }
+
+    .project-card__image,
+    .project-card__caption {
+      grid-area: 1 / 1;
+    }
+
+    .project-card__image {
+      min-block-size: 0;
+    }
+
+    .project-card__image img {
+      inline-size: 100%;
+      block-size: 100%;
+      object-fit: cover;
+      transition: scale var(--duration-base) var(--ease-out);
+    }
+
+    .project-card__caption {
+      align-self: end;
+      padding: var(--space-s-m);
+      font-size: var(--step--1);
+      line-height: var(--leading-tight);
+      opacity: 0;
+      transition: opacity var(--duration-base) var(--ease-out);
+    }
+
+    .project-card__title {
+      display: inline;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+
+    .project-card__title::after {
+      content: ' · ';
+    }
+
+    .project-card__caption p {
+      display: inline;
+    }
+
+    .project-card__title a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    /* Lien étendu à toute la carte. */
+    .project-card__title a::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+    }
+
+    .project-card:is(:hover, :focus-within) .project-card__image img {
+      scale: 0.84 0.78;
+      translate: 0 -8%;
+    }
+
+    .project-card:is(:hover, :focus-within) .project-card__caption {
+      opacity: 1;
+    }
+
+    .project-card:has(a:focus-visible) {
+      outline: var(--focus-width) solid var(--focus);
+      outline-offset: var(--focus-offset);
+    }
+
+    .project-card a:focus-visible {
+      outline: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .project-card:is(:hover, :focus-within) .project-card__image img {
+        scale: none;
+        translate: none;
+      }
+    }
+  }
+</style>

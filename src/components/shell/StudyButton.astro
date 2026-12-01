@@ -1,0 +1,41 @@
+---
+/**
+ * Coordonnée inactive (ADR-005) : un bouton qui ouvre le message du prototype, jamais un lien
+ * `tel:` ou `mailto:`. Invoker commands natives ; complément JS en P4 (`study-dialog.ts`).
+ */
+interface Props {
+  class?: string;
+  label?: string;
+}
+const { class: className, label } = Astro.props;
+---
+
+<button
+  type="button"
+  class:list={['study-button', className]}
+  commandfor="study-dialog"
+  command="show-modal"
+  aria-label={label}
+>
+  <slot />
+</button>
+
+<style>
+  @layer blocks {
+    .study-button {
+      display: inline;
+      padding: 0;
+      border: 0;
+      background: none;
+      color: inherit;
+      font: inherit;
+      text-align: start;
+      cursor: pointer;
+    }
+
+    .study-button:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+  }
+</style>
