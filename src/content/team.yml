@@ -1,1 +1,55 @@
-[]
+# Équipe : les noms entre crochets attendent la copie ; portraits provisoires (photo de groupe).
+- id: claire-laume
+  name: 'Claire Laume'
+  role: 'fondatrice et architecte'
+  partner: true
+  order: 1
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: martin-oriol
+  name: 'Martin Oriol'
+  role: 'associé et architecte'
+  partner: true
+  order: 2
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: sophie-brunet
+  name: 'Sophie Brunet'
+  role: 'assistante de direction'
+  partner: false
+  order: 3
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-4
+  name: '[Nom 4]'
+  role: '[rôle]'
+  partner: false
+  order: 4
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-5
+  name: '[Nom 5]'
+  role: '[rôle]'
+  partner: false
+  order: 5
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-6
+  name: '[Nom 6]'
+  role: '[rôle]'
+  partner: false
+  order: 6
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-7
+  name: '[Nom 7]'
+  role: '[rôle]'
+  partner: false
+  order: 7
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-8
+  name: '[Nom 8]'
+  role: '[rôle]'
+  partner: false
+  order: 8
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+- id: nom-9
+  name: '[Nom 9]'
+  role: '[rôle]'
+  partner: false
+  order: 9
+  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }

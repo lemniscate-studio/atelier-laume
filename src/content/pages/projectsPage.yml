@@ -1,0 +1,24 @@
+page: projectsPage
+h1: Projets
+filtersLabel: Filtrer les projets par type
+all: Tous
+types:
+  public: { filter: Équipements publics, label: Équipement public }
+  house: { filter: Maisons, label: Maison }
+  renovation: { filter: Réhabilitations, label: Réhabilitation }
+count: projets
+departments: { '73': Savoie, '74': Haute-Savoie }
+factLabels:
+  location: Localisation
+  client: 'Maître d’ouvrage :'
+  programme: 'Structure :'
+  surface: 'Surface :'
+  delivery: 'Livraison :'
+  mission: 'Mission :'
+  cost: 'Coût des travaux :'
+  award: 'Distinction :'
+aiCredit: Visuel généré par IA
+galleryLabel: Images du projet
+seo:
+  title: Projets · Atelier Laume
+  description: '[Description de la liste des projets : copie]'

@@ -1,0 +1,14 @@
+page: agency
+h1: Vingt ans de bâtiments en bois, dessinés avec les charpentiers qui les montent.
+image:
+  src: team/equipe.jpg
+  focus: [0.55, 0.45]
+  alt: L’équipe réunie autour d’une table, penchée sur un ordinateur
+teamTitle: L’équipe
+portraitAlt: Portrait de {name}
+join:
+  text: Nous lisons chaque candidature d’architecte ou de chef de projet, toute l’année.
+  cta: { label: Nous rejoindre, href: /nous-rejoindre/ }
+seo:
+  title: L’agence · Atelier Laume
+  description: '[Description de l’agence : copie]'

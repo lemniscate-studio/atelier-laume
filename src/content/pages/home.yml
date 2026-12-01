@@ -1,0 +1,29 @@
+page: home
+h1: Nous construisons en bois, en montagne, depuis 2005.
+projectsCta: { label: Voir tous les projets, href: /projets/ }
+approach:
+  title: Notre approche
+  items:
+    - text: 'Le bois d’à côté. Épicéa, sapin, mélèze : coupés dans les Alpes, sciés dans la vallée, montés par des charpentiers que nous connaissons bien.'
+      image: { src: home/bois.jpg, alt: Écorce de pin et aiguilles de sapin en gros plan }
+    - text: 'Des matériaux qui stockent le carbone. Fibre de bois, paille, terre crue : des isolants qui gardent les pièces fraîches l’été.'
+      image: { src: home/paille.jpg, alt: Bottes de paille en gros plan }
+    - text: 'Des bâtiments qui vieillissent bien. Le mélèze grise, le débord de toit protège la façade, l’assemblage se répare : nous dessinons pour l’avenir.'
+      image: { src: home/terre.jpg, alt: Enduit de terre crue ocre rouge en gros plan }
+  cta: { label: En savoir plus, context: sur l’agence, href: /agence/ }
+figures:
+  - { value: '2005', label: Ouverture de l’agence }
+  - { value: 60+, label: Bâtiments livrés }
+  - { value: '2022', label: Prix régional de construction bois }
+tiles:
+  - title: Votre maison
+    text: Maisons neuves et réhabilitations, de la première esquisse à la remise des clés.
+    href: /contact/#avant-de-nous-ecrire
+    image: { src: projects/maison-sur-le-coteau/cover.jpg, focus: [0.3, 0.6] }
+  - title: Votre commune
+    text: 'Écoles, crèches, salles communales : nos références et notre équipe.'
+    href: /projets/equipements-publics/
+    image: { src: home/votre-commune.jpg, focus: [0.6, 0.5] }
+seo:
+  title: Atelier Laume, architectes à Chambéry
+  description: '[Description de l’accueil : onglet « Communs » de la copie]'

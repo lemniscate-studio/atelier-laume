@@ -1,0 +1,29 @@
+page: contact
+h1: Contacter l’agence
+intro: 'Appelez-nous aux heures d’ouverture, ou écrivez-nous : nous répondons sous une semaine.'
+detailsTitle: Coordonnées
+company: Atelier Laume, architectes
+hours: Du lundi au vendredi, 9 h – 12 h 30 et 14 h – 18 h, sur rendez-vous, à dix minutes à pied de la gare de Chambéry.
+firstMessage:
+  label: 'Pour un premier message :'
+  text: 'Précisez la commune du projet, ce que vous souhaitez construire et votre budget de travaux : nous vous répondrons plus vite, et plus précisément.'
+before:
+  title: Avant de nous écrire
+  doTitle: Nous concevons
+  doItems:
+    - 'des équipements publics : écoles, crèches, salles communales, ateliers ;'
+    - des maisons neuves, à partir de 400 000 € de travaux ;
+    - 'des réhabilitations de bâtiments anciens : granges, fermes, écoles.'
+  dontTitle: Nous ne réalisons pas
+  dontItems:
+    - les petites extensions et les vérandas ;
+    - les aménagements intérieurs seuls ;
+    - la signature de permis pour des plans dessinés par d’autres.
+  referral: Pour ces projets, le CAUE de votre département conseille gratuitement les particuliers.
+publicBodies:
+  title: Communes et collectivités
+  text: Pour une consultation ou une étude de faisabilité, écrivez directement aux associés. Nous vous envoyons nos références comparables sur demande.
+  email: associes@atelier-laume.fr
+seo:
+  title: Contact · Atelier Laume
+  description: '[Description de la page contact : copie]'

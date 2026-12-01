@@ -1,0 +1,20 @@
+page: joinUs
+h1: Nous rejoindre
+intro: 'Ici, chacun suit ses projets de l’esquisse au chantier : écoles, crèches, maisons, en bois, en montagne. Les associés dessinent avec l’équipe, et la plupart des chantiers sont à moins d’une heure de l’agence.'
+images:
+  side: { src: team/equipe.jpg, alt: Quatre membres de l’équipe autour d’un ordinateur }
+  wide:
+    {
+      src: agency/bureaux.jpg,
+      focus: [0.5, 0.6],
+      alt: 'Les bureaux de l’agence, vastes et lumineux',
+    }
+openTitle: Postes ouverts
+labels: { experience: 'Expérience :', missions: 'Missions :', apply: 'Pour postuler :' }
+empty: '[État vide : aucun poste ouvert, texte de la copie]'
+spontaneous:
+  title: Candidature spontanée
+  text: Envoyez-nous votre CV et un portfolio de 10 pages maximum, en PDF à [email]. Nous répondons à chaque candidature, en général sous trois semaines.
+seo:
+  title: Nous rejoindre · Atelier Laume
+  description: '[Description de la page recrutement : copie]'
