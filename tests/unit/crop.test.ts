@@ -7,14 +7,39 @@ describe('cropWindow', () => {
   });
 
   it('suit le point focal', () => {
-    expect(cropWindow(3000, 2000, 1, [0.25, 0.5])).toEqual({ left: 0, top: 0, width: 2000, height: 2000 });
-    expect(cropWindow(3000, 2000, 1, [0.6, 0.5])).toEqual({ left: 800, top: 0, width: 2000, height: 2000 });
+    expect(cropWindow(3000, 2000, 1, [0.25, 0.5])).toEqual({
+      left: 0,
+      top: 0,
+      width: 2000,
+      height: 2000,
+    });
+    expect(cropWindow(3000, 2000, 1, [0.6, 0.5])).toEqual({
+      left: 800,
+      top: 0,
+      width: 2000,
+      height: 2000,
+    });
   });
 
   it('ramène la fenêtre dans l’image aux bords', () => {
-    expect(cropWindow(3000, 2000, 1, [1, 1])).toEqual({ left: 1000, top: 0, width: 2000, height: 2000 });
-    expect(cropWindow(2000, 3000, 3 / 2, [0.5, 0])).toEqual({ left: 0, top: 0, width: 2000, height: 1333 });
-    expect(cropWindow(2000, 3000, 3 / 2, [0.5, 1])).toEqual({ left: 0, top: 1667, width: 2000, height: 1333 });
+    expect(cropWindow(3000, 2000, 1, [1, 1])).toEqual({
+      left: 1000,
+      top: 0,
+      width: 2000,
+      height: 2000,
+    });
+    expect(cropWindow(2000, 3000, 3 / 2, [0.5, 0])).toEqual({
+      left: 0,
+      top: 0,
+      width: 2000,
+      height: 1333,
+    });
+    expect(cropWindow(2000, 3000, 3 / 2, [0.5, 1])).toEqual({
+      left: 0,
+      top: 1667,
+      width: 2000,
+      height: 1333,
+    });
   });
 
   it('gère les ratios extrêmes sans dépasser l’image', () => {

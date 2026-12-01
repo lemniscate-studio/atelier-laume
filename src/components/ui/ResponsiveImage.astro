@@ -17,7 +17,8 @@ interface Props {
 
 const { src, usage, alt, loading = 'lazy', fetchpriority, class: className } = Astro.props;
 const entry = (manifest as Manifest)[src]?.[usage];
-if (!entry) throw new Error(`Image absente du manifeste : ${src} (${usage}). Lancer npm run images.`);
+if (!entry)
+  throw new Error(`Image absente du manifeste : ${src} (${usage}). Lancer npm run images.`);
 const { sizes } = USAGES[usage];
 ---
 

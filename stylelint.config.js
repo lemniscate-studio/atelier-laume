@@ -4,7 +4,11 @@ const noRawValues = {
   'color-named': 'never',
   'function-disallowed-list': ['rgb', 'rgba', 'hsl', 'hsla', 'oklch', 'lab', 'lch'],
   'declaration-property-unit-disallowed-list': {
-    '/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left|font-size)/': ['px', 'rem', 'em'],
+    '/^(margin|padding|gap|row-gap|column-gap|inset|top|right|bottom|left|font-size)/': [
+      'px',
+      'rem',
+      'em',
+    ],
   },
 };
 
@@ -19,6 +23,9 @@ export default {
   },
   overrides: [
     { files: ['**/*.astro'], customSyntax: 'postcss-html', rules: noRawValues },
-    { files: ['src/styles/reset.css', 'src/styles/utilities.css'], rules: { 'declaration-no-important': null } },
+    {
+      files: ['src/styles/reset.css', 'src/styles/utilities.css'],
+      rules: { 'declaration-no-important': null },
+    },
   ],
 };

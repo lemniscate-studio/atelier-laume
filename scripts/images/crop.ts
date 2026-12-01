@@ -15,7 +15,8 @@ export function cropWindow(
   ratio: number,
   [fx, fy]: readonly [number, number] = [0.5, 0.5],
 ): Window {
-  if (fx < 0 || fx > 1 || fy < 0 || fy > 1) throw new RangeError(`point focal hors de [0, 1] : ${fx}, ${fy}`);
+  if (fx < 0 || fx > 1 || fy < 0 || fy > 1)
+    throw new RangeError(`point focal hors de [0, 1] : ${fx}, ${fy}`);
   const w = Math.min(width, Math.round(height * ratio));
   const h = Math.min(height, Math.round(w / ratio));
   const clamp = (v: number, max: number) => Math.min(Math.max(v, 0), max);

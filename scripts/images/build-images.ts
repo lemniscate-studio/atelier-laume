@@ -49,7 +49,8 @@ async function collectJobs(): Promise<Job[]> {
     const frontmatter = (await readFile(from, 'utf8')).match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
     const p = projectSchema.parse(parse(frontmatter));
     add(p.cover.src, ['hero', 'card', 'tile', 'og'], p.cover.focus, from);
-    for (const g of p.gallery ?? []) if (g.kind === 'render') add(g.src, ['gallery'], g.focus, from);
+    for (const g of p.gallery ?? [])
+      if (g.kind === 'render') add(g.src, ['gallery'], g.focus, from);
   }
 
   const teamFile = join(CONTENT, 'team.yml');
@@ -70,7 +71,12 @@ const toHex = ({ r, g, b }: { r: number; g: number; b: number }) =>
   `#${[r, g, b].map((v) => v.toString(16).padStart(2, '0')).join('')}`;
 
 /** Traite un couple ; renvoie l'entrée du manifeste et les fichiers produits (dans le cache). */
-async function processJob({ src, usage, focus, from }: Job): Promise<{ entry: ManifestEntry; files: string[] }> {
+async function processJob({
+  src,
+  usage,
+  focus,
+  from,
+}: Job): Promise<{ entry: ManifestEntry; files: string[] }> {
   const path = join(ORIGINALS_DIR, src);
   if (!existsSync(path)) throw new Error(`${from} : original introuvable, ${path}`);
   const original = await readFile(path);
@@ -88,9 +94,13 @@ async function processJob({ src, usage, focus, from }: Job): Promise<{ entry: Ma
   const meta = await image.metadata();
   const [width, height] = [meta.autoOrient.width, meta.autoOrient.height];
   if ('minOriginalWidth' in config && width < config.minOriginalWidth) {
-    throw new Error(`${from} : ${src} fait ${width} px de large, il en faut ${config.minOriginalWidth} pour l'usage ${usage}`);
+    throw new Error(
+      `${from} : ${src} fait ${width} px de large, il en faut ${config.minOriginalWidth} pour l'usage ${usage}`,
+    );
   }
-  const win = config.ratio ? cropWindow(width, height, config.ratio, focus) : { left: 0, top: 0, width, height };
+  const win = config.ratio
+    ? cropWindow(width, height, config.ratio, focus)
+    : { left: 0, top: 0, width, height };
   const widths = config.widths.filter((w) => w <= win.width);
   if (widths.length === 0) throw new Error(`${from} : ${src} trop petit pour l'usage ${usage}`);
 
@@ -106,9 +116,15 @@ async function processJob({ src, usage, focus, from }: Job): Promise<{ entry: Ma
       // Sharp ne conserve aucune métadonnée sans `withMetadata` (SEC-006).
       const resized = cropped.clone().resize({ width: w, withoutEnlargement: true });
       const encoded =
-        format === 'jpeg' ? resized.jpeg({ quality, progressive: true, mozjpeg: true }) : resized[format]({ quality });
+        format === 'jpeg'
+          ? resized.jpeg({ quality, progressive: true, mozjpeg: true })
+          : resized[format]({ quality });
       const { data, info } = await encoded.toBuffer({ resolveWithObject: true });
-      if (w === config.budget.width && format === config.budget.format && data.length > config.budget.maxBytes) {
+      if (
+        w === config.budget.width &&
+        format === config.budget.format &&
+        data.length > config.budget.maxBytes
+      ) {
         throw new Error(
           `${from} : ${name} pèse ${Math.round(data.length / 1024)} Ko, budget ${config.budget.maxBytes / 1024} Ko (usage ${usage})`,
         );
@@ -135,7 +151,9 @@ async function processJob({ src, usage, focus, from }: Job): Promise<{ entry: Ma
 }
 
 async function main() {
-  await Promise.all([CACHE_DIR, PUBLIC_DIR, 'src/generated'].map((d) => mkdir(d, { recursive: true })));
+  await Promise.all(
+    [CACHE_DIR, PUBLIC_DIR, 'src/generated'].map((d) => mkdir(d, { recursive: true })),
+  );
   const jobs = await collectJobs();
   const manifest: Manifest = {};
   const keep = new Set<string>();
@@ -148,7 +166,8 @@ async function main() {
       (manifest[job.src] ??= {})[job.usage] = entry;
       for (const f of files) {
         keep.add(f);
-        if (!existsSync(join(PUBLIC_DIR, f))) await copyFile(join(CACHE_DIR, f), join(PUBLIC_DIR, f));
+        if (!existsSync(join(PUBLIC_DIR, f)))
+          await copyFile(join(CACHE_DIR, f), join(PUBLIC_DIR, f));
       }
     } catch (error) {
       errors.push(error instanceof Error ? error.message : String(error));
@@ -167,7 +186,9 @@ async function main() {
     .flatMap((usages) => Object.values(usages))
     .map((e) => `[data-image='${e.key}']{background-color:${e.color}}`);
   await writeFile(STYLES_PATH, `@layer blocks{${rules.join('')}}\n`);
-  console.log(`images : ${jobs.length} usage(s), ${keep.size} fichier(s) dans ${PUBLIC_DIR}, manifeste ${basename(MANIFEST_PATH)}`);
+  console.log(
+    `images : ${jobs.length} usage(s), ${keep.size} fichier(s) dans ${PUBLIC_DIR}, manifeste ${basename(MANIFEST_PATH)}`,
+  );
 }
 
 await main();

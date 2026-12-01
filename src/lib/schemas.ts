@@ -4,7 +4,11 @@
  */
 import { z } from 'astro/zod';
 
-export const RESERVED_PROJECT_SLUGS = ['equipements-publics', 'maisons', 'rehabilitations'] as const;
+export const RESERVED_PROJECT_SLUGS = [
+  'equipements-publics',
+  'maisons',
+  'rehabilitations',
+] as const;
 export const SLUG_PATTERN = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
 
 export const isValidProjectSlug = (slug: string): boolean =>
@@ -16,7 +20,9 @@ const text = (max: number, min = 1) => z.string().trim().min(min).max(max);
 export const focus = z.tuple([z.number().min(0).max(1), z.number().min(0).max(1)]);
 
 /** Chemin relatif à `images/originals/`. */
-const originalPath = z.string().regex(/^[a-z0-9/_-]+\.(jpe?g|png|webp)$/, 'chemin dans images/originals/');
+const originalPath = z
+  .string()
+  .regex(/^[a-z0-9/_-]+\.(jpe?g|png|webp)$/, 'chemin dans images/originals/');
 
 export const imageRef = z.object({ src: originalPath, focus: focus.optional() });
 
@@ -27,7 +33,15 @@ export const seo = z
 const alt = text(180, 5);
 
 const galleryItem = z.discriminatedUnion('kind', [
-  z.object({ kind: z.literal('render'), src: originalPath, alt, caption: text(100), focus: focus.optional() }).strict(),
+  z
+    .object({
+      kind: z.literal('render'),
+      src: originalPath,
+      alt,
+      caption: text(100),
+      focus: focus.optional(),
+    })
+    .strict(),
   z
     .object({
       kind: z.literal('drawing'),
@@ -53,7 +67,10 @@ const facts = z
 const wood = z
   .object({
     summary: text(120),
-    items: z.array(z.object({ label: text(40), text: text(200) }).strict()).min(3).max(8),
+    items: z
+      .array(z.object({ label: text(40), text: text(200) }).strict())
+      .min(3)
+      .max(8),
   })
   .strict();
 
@@ -78,13 +95,18 @@ export const projectSchema = z
   .superRefine((p, ctx) => {
     if (p.hasPage) {
       for (const key of ['summary', 'facts', 'wood', 'gallery'] as const) {
-        if (p[key] === undefined) ctx.addIssue({ code: 'custom', path: [key], message: 'requis quand hasPage est vrai' });
+        if (p[key] === undefined)
+          ctx.addIssue({ code: 'custom', path: [key], message: 'requis quand hasPage est vrai' });
       }
     }
     if (p.type === 'house') {
       for (const key of ['client', 'cost'] as const) {
         if (p.facts?.[key] !== undefined) {
-          ctx.addIssue({ code: 'custom', path: ['facts', key], message: 'interdit pour une maison privée' });
+          ctx.addIssue({
+            code: 'custom',
+            path: ['facts', key],
+            message: 'interdit pour une maison privée',
+          });
         }
       }
     }

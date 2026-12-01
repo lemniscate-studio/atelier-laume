@@ -4,3 +4,7 @@ public/img/
 src/generated/
 docs/
 package-lock.json
+AGENTS.md
+.lighthouseci/
+test-results/
+playwright-report/

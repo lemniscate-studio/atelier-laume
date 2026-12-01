@@ -51,7 +51,9 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
   </head>
   <body>
-    <a class="visually-hidden" href="#contenu">{site.skipLink}</a>
+    <a class="visually-hidden" href="#contenu">
+      {site.skipLink}
+    </a>
     <main id="contenu" tabindex="-1">
       <slot />
     </main>

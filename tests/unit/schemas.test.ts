@@ -1,7 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { isValidProjectSlug, projectSchema } from '@/lib/schemas';
 
-const render = (n: number) => ({ kind: 'render', src: `projects/x/${n}.jpg`, alt: 'Vue de la façade', caption: 'Façade' });
+const render = (n: number) => ({
+  kind: 'render',
+  src: `projects/x/${n}.jpg`,
+  alt: 'Vue de la façade',
+  caption: 'Façade',
+});
 
 const publicProject = {
   title: 'École de test',
@@ -13,12 +18,23 @@ const publicProject = {
   summary: 'Une école en bois.',
   cover: { src: 'projects/x/cover.jpg', focus: [0.5, 0.4] },
   coverAlt: 'Façade en bois de l’école',
-  facts: { client: 'la commune', programme: 'École', surface: 820, delivery: '2021-09', mission: 'Complète', cost: 2_100_000 },
-  wood: { summary: 'Épicéa local.', items: [1, 2, 3].map((i) => ({ label: `L${i}`, text: 'Texte' })) },
+  facts: {
+    client: 'la commune',
+    programme: 'École',
+    surface: 820,
+    delivery: '2021-09',
+    mission: 'Complète',
+    cost: 2_100_000,
+  },
+  wood: {
+    summary: 'Épicéa local.',
+    items: [1, 2, 3].map((i) => ({ label: `L${i}`, text: 'Texte' })),
+  },
   gallery: [1, 2, 3, 4].map(render),
 };
 
-const issues = (data: unknown) => projectSchema.safeParse(data).error?.issues.map((i) => i.path.join('.')) ?? [];
+const issues = (data: unknown) =>
+  projectSchema.safeParse(data).error?.issues.map((i) => i.path.join('.')) ?? [];
 
 describe('projectSchema', () => {
   it('accepte une fiche complète', () => {
@@ -44,7 +60,9 @@ describe('projectSchema', () => {
     expect(issues({ ...publicProject, summary: 'x'.repeat(101) })).toEqual(['summary']);
     expect(issues({ ...publicProject, year: 1999 })).toEqual(['year']);
     expect(issues({ ...publicProject, homeOrder: 7 })).toEqual(['homeOrder']);
-    expect(issues({ ...publicProject, cover: { src: 'x.jpg', focus: [1.5, 0] } })).toEqual(['cover.focus.0']);
+    expect(issues({ ...publicProject, cover: { src: 'x.jpg', focus: [1.5, 0] } })).toEqual([
+      'cover.focus.0',
+    ]);
     expect(issues({ ...publicProject, gallery: [1, 2, 3].map(render) })).toEqual(['gallery']);
     expect(issues({ ...publicProject, coverAlt: 'abc' })).toEqual(['coverAlt']);
   });
@@ -57,7 +75,14 @@ describe('projectSchema', () => {
 describe('isValidProjectSlug', () => {
   it('refuse les slugs réservés aux filtres et les formats invalides', () => {
     expect(isValidProjectSlug('ecole-de-saint-pierre')).toBe(true);
-    for (const slug of ['maisons', 'equipements-publics', 'rehabilitations', 'Ecole', 'a--b', '-a']) {
+    for (const slug of [
+      'maisons',
+      'equipements-publics',
+      'rehabilitations',
+      'Ecole',
+      'a--b',
+      '-a',
+    ]) {
       expect(isValidProjectSlug(slug)).toBe(false);
     }
   });
