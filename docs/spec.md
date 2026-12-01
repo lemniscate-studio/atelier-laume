@@ -507,6 +507,7 @@ Les ratios, largeurs et `sizes` se calent sur les maquettes en P0 (T-P0-01) : se
 4. Encoder dans les formats de l'usage ; aucune métadonnée conservée (jamais de `withMetadata`).
 5. Nommer `<id>-<usage>-<largeur>.<hash8>.<ext>`, où le hash couvre l'original et la configuration de l'usage, et écrire dans `public/img/`.
 6. Écrire `src/generated/images.json` : par original et par usage, largeur et hauteur de chaque variante, `srcset` par format, couleur dominante (fond d'attente de l'image).
+   La couleur dominante est servie par une feuille générée, `src/generated/images.css` (une règle `[data-image]` par entrée) : un attribut `style` en ligne violerait la CSP `style-src 'self'` (§9.2).
 7. Supprimer de `public/img/` les fichiers qui ne figurent plus dans le manifeste.
 
 **Échecs bloquants** : original introuvable, original trop petit pour `hero` (< 2400 px) ou `og`, point focal hors de [0, 1], image d'un contenu sans entrée dans le manifeste, variante au-delà de son budget de poids (dernière colonne du tableau).

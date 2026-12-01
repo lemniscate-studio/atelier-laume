@@ -1,0 +1,37 @@
+---
+/**
+ * Seule façon d'afficher un visuel (ADR-007) : lit le manifeste produit par le script Sharp.
+ * Usage `og` exclu : il ne sert qu'aux métadonnées.
+ */
+import manifest from '@/generated/images.json';
+import { USAGES, type Manifest, type UsageName } from '../../../scripts/images/config.ts';
+
+interface Props {
+  src: string;
+  usage: Exclude<UsageName, 'og'>;
+  alt: string;
+  loading?: 'lazy' | 'eager';
+  fetchpriority?: 'high' | 'auto';
+  class?: string;
+}
+
+const { src, usage, alt, loading = 'lazy', fetchpriority, class: className } = Astro.props;
+const entry = (manifest as Manifest)[src]?.[usage];
+if (!entry) throw new Error(`Image absente du manifeste : ${src} (${usage}). Lancer npm run images.`);
+const { sizes } = USAGES[usage];
+---
+
+<picture class={className}>
+  {entry.srcset.avif && <source type="image/avif" srcset={entry.srcset.avif} sizes={sizes} />}
+  {entry.srcset.webp && <source type="image/webp" srcset={entry.srcset.webp} sizes={sizes} />}
+  <img
+    src={entry.fallback}
+    alt={alt}
+    width={entry.width}
+    height={entry.height}
+    loading={loading}
+    fetchpriority={fetchpriority}
+    decoding="async"
+    data-image={entry.key}
+  />
+</picture>
