@@ -43,6 +43,8 @@ const href = projectHref(project);
       grid-template: 100% / 100%;
       block-size: 100%;
       overflow: hidden;
+      --pad: var(--space-s-m);
+
       background-color: var(--color-brand-shade-50);
       color: var(--color-neutral-light);
     }
@@ -52,30 +54,38 @@ const href = projectHref(project);
       grid-area: 1 / 1;
     }
 
+    /* Survol : l'image se resserre de --pad sur trois côtés (clip-path, sans mise en page) et la
+       légende, opaque et au-dessus, monte depuis le bas avec le même --pad : marge égale tout
+       autour du groupe image + légende, quelle que soit la hauteur de la légende. */
     .project-card__image {
       min-block-size: 0;
+      clip-path: inset(0);
+      transition: clip-path var(--duration-slow) var(--ease-out);
     }
 
     .project-card__image img {
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      transition: scale var(--duration-base) var(--ease-out);
     }
 
     .project-card__caption {
+      z-index: 1;
       align-self: end;
-      padding: var(--space-s-m);
-      font-size: var(--step--1);
+      padding: var(--pad);
+      background-color: var(--color-brand-shade-50);
+      font-size: var(--step-0);
+      font-weight: 700;
       line-height: var(--leading-tight);
-      opacity: 0;
-      transition: opacity var(--duration-base) var(--ease-out);
+      translate: 0 100%;
+      transition: translate var(--duration-slow) var(--ease-out);
     }
 
     .project-card__title {
       display: inline;
       font-size: inherit;
       font-weight: inherit;
+      color: var(--color-neutral-light)
     }
 
     .project-card__title::after {
@@ -87,24 +97,26 @@ const href = projectHref(project);
     }
 
     .project-card__title a {
-      color: inherit;
+      color: var(--color-neutral-light);
       text-decoration: none;
     }
 
-    /* Lien étendu à toute la carte. */
+    /* Lien étendu à toute la carte. La légende porte un `translate` (au repos et pendant le
+       survol), qui en fait le bloc de référence de ce pseudo-élément : `inset: 0` ne couvrirait
+       qu'elle. On déborde largement et l'`overflow: hidden` de la carte rogne la zone cliquable
+       à la carte, quel que soit l'état de l'animation. */
     .project-card__title a::before {
       content: '';
       position: absolute;
-      inset: 0;
+      inset: -100vmax;
     }
 
-    .project-card:is(:hover, :focus-within) .project-card__image img {
-      scale: 0.84 0.78;
-      translate: 0 -8%;
+    .project-card:is(:hover, :focus-within) .project-card__image {
+      clip-path: inset(var(--pad) var(--pad) 0);
     }
 
     .project-card:is(:hover, :focus-within) .project-card__caption {
-      opacity: 1;
+      translate: none;
     }
 
     .project-card:has(a:focus-visible) {
@@ -114,13 +126,6 @@ const href = projectHref(project);
 
     .project-card a:focus-visible {
       outline: none;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-      .project-card:is(:hover, :focus-within) .project-card__image img {
-        scale: none;
-        translate: none;
-      }
     }
   }
 </style>

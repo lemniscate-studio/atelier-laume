@@ -31,11 +31,12 @@ const { class: className, label } = Astro.props;
       font: inherit;
       text-align: start;
       cursor: pointer;
+      text-decoration: underline transparent;
+      text-underline-offset: 0.2em;
     }
 
     .study-button:hover {
-      text-decoration: underline;
-      text-underline-offset: 0.2em;
+      text-decoration-color: currentcolor;
     }
   }
 </style>

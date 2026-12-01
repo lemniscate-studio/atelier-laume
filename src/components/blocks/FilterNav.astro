@@ -39,8 +39,12 @@ const { label, filters, countLabel } = Astro.props;
       padding-inline: var(--space-xs);
       border: var(--border-thin) solid currentcolor;
       color: var(--text-muted);
-      font-size: var(--step--1);
+      font-size: var(--step-0);
+      font-weight: 500;
       text-decoration: none;
+      transition:
+        background-color var(--duration-quick) var(--ease-out),
+        color var(--duration-quick) var(--ease-out);
     }
 
     .filter-nav a:hover,

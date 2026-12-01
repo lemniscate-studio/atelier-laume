@@ -52,10 +52,13 @@ const { tiles } = Astro.props;
       inline-size: 100%;
       block-size: 100%;
       object-fit: cover;
-      transition: scale var(--duration-base) var(--ease-out);
+      transition: scale var(--duration-slow) var(--ease-out);
     }
 
+    /* Sans z-index, l'image zoomée (contexte d'empilement) passe devant le voile et le texte
+       jusqu'à la fin de sa transition de retour. */
     .tile__body {
+      z-index: 1;
       display: grid;
       place-content: center;
       gap: var(--space-2xs);
@@ -65,8 +68,17 @@ const { tiles } = Astro.props;
     }
 
     .tile__title {
-      font-size: var(--step-4);
+      font-size: var(--step-5);
       line-height: var(--leading-tight);
+      font-weight: 500;
+      text-decoration: underline transparent;
+      text-decoration-thickness: var(--border-thin);
+      text-underline-offset: 0.15em;
+      transition: text-decoration-color var(--duration-quick) var(--ease-out);
+    }
+
+    .tile:is(:hover, :focus-visible) .tile__title {
+      text-decoration-color: currentcolor;
     }
 
     .tile__arrow {
@@ -78,7 +90,8 @@ const { tiles } = Astro.props;
     .tile__text {
       max-inline-size: 26ch;
       margin-inline: auto;
-      font-size: var(--step-0);
+      font-size: var(--step-1);
+      font-weight: 500;
     }
 
     .tile:hover .tile__image img,

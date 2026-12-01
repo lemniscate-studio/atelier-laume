@@ -12,6 +12,7 @@
   --step-3: clamp(1.944rem, 1.7806rem + 0.7144vi, 2.4414rem); /* 31.1→39.1 px, ×1.26 */
   --step-4: clamp(2.3328rem, 2.0966rem + 1.0326vi, 3.0518rem); /* 37.3→48.8 px, ×1.31 */
   --step-5: clamp(2.7994rem, 2.4658rem + 1.4583vi, 3.8147rem); /* 44.8→61.0 px, ×1.36 */
+  --step-6: clamp(3.3592rem, 2.8963rem + 2.0239vw, 4.7684rem);
   --space-3xs: clamp(0.2813rem, 0.271rem + 0.0449vi, 0.3125rem);
   --space-2xs: clamp(0.5625rem, 0.542rem + 0.0898vi, 0.625rem);
   --space-xs: clamp(0.8438rem, 0.8129rem + 0.1346vi, 0.9375rem);
@@ -55,7 +56,11 @@
   --color-neutral-muted: color-mix(in oklab, var(--color-neutral-light) 78%, var(--color-brand));
   --color-overlay: color-mix(in srgb, var(--color-brand-shade-90) 60%, transparent);
 
-  --duration-base: 300ms;
+  /* Mouvement calme : trois durées seulement, une seule décélération longue (ease-out quint),
+     sans rebond. Plus la surface animée est grande, plus le geste est lent. */
+  --duration-quick: 400ms; /* couleurs, soulignés */
+  --duration-base: 700ms; /* fondus de légende, transitions de page */
+  --duration-slow: 1200ms; /* zooms d'image */
   --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
 
   --border-thin: 1px;

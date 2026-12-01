@@ -1,5 +1,8 @@
 ---
-/** Lien d'appel des maquettes : case flèche + case libellé. `context` complète le nom accessible. */
+/**
+ * Lien d'appel des maquettes : case flèche + case libellé. `context` complète le nom accessible.
+ * Au survol, la flèche glisse à droite du libellé.
+ */
 import Arrow from '@/assets/icons/arrow-right.svg';
 
 interface Props {
@@ -11,8 +14,10 @@ const { href, label, context } = Astro.props;
 ---
 
 <a class="arrow-link" href={href}>
-  <span class="arrow-link__icon">
-    <Arrow aria-hidden="true" />
+  <span class="arrow-link__track" aria-hidden="true">
+    <span class="arrow-link__icon">
+      <Arrow />
+    </span>
   </span>
   <span class="arrow-link__label">
     {label}
@@ -22,39 +27,67 @@ const { href, label, context } = Astro.props;
 
 <style>
   @layer blocks {
+    /* La flèche vit dans un rail aussi large que le lien : translater le rail de
+       « 100 % − une case » amène la flèche au bord droit sans connaître la largeur du libellé,
+       en `translate` seulement. */
     .arrow-link {
+      --icon-size: var(--space-xl);
+      --icon-gap: var(--space-3xs);
+
+      position: relative;
       display: inline-flex;
-      gap: var(--space-3xs);
+      min-block-size: var(--icon-size);
+      padding-inline-start: calc(var(--icon-size) + var(--icon-gap));
       color: var(--text-muted);
       text-decoration: none;
       font-size: var(--step--1);
-      min-block-size: var(--space-xl);
     }
 
-    .arrow-link > span {
+    .arrow-link__track {
+      position: absolute;
+      inset: 0;
+      transition: translate var(--duration-quick) var(--ease-out);
+    }
+
+    .arrow-link__icon,
+    .arrow-link__label {
       display: grid;
       place-items: center;
       border: var(--border-thin) solid currentcolor;
       transition:
-        background-color var(--duration-base) var(--ease-out),
-        color var(--duration-base) var(--ease-out);
+        translate var(--duration-quick) var(--ease-out),
+        background-color var(--duration-quick) var(--ease-out),
+        color var(--duration-quick) var(--ease-out);
     }
 
     .arrow-link__icon {
-      aspect-ratio: 1;
-      inline-size: var(--space-xl);
+      inline-size: var(--icon-size);
+      block-size: 100%;
     }
 
     .arrow-link__icon svg {
       inline-size: var(--space-s);
     }
 
+    /* Libellé opaque et au-dessus du rail : la flèche passe dessous sans transparaître. */
     .arrow-link__label {
+      position: relative;
+      z-index: 1;
+      background-color: var(--surface);
       padding-inline: var(--space-xs-s);
+      font-weight: 500;
+      font-size: var(--step-0);
     }
 
-    .arrow-link:hover > span,
-    .arrow-link:focus-visible > span {
+    .arrow-link:is(:hover, :focus-visible) .arrow-link__track {
+      translate: calc(100% - var(--icon-size));
+    }
+
+    .arrow-link:is(:hover, :focus-visible) .arrow-link__label {
+      translate: calc(-1 * (var(--icon-size) + var(--icon-gap)));
+    }
+
+    .arrow-link:is(:hover, :focus-visible) :is(.arrow-link__icon, .arrow-link__label) {
       background-color: var(--text-muted);
       color: var(--surface);
     }

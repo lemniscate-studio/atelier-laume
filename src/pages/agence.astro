@@ -77,13 +77,25 @@ const team = (await getCollection('team')).sort(
       object-fit: cover;
     }
 
+    /* Un <img> n'a pas de ::after (élément remplacé) : le voile vit sur le conteneur. */
+    .agency__hero::after {
+      content: '';
+      grid-area: 1 / 1;
+      background: var(--color-overlay);
+    }
+
     .agency__hero h1 {
+      z-index: 1;
       align-self: start;
       max-inline-size: 28ch;
       padding: var(--space-m-l);
-      background: linear-gradient(var(--color-overlay), transparent);
-      font-size: var(--step-5);
+      font-size: var(--step-6);
+      font-weight: 700;
       color: var(--text);
+    }
+
+    #equipe {
+      font-weight: 700;
     }
 
     @media (orientation: portrait) {
@@ -115,8 +127,9 @@ const team = (await getCollection('team')).sort(
 
     .agency__grid figcaption {
       margin-block-start: var(--space-3xs);
-      font-size: var(--step--1);
+      font-size: var(--step-1);
       color: var(--text-muted);
+      font-weight: 500;
     }
 
     .agency__join {
@@ -125,7 +138,8 @@ const team = (await getCollection('team')).sort(
       gap: var(--space-s);
       padding-block-start: var(--space-2xl-3xl);
       text-align: center;
-      font-size: var(--step-2);
+      font-size: var(--step-3);
+      font-weight: 500;
       color: var(--heading);
     }
   }

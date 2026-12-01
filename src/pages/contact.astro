@@ -64,7 +64,7 @@ const { contact } = await getPage('site');
 <style>
   @layer blocks {
     .contact {
-      --flow-space: var(--space-xl);
+      --flow-space: var(--space-xl); 
 
       padding-block: var(--space-m) var(--space-xl-2xl);
     }
@@ -85,6 +85,10 @@ const { contact } = await getPage('site');
 
     .contact section {
       --flow-space: var(--space-s);
+    }
+
+    section * {
+      font-size: var(--step-1);
     }
 
     .contact h2 {

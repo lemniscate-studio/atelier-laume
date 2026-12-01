@@ -26,11 +26,13 @@ h3 {
 }
 
 h1 {
-  font-size: var(--step-5);
+  font-size: var(--step-6);
+  font-weight: 700;
 }
 
 h2 {
   font-size: var(--step-4);
+  font-weight: 700;
 }
 
 h3 {
@@ -49,6 +51,12 @@ a {
   text-underline-offset: 0.2em;
 }
 
+/* Soulignés de survol : le trait est toujours là, transparent, et se révèle en fondu. */
+a,
+button {
+  transition: text-decoration-color var(--duration-quick) var(--ease-out);
+}
+
 :focus-visible {
   outline: var(--focus-width) solid var(--focus);
   outline-offset: var(--focus-offset);
@@ -56,6 +64,12 @@ a {
 
 @view-transition {
   navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: var(--duration-base);
+  animation-timing-function: var(--ease-out);
 }
 
 @media (prefers-reduced-motion: reduce) {

@@ -27,11 +27,6 @@ const typeLabels = {
     <ProjectCollage projects={selection} typeLabels={typeLabels} heading="h2" />
     <ArrowLink href={home.projectsCta.href} label={home.projectsCta.label} />
     <Approach title={home.approach.title} items={home.approach.items} />
-    <ArrowLink
-      href={home.approach.cta.href}
-      label={home.approach.cta.label}
-      context={home.approach.cta.context}
-    />
     <Figures figures={home.figures} />
   </div>
   <div class="home__tiles">
@@ -50,6 +45,7 @@ const typeLabels = {
     .home h1 {
       max-inline-size: 20ch;
       padding-block-start: var(--space-s-3xl);
+      font-size: var(--step-6);
     }
 
     .home :global(.arrow-link) {

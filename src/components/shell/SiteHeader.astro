@@ -74,21 +74,90 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
       inline-size: var(--space-3xl);
     }
 
+    /* Les liens restent espacés, mais leurs <li> se touchent (demi-gouttière de chaque côté) :
+       le pointeur ne quitte jamais la liste en passant d'un lien à l'autre. */
     .site-header__nav ul {
-      --gutter: var(--space-m-l);
+      --gutter: 0;
+      --box-pad: var(--space-2xs);
+      --half-gap: calc(var(--space-m-l) / 2);
+
+      position: relative;
+      isolation: isolate;
+      margin-inline: calc(-1 * var(--half-gap));
+    }
+
+    .site-header__nav li {
+      padding-inline: calc(var(--half-gap) - var(--box-pad));
+    }
+
+    .site-header__nav a {
+      display: block;
+      padding: var(--space-3xs) var(--box-pad);
     }
 
     .site-header a {
       font-size: var(--step-1);
       color: var(--text-muted);
-      text-decoration: none;
-    }
-
-    .site-header__nav a:hover,
-    .site-header a[aria-current='page'] {
-      text-decoration: underline;
+      text-decoration: underline transparent;
       text-decoration-thickness: var(--border-thin);
       text-underline-offset: 0.3em;
+      font-weight: 500;
+    }
+
+    .site-header a[aria-current='page'] {
+      text-decoration-color: currentcolor;
+    }
+
+    .menu a:hover {
+      text-decoration-color: currentcolor;
+    }
+
+    /* Sans JS : fond de marque sur le lien survolé. */
+    .site-header__nav li:is(:hover, :has(:focus-visible)) > a {
+      background: var(--color-brand);
+      color: var(--color-neutral-light);
+    }
+
+    /* Case de survol unique pilotée par nav-box.ts (translate + scale). Le texte passe en clair
+       sur le lien où se trouve la case (`data-boxed`), pas sur le <li> survolé : entre deux liens,
+       le texte et la case restent ensemble. Même durée, même courbe que le glissement. */
+    .has-box li > a {
+      transition:
+        color var(--duration-quick) var(--ease-out),
+        text-decoration-color var(--duration-quick) var(--ease-out);
+    }
+
+    .has-box li:is(:hover, :has(:focus-visible)) > a {
+      background: none;
+      color: var(--text-muted);
+    }
+
+    .has-box li > a[data-boxed] {
+      color: var(--color-neutral-light);
+    }
+
+    .has-box::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      z-index: -1;
+      background: var(--color-brand);
+      opacity: 0;
+      transform-origin: 0 0;
+      translate: var(--box-x) var(--box-y);
+      scale: var(--box-sx) var(--box-sy);
+
+      /* Cachée : apparaît et s'efface sur place (le script la pose avant de l'afficher). */
+      transition: opacity var(--duration-quick) var(--ease-out);
+    }
+
+    /* Visible : position et largeur glissent ensemble, même durée, même courbe. */
+    .has-box[data-box]::before {
+      opacity: 1;
+      transition:
+        opacity var(--duration-quick) var(--ease-out),
+        translate var(--duration-quick) var(--ease-out),
+        scale var(--duration-quick) var(--ease-out);
     }
 
     .site-header__toggle,
@@ -158,3 +227,7 @@ const isCurrent = (href: string) => (href === '/' ? path === '/' : path.startsWi
     }
   }
 </style>
+
+<script>
+  import '@/scripts/nav-box';
+</script>

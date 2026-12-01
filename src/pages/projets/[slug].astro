@@ -89,18 +89,25 @@ const site = await getPage('site');
       object-fit: cover;
     }
 
+    /* Un <img> n'a pas de ::after (élément remplacé) : le voile vit sur le conteneur. */
+    .project__hero::after {
+      content: '';
+      grid-area: 1 / 1;
+      background: var(--color-overlay);
+    }
+
     .project__hero-text {
+      z-index: 1;
       align-self: center;
       inline-size: 100%;
-      background: linear-gradient(transparent, var(--color-overlay) 25% 75%, transparent);
       padding-block: var(--space-l);
       text-align: end;
       color: var(--text);
     }
 
     .project__hero h1 {
-      font-size: var(--step-5);
-      font-weight: 800;
+      font-size: var(--step-6);
+      font-weight: 900;
       text-transform: uppercase;
       overflow-wrap: anywhere;
     }
@@ -108,7 +115,8 @@ const site = await getPage('site');
     .project__hero p {
       max-inline-size: none;
       margin-block-start: var(--space-2xs);
-      font-size: var(--step-1);
+      font-size: var(--step-2);
+      font-weight: 500;
     }
 
     .project {
