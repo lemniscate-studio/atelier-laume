@@ -1,0 +1,16 @@
+# Singleton `site` (spec §7.4). Textes provisoires : à remplacer par la copie (T-P2-03).
+page: site
+name: Atelier Laume
+logoAlt: Atelier Laume, accueil
+skipLink: Aller au contenu
+studyNotice: '[Mention du projet d’étude : texte de la copie]'
+copyright: '[Copyright : texte de la copie]'
+ogImage:
+  src: site/og-default.jpg
+ogImageAlt: '[Texte alternatif de l’image de partage]'
+notFound:
+  title: '[Titre de la 404]'
+  text: '[Texte de la 404 : copie]'
+seo:
+  title: Atelier Laume
+  description: '[Description par défaut : onglet « Communs » de la copie]'
