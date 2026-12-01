@@ -1,0 +1,14 @@
+---
+// | `/404.html` | `site` | NotFound | titre (texte) | — | servie avec le statut 404 par le CDN |
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage } from '@/lib/content';
+
+const { notFound } = await getPage('site');
+---
+
+<BaseLayout title={notFound.title}>
+  <div class="wrapper region flow">
+    <h1>{notFound.title}</h1>
+    <p>{notFound.text}</p>
+  </div>
+</BaseLayout>

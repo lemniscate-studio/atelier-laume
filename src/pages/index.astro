@@ -1,0 +1,14 @@
+---
+// | `/` | `home`, `projects` (sélection ordonnée), `site` | Home | image d'ouverture (École de Saint-Pierre) | `motion` | tuiles « Votre maison » → `/contact/#avant-de-nous-ecrire`, « Votre commune » → `/projets/equipements-publics/` |
+// Page témoin (M1) : remplacée par l'accueil complet en T-P3-03.
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import { getPage } from '@/lib/content';
+
+const site = await getPage('site');
+---
+
+<BaseLayout>
+  <div class="wrapper region">
+    <h1>{site.name}</h1>
+  </div>
+</BaseLayout>

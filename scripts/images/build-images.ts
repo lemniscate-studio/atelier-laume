@@ -104,11 +104,10 @@ async function processJob({ src, usage, focus, from }: Job): Promise<{ entry: Ma
     for (const [format, quality] of Object.entries(config.formats) as [Format, number][]) {
       const name = `${id}-${usage}-${w}.${hash}.${EXT[format]}`;
       // Sharp ne conserve aucune métadonnée sans `withMetadata` (SEC-006).
-      const { data, info } = await cropped
-        .clone()
-        .resize({ width: w, withoutEnlargement: true })
-        [format]({ quality, ...(format === 'jpeg' ? { progressive: true, mozjpeg: true } : {}) })
-        .toBuffer({ resolveWithObject: true });
+      const resized = cropped.clone().resize({ width: w, withoutEnlargement: true });
+      const encoded =
+        format === 'jpeg' ? resized.jpeg({ quality, progressive: true, mozjpeg: true }) : resized[format]({ quality });
+      const { data, info } = await encoded.toBuffer({ resolveWithObject: true });
       if (w === config.budget.width && format === config.budget.format && data.length > config.budget.maxBytes) {
         throw new Error(
           `${from} : ${name} pèse ${Math.round(data.length / 1024)} Ko, budget ${config.budget.maxBytes / 1024} Ko (usage ${usage})`,
