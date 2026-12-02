@@ -7,6 +7,11 @@ import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
 import { getPage } from '@/lib/content';
 
 const agency = await getPage('agency');
+// « de » s'élide devant une voyelle : Portrait d’Inès Vachoux (copie « Agence »).
+const portraitAlt = (name: string) =>
+  agency.portraitAlt
+    .replace(/\bde \{name\}/, /^[aeiouyàâéèêëîïôûü]/i.test(name) ? 'd’{name}' : '$&')
+    .replace('{name}', name);
 // Associés d'abord, puis ordre manuel (spec §7.2).
 const team = (await getCollection('team')).sort(
   (a, b) => Number(b.data.partner) - Number(a.data.partner) || a.data.order - b.data.order,
@@ -37,7 +42,7 @@ const team = (await getCollection('team')).sort(
               <ResponsiveImage
                 src={data.portrait.src}
                 usage="portrait"
-                alt={agency.portraitAlt.replace('{name}', data.name)}
+                alt={portraitAlt(data.name)}
               />
               <figcaption>
                 {data.name}, {data.role}

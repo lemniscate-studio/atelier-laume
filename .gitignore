@@ -162,3 +162,7 @@ src/generated/
 .lighthouseci/
 test-results/
 playwright-report/
+
+# pnpm local : la CI et le dépôt utilisent npm (package-lock.json)
+pnpm-lock.yaml
+pnpm-workspace.yaml

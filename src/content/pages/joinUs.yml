@@ -5,16 +5,16 @@ images:
   side: { src: team/equipe.jpg, alt: Quatre membres de l’équipe autour d’un ordinateur }
   wide:
     {
-      src: agency/bureaux.jpg,
+      src: agency/bureau.jpg,
       focus: [0.5, 0.6],
       alt: 'Les bureaux de l’agence, vastes et lumineux',
     }
 openTitle: Postes ouverts
 labels: { experience: 'Expérience :', missions: 'Missions :', apply: 'Pour postuler :' }
-empty: '[État vide : aucun poste ouvert, texte de la copie]'
+empty: 'Aucun poste n’est ouvert en ce moment. Nous lisons quand même chaque candidature spontanée : voir ci-dessous.'
 spontaneous:
   title: Candidature spontanée
-  text: Envoyez-nous votre CV et un portfolio de 10 pages maximum, en PDF à [email]. Nous répondons à chaque candidature, en général sous trois semaines.
+  text: Envoyez-nous votre CV et un portfolio de 10 pages maximum, en PDF à recrutement@atelier-laume.fr. Nous répondons à chaque candidature, en général sous trois semaines.
 seo:
   title: Nous rejoindre · Atelier Laume
-  description: '[Description de la page recrutement : copie]'
+  description: 'Architectes et chefs de projet : rejoignez une agence de neuf personnes à Chambéry, qui construit en bois, en montagne.'

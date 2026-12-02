@@ -19,7 +19,9 @@ const icons = {
 
 <footer class="site-footer region" data-theme="earth">
   <div class="wrapper flow">
-    <Logo class="site-footer__logo" aria-hidden="true" />
+    <a class="site-footer__logo" href="/" aria-label={site.logoAlt}>
+      <Logo aria-hidden="true" />
+    </a>
     <ul class="site-footer__socials cluster" role="list" aria-label={site.footer.socials}>
       {site.socials.map(({ label, icon }) => {
         const Icon = icons[icon];
@@ -84,6 +86,7 @@ const icons = {
     }
 
     .site-footer__logo {
+      display: block;
       inline-size: var(--space-3xl);
     }
 

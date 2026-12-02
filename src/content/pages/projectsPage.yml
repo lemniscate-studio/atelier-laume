@@ -9,16 +9,17 @@ types:
 count: projets
 departments: { '73': Savoie, '74': Haute-Savoie }
 factLabels:
-  location: Localisation
+  location: 'Localisation :'
   client: 'Maître d’ouvrage :'
-  programme: 'Structure :'
+  programme: 'Programme :'
   surface: 'Surface :'
   delivery: 'Livraison :'
   mission: 'Mission :'
+  structure: 'Structure :'
   cost: 'Coût des travaux :'
   award: 'Distinction :'
 aiCredit: Visuel généré par IA
 galleryLabel: Images du projet
 seo:
   title: Projets · Atelier Laume
-  description: '[Description de la liste des projets : copie]'
+  description: 'Équipements publics, maisons et réhabilitations en bois, dans les Alpes : les projets de l’Atelier Laume, de l’esquisse au chantier.'

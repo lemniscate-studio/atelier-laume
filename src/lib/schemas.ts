@@ -64,9 +64,10 @@ const galleryItem = z.discriminatedUnion('kind', [
 const facts = z
   .object({
     client: text(80).optional(),
-    programme: text(90),
+    programme: text(120),
     surface: z.number().positive(),
     delivery: z.string().regex(/^\d{4}-(0[1-9]|1[0-2])$/, 'YYYY-MM'),
+    structure: text(160).optional(),
     mission: text(80).optional(),
     cost: z.number().positive().optional(),
     award: text(120).optional(),
@@ -229,6 +230,7 @@ export const projectsPageSchema = z
         surface: text(30),
         delivery: text(30),
         mission: text(30),
+        structure: text(30),
         cost: text(30),
         award: text(30),
       })

@@ -30,9 +30,34 @@ const reveals = () => {
   document.documentElement.classList.add('js-motion');
 };
 
+// Écrans sans survol : état « survol » sur une seule carte de projet à la fois, la dernière
+// entrée entièrement à l'écran ; retiré quand elle en est complètement sortie.
+const cardsInView = () => {
+  if (!matchMedia('(hover: none)').matches) return;
+  let active: Element | undefined;
+  const io = new IntersectionObserver(
+    (entries) => {
+      for (const e of entries) {
+        // 0,99 et non 1 : les positions fractionnaires donnent parfois 0,999.
+        if (e.intersectionRatio >= 0.99 && e.target !== active) {
+          active?.classList.remove('is-in-view');
+          active = e.target;
+          active.classList.add('is-in-view');
+        } else if (!e.isIntersecting && e.target === active) {
+          active.classList.remove('is-in-view');
+          active = undefined;
+        }
+      }
+    },
+    { threshold: [0, 0.99] },
+  );
+  for (const el of document.querySelectorAll('.project-card')) io.observe(el);
+};
+
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const start = async () => {
     reveals();
+    cardsInView();
     const { default: Lenis } = await import('lenis');
     // Réglages prudents : lissage court. Ancres laissées au navigateur (`anchors` de Lenis
     // n'annule pas le saut natif) : saut et focus natifs, Lenis se recale sur l'événement scroll.

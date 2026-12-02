@@ -1,5 +1,5 @@
 ---
-/** Fiche technique (spec §7.1.1) : `dl`, aucun champ absent rendu. */
+/** Fiche technique (spec §7.1.1) : `dl` dans l'ordre de la copie, aucun champ absent rendu ; `mission` n'est plus affichée. */
 import { formatCost, formatDelivery, formatSurface } from '@/lib/projects';
 
 interface Props {
@@ -14,6 +14,7 @@ interface Props {
           surface: number;
           delivery: string;
           mission?: string | undefined;
+          structure?: string | undefined;
           cost?: number | undefined;
           award?: string | undefined;
         }
@@ -22,7 +23,15 @@ interface Props {
   labels: {
     departments: Record<'73' | '74', string>;
     factLabels: Record<
-      'location' | 'client' | 'programme' | 'surface' | 'delivery' | 'mission' | 'cost' | 'award',
+      | 'location'
+      | 'client'
+      | 'programme'
+      | 'surface'
+      | 'delivery'
+      | 'mission'
+      | 'structure'
+      | 'cost'
+      | 'award',
       string
     >;
   };
@@ -32,11 +41,11 @@ const f = project.facts;
 const rows = f
   ? [
       [labels.factLabels.location, `${project.commune}, ${labels.departments[project.department]}`],
-      [labels.factLabels.client, f.client],
+      [labels.factLabels.programme, f.programme],
       [labels.factLabels.surface, formatSurface(f.surface)],
       [labels.factLabels.delivery, formatDelivery(f.delivery)],
-      [labels.factLabels.programme, f.programme],
-      [labels.factLabels.mission, f.mission],
+      [labels.factLabels.structure, f.structure],
+      [labels.factLabels.client, f.client],
       [labels.factLabels.cost, f.cost && formatCost(f.cost)],
       [labels.factLabels.award, f.award],
     ].filter((row): row is [string, string] => Boolean(row[1]))
@@ -82,6 +91,11 @@ const rows = f
     .fact-sheet dd {
       margin: 0;
       font-weight: 700;
+    }
+
+    /* La copie écrit les valeurs en minuscule ; la maquette les ouvre par une capitale. */
+    .fact-sheet dd::first-letter {
+      text-transform: uppercase;
     }
   }
 </style>

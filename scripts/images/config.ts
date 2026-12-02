@@ -54,7 +54,7 @@ export const USAGES = {
   feature: {
     ratio: null,
     widths: [480, 720, 1080, 1600, 2000],
-    formats: { avif: 55, webp: 78 },
+    formats: { avif: 52, webp: 78 },
     sizes: '(min-width: 48em) 75vw, 100vw',
     budget: { width: 1080, format: 'avif', maxBytes: 150 * KB },
   },
@@ -82,6 +82,11 @@ export const USAGES = {
 } as const satisfies Record<string, Usage>;
 
 export type UsageName = keyof typeof USAGES;
+
+/** Originaux admis sous `minOriginalWidth` (spec §11.3) : exceptions acceptées une à une. */
+export const UNDERSIZED_ORIGINALS: readonly string[] = [
+  'projects/salle-polyvalente-des-bauges/01-principale.jpg', // 1792 px, fiche sans autre visuel extérieur
+];
 
 export const ORIGINALS_DIR = 'images/originals';
 export const PUBLIC_DIR = 'public/img';
