@@ -48,23 +48,23 @@ const { dialog } = Astro.props;
       font-size: var(--step-2);
     }
 
+    /* Deux boutons identiques : fond blanc, texte brand ; inversés au survol. */
     .study-dialog :is(a, button) {
       padding: var(--space-2xs) var(--space-s);
-      border: var(--border-thin) solid currentcolor;
-      background: none;
-      color: var(--text-muted);
+      border: var(--border-thin) solid var(--color-brand);
+      background-color: var(--color-neutral-light);
+      color: var(--color-brand);
       font: inherit;
       text-decoration: none;
       cursor: pointer;
+      transition:
+        background-color var(--duration-quick) var(--ease-out),
+        color var(--duration-quick) var(--ease-out);
     }
 
-    .study-dialog__cta {
-      background-color: var(--text-muted);
-      color: var(--surface);
-    }
-
-    .study-dialog__cta:is(a) {
-      color: var(--surface);
+    .study-dialog :is(a, button):hover {
+      background-color: var(--color-brand);
+      color: var(--color-neutral-light);
     }
   }
 </style>

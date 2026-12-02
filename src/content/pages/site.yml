@@ -1,4 +1,4 @@
-# Singleton `site` (spec §7.4). Textes repris des maquettes ; les [crochets] attendent la copie.
+# Singleton `site` (spec §7.4).
 page: site
 name: Atelier Laume
 logoAlt: Atelier Laume, accueil
@@ -34,21 +34,21 @@ socials:
 studyNotice: Site d’étude réalisé par Lemniscate. L’Atelier Laume est un client fictif ; les visuels sont générés par IA.
 copyright: © Atelier Laume 2027
 studyDialog:
-  title: '[Titre du message du prototype]'
-  text: '[L’Atelier Laume est un client fictif : ces coordonnées ne mènent nulle part. Texte de la copie.]'
+  title: Projet fictif
+  text: 'Ces coordonnées ne mènent nulle part : l’Atelier Laume est un client fictif, imaginé par Lemniscate pour une étude de cas. Les projets n’ont jamais été construits et les images sont générées par IA. Le site, lui, est réel : c’est le travail que le studio livre à ses clients.'
   cta:
     label: Découvrir Lemniscate
-    href: https://example.org/?utm_source=atelier-laume
+    href: https://www.lemniscate.studio/?utm_source=atelier-laume
   close: Fermer
 ogImage:
-  src: site/og-default.jpg
-ogImageAlt: '[Texte alternatif de l’image de partage]'
+  src: projects/ecole-de-saint-pierre/01-principale.jpg
+ogImageAlt: L’école de Saint-Pierre-d’Entremont, bardée de bois, au pied des falaises.
 notFound:
-  title: '[Titre de la 404]'
-  text: '[Texte de la 404 : copie]'
+  title: Cette page n’existe pas
+  text: L’adresse est peut-être mal saisie, ou la page a changé de place. Les projets et l’agence sont à un clic.
   links:
     - { label: Voir les projets, href: /projets/ }
     - { label: Retour à l’accueil, href: / }
 seo:
   title: Atelier Laume, architectes à Chambéry
-  description: '[Description par défaut : onglet « Communs » de la copie]'
+  description: 'Atelier Laume, architectes à Chambéry : écoles, crèches et maisons en bois, dessinées avec les charpentiers qui les construisent.'

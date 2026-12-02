@@ -25,6 +25,7 @@ import {
   PUBLIC_DIR,
   PUBLIC_URL,
   STYLES_PATH,
+  UNDERSIZED_ORIGINALS,
   USAGES,
   type Format,
   type Manifest,
@@ -114,7 +115,11 @@ async function processJob({
   const image = sharp(original, { autoOrient: true });
   const meta = await image.metadata();
   const [width, height] = [meta.autoOrient.width, meta.autoOrient.height];
-  if ('minOriginalWidth' in config && width < config.minOriginalWidth) {
+  if (
+    'minOriginalWidth' in config &&
+    width < config.minOriginalWidth &&
+    !UNDERSIZED_ORIGINALS.includes(src)
+  ) {
     throw new Error(
       `${from} : ${src} fait ${width} px de large, il en faut ${config.minOriginalWidth} pour l'usage ${usage}`,
     );

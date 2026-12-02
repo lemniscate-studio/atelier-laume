@@ -1,55 +1,56 @@
-# Équipe : les noms entre crochets attendent la copie ; portraits provisoires (photo de groupe).
+# Équipe (copie « Agence », §2) : associés puis équipe, dans l'ordre de la copie.
+# Portraits 4:5 recadrés au ratio des maquettes ; point focal haut pour garder les visages.
 - id: claire-laume
-  name: 'Claire Laume'
-  role: 'fondatrice et architecte'
+  name: Claire Laume
+  role: fondatrice et architecte
   partner: true
   order: 1
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+  portrait: { src: team/claire-laume.jpg, focus: [0.5, 0.4] }
 - id: martin-oriol
-  name: 'Martin Oriol'
-  role: 'associé et architecte'
+  name: Martin Oriol
+  role: associé et architecte
   partner: true
   order: 2
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: sophie-brunet
-  name: 'Sophie Brunet'
-  role: 'assistante de direction'
+  portrait: { src: team/martin-oriol.jpg, focus: [0.5, 0.4] }
+- id: lea-marchand
+  name: Léa Marchand
+  role: cheffe de projet et architecte
   partner: false
   order: 3
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-4
-  name: '[Nom 4]'
-  role: '[rôle]'
+  portrait: { src: team/lea-marchand.jpg, focus: [0.5, 0.4] }
+- id: thomas-gerbaz
+  name: Thomas Gerbaz
+  role: chef de projet et architecte
   partner: false
   order: 4
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-5
-  name: '[Nom 5]'
-  role: '[rôle]'
+  portrait: { src: team/thomas-gerbaz.jpg, focus: [0.5, 0.4] }
+- id: ines-vachoux
+  name: Inès Vachoux
+  role: cheffe de projet et architecte
   partner: false
   order: 5
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-6
-  name: '[Nom 6]'
-  role: '[rôle]'
+  portrait: { src: team/ines-vachoux.jpg, focus: [0.5, 0.4] }
+- id: julien-perrier
+  name: Julien Perrier
+  role: architecte
   partner: false
   order: 6
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-7
-  name: '[Nom 7]'
-  role: '[rôle]'
+  portrait: { src: team/julien-perrier.jpg, focus: [0.5, 0.4] }
+- id: camille-rosset
+  name: Camille Rosset
+  role: architecte
   partner: false
   order: 7
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-8
-  name: '[Nom 8]'
-  role: '[rôle]'
+  portrait: { src: team/camille-rosset.jpg, focus: [0.5, 0.4] }
+- id: nadia-kessler
+  name: Nadia Kessler
+  role: dessinatrice-projeteuse
   partner: false
   order: 8
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
-- id: nom-9
-  name: '[Nom 9]'
-  role: '[rôle]'
+  portrait: { src: team/nadia-kessler.jpg, focus: [0.5, 0.4] }
+- id: sophie-brunet
+  name: Sophie Brunet
+  role: assistante de direction
   partner: false
   order: 9
-  portrait: { src: team/equipe.jpg, focus: [0.5, 0.5] }
+  portrait: { src: team/sophie-brunet.jpg, focus: [0.5, 0.4] }
