@@ -16,8 +16,8 @@ const headers = {
 };
 
 export default defineConfig({
-  // ponytail: sous-domaine provisoire, à remplacer quand T-P0-05 l'aura fixé (spec §2.2).
-  site: 'https://atelier-laume.example.org',
+  // Sous-domaine du studio (spec H1, §2.2) : CNAME vers la Pull Zone Bunny (ADR-002).
+  site: 'https://atelier-laume.lemniscate.studio',
   output: 'static',
   trailingSlash: 'always',
   build: {

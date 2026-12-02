@@ -59,7 +59,7 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 | # | Hypothèse | Impact si fausse | Qui confirme |
 |---|---|---|---|
 | H1 | Le prototype est servi sur un **sous-domaine du domaine du studio** (ex. `atelier-laume.<domaine-studio>`) ; `atelier-laume.fr` n'est ni acheté ni utilisé | domaine dédié : enregistrement DNS et `site` à changer, aucun autre impact | studio |
-| H2 | Seules **2 fiches** sont publiées (École de Saint-Pierre, Maison sur le coteau) ; les 13 autres projets n'ont qu'une carte, **non cliquable** | si plus de fiches : contenu et images à produire, aucun code à changer (`hasPage`) | studio |
+| H2 | **6 fiches** sont publiées, les six projets de l'accueil (`docs/fiches-projet/`) ; les 9 autres projets n'ont qu'une carte, **non cliquable** | si plus de fiches : contenu et images à produire, aucun code à changer (`hasPage`) | studio |
 | H3 | `/nous-rejoindre/` et les trois pages légales sont construites avec le **gabarit texte** à partir de la copie, sans maquette dédiée | sinon liens morts dans la navigation et le pied de page | studio |
 | H4 | Police **Cabinet Grotesk** (Indian Type Foundry), auto-hébergée ; licence permettant l'usage web **[vérifier la licence ITF]** ; version variable si disponible, sinon 2 graisses | licence inadaptée : changer de police avant P1 | studio |
 | H5 | Toutes les images de bâtiments et les portraits sont **générés par IA** et signalés comme tels (légende, pied de page, mentions légales) ; les plans et coupes sont des **dessins vectoriels simples** | images réelles : droits et crédits à gérer | studio |
@@ -70,7 +70,7 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 
 | Question | Pourquoi c'est important | Bloque |
 |---|---|---|
-| Sous-domaine exact et compte d'hébergement à utiliser | `site`, DNS, certificats, URL canoniques et OG | P1 (T-P1-04) |
+| ~~Sous-domaine exact et compte d'hébergement à utiliser~~ — **tranché** : `atelier-laume.lemniscate.studio`, Bunny.net (ADR-002) | `site`, DNS, certificats, URL canoniques et OG | — |
 | Phrase d'accompagnement de l'accueil : gardée ou supprimée (fil de commentaires de la copie) | contenu du singleton `home` | P2 |
 | Pied de page : propositions du 23 novembre appliquées ou non (réseaux, liens légaux, recrutement) | contenu du singleton `site` | P2 |
 | Statement de l'agence : version principale ou variante | contenu du singleton `agency` | P2 |
@@ -145,7 +145,7 @@ Toutes les routes sont **prérendues** (`output: 'static'`). Aucune route à la 
 | `/` | `home`, `projects` (sélection ordonnée), `site` | Home | image d'ouverture (École de Saint-Pierre) | `motion` | tuiles « Votre maison » → `/contact/#avant-de-nous-ecrire`, « Votre commune » → `/projets/equipements-publics/` |
 | `/projets/` | `projects` (tous, tri année desc.), `projectsPage` | ProjectList | première vignette | `motion` | filtre « Tous » courant |
 | `/projets/equipements-publics/`, `/projets/maisons/`, `/projets/rehabilitations/` | `projects` filtrés par `type` | ProjectList | première vignette | `motion` | ADR-006 ; garde de collision avec les slugs de projet (FE-006) |
-| `/projets/[slug]/` | `projects` où `hasPage: true` (2) | ProjectPage | image principale | `motion` | `getStaticPaths` ; fil d'Ariane |
+| `/projets/[slug]/` | `projects` où `hasPage: true` (6) | ProjectPage | image principale | `motion` | `getStaticPaths` ; fil d'Ariane |
 | `/agence/` | `agency`, `team`, `jobs` | Agency | statement (texte) | `motion` | portraits en grille |
 | `/nous-rejoindre/` | `joinUs`, `jobs` | TextPage | titre (texte) | — | H3 ; état « aucun poste » géré |
 | `/contact/` | `contact`, `site` | Contact | titre (texte) | `study-dialog` | ancre `#avant-de-nous-ecrire` ; ADR-005 |
@@ -199,27 +199,28 @@ Fichiers `src/content/projects/<slug>.md` (frontmatter YAML + corps Markdown pou
 | `homeOrder` | number | non | 1–6, unique | sélection de l'accueil (6 projets) |
 | `hasPage` | boolean | oui | — | génère la fiche et rend la carte cliquable (H2) |
 | `summary` | string | si `hasPage` | ≤ 100 car. | meta description de la fiche |
-| `cover` | `{src, focus?}` + `coverAlt` | oui | `src` = chemin dans `images/originals/` ; original ≥ 2400 px de large ; `focus` = point focal `[x, y]` entre 0 et 1 (défaut centre) ; alt 5–180 car. | usages `hero`, `card`, `tile`, `og` (§11.3) |
+| `cover` | `{src, focus?}` + `coverAlt` | oui | `src` = chemin dans `images/originals/` ; original ≥ 2400 px de large (exceptions listées dans `UNDERSIZED_ORIGINALS`, §11.3) ; `focus` = point focal `[x, y]` entre 0 et 1 (défaut centre) ; alt 5–180 car. | usages `hero`, `card`, `tile`, `og` (§11.3) |
 | `facts` | objet | si `hasPage` | voir 7.1.1 | fiche technique |
-| `wood` | objet | non | `summary` ≤ 120 ; `items` 3–8 entrées `{label, text}` | section « Le bois et la construction », rendue si présente (absente des maquettes) |
+| `wood` | objet | non | `summary` ≤ 120 ; `items` 3–8 entrées `{label, text}` | section « Le bois et la construction », rendue si présente (absente des maquettes, inutilisée par la copie) |
 | `gallery` | liste `{src, alt, caption, kind, focus?}` | si `hasPage` | 4–10 entrées ; `kind` ∈ `render` (original traité par le script, usage `gallery`) \| `drawing` (SVG de `src/assets/drawings/`, hors script) ; `caption` ≤ 100 | galerie verticale |
 | `storyImage` | `{src, alt, focus?}` | non | alt 5–180 car. | image à côté de la fiche technique et du récit (maquette), usage `feature` |
 | `seo` | `{title?, description?}` | non | ≤ 60 / ≤ 155 | surcharge des valeurs par défaut (§11b) |
-| corps Markdown | — | si `hasPage` | 2–3 paragraphes, aucun titre | section « Le projet » |
+| corps Markdown | — | si `hasPage` | un seul texte d'au plus 5 paragraphes, aucun titre | texte à côté de la fiche technique |
 
 #### 7.1.1 `facts`
 
 | Champ | Type | Règle |
 |---|---|---|
 | `client` | string \| absent | **interdit si `type: house`** (maison privée : maître d'ouvrage non nommé) ; « la commune » pour le public |
-| `programme` | string | ≤ 90 car. |
+| `programme` | string | ≤ 120 car. |
 | `surface` | number | m² de surface de plancher |
 | `delivery` | string (`YYYY-MM`) | affiché « septembre 2021 » |
-| `mission` | string \| absent | ≤ 80 car. (absente de la maquette de fiche) |
+| `mission` | string \| absent | ≤ 80 car. ; non affichée |
+| `structure` | string \| absent | ≤ 160 car. ; système constructif et essences, libellé « Structure » |
 | `cost` | number \| absent | € HT ; **interdit si `type: house`** |
 | `award` | string \| absent | ex. « Prix régional de la construction bois, 2022 » |
 
-Règle d'affichage : un champ absent n'est pas rendu (ni libellé, ni tiret). Le crédit « Visuel généré par IA » s'affiche sous chaque image de type `render`, jamais sous un `drawing`.
+Règle d'affichage : ordre de la copie (localisation, programme, surface, livraison, structure, maître d'ouvrage, coût, distinction) ; un champ absent n'est pas rendu (ni libellé, ni tiret). `surface` reste un nombre : pour Maison et atelier, 240 (150 m² de maison et 90 m² d'atelier), sans fiche affichée. Le crédit « Visuel généré par IA » s'affiche sous chaque image de type `render`, jamais sous un `drawing`.
 
 ### 7.2 Collection `team`
 
@@ -391,8 +392,10 @@ Images traitées par le script Sharp du build (§11.3, ADR-007) : métadonnées 
 
 | Secret | Où | Utilisé par | Rotation |
 |---|---|---|---|
-| clé d'écriture du stockage | environnement GitHub `production` | job `deploy` | annuelle |
-| clé API de purge du CDN | environnement GitHub `production` | job `deploy` | annuelle |
+| `BUNNY_STORAGE_PASSWORD` : clé d'écriture de la zone de stockage | environnement GitHub `production` | job `deploy` | annuelle |
+| `BUNNY_API_KEY` : clé API du compte (purge de la Pull Zone) | environnement GitHub `production` | job `deploy` | annuelle |
+
+Variables (non secrètes) de l'environnement `production` : `BUNNY_STORAGE_ZONE`, `BUNNY_STORAGE_HOST`, `BUNNY_PULL_ZONE_ID`. Mise en place : `docs/runbooks/mise-en-place.md`.
 
 Aucun autre secret. `.env.example` vide de valeurs.
 
@@ -484,7 +487,7 @@ Sans CMS, rien ne produit de variantes à l'upload : un script Node qui utilise 
 
 **Entrées**
 
-- Originaux dans `images/originals/` (hors de `src/` et de `public/`) : `projects/<slug>/`, `team/`, `site/` (image Open Graph par défaut). JPEG, PNG ou WebP, ≤ 4000 px de large. Git LFS si le dossier dépasse 150 Mo.
+- Originaux dans `images/originals/` (hors de `src/` et de `public/`) : `projects/<slug>/`, `team/`, `home/`, `agency/` ; l'image Open Graph par défaut est la couverture de l'École de Saint-Pierre. JPEG (qualité 95, sans sous-échantillonnage), PNG ou WebP, ≤ 4000 px de large. Git LFS si le dossier dépasse 150 Mo.
 - Le contenu référence chaque original par son chemin relatif, avec un **point focal** facultatif `focus: [x, y]` (0 à 1, défaut `[0.5, 0.5]`) qui décide du cadrage pour chaque ratio.
 
 **Usages** (`scripts/images/config.ts`, source unique : le script et le composant de rendu le lisent tous les deux)
@@ -495,7 +498,7 @@ Sans CMS, rien ne produit de variantes à l'upload : un script Node qui utilise 
 | `tall` | variante portrait des images plein cadre (`hero`, cartes, approche, recrutement), servie par `<source media="(orientation: portrait)">` | 1:2 | 360, 540, 720, 1080 | AVIF q42, WebP q72 | `100vw` | variante 720 AVIF ≤ 100 Ko |
 | `card` | cartes du collage (accueil, liste) | ratio de l'original, cadré en CSS selon l'emplacement | 360, 540, 720, 1080, 1440 | AVIF q50, WebP q75 | `(min-width: 48em) 60vw, 100vw` | variante 540 AVIF ≤ 45 Ko |
 | `tile` | tuiles « Votre maison » / « Votre commune » | 1:1 | 480, 720, 960, 1440 | AVIF q50, WebP q75 | `(min-width: 48em) 50vw, 100vw` | variante 720 AVIF ≤ 80 Ko |
-| `feature` | approche, recrutement, image du récit de fiche | ratio de l'original | 480, 720, 1080, 1600, 2000 | AVIF q55, WebP q78 | `(min-width: 48em) 75vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
+| `feature` | approche, recrutement, image du récit de fiche | ratio de l'original | 480, 720, 1080, 1600, 2000 | AVIF q52, WebP q78 | `(min-width: 48em) 75vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
 | `gallery` | galerie de fiche | ratio de l'original (aucun recadrage) | 480, 720, 1080, 1600, 2000 | AVIF q55, WebP q78 | `(min-width: 48em) 80vw, 100vw` | variante 1080 AVIF ≤ 150 Ko |
 | `portrait` | équipe | 551:510 (maquette) | 360, 540, 720, 1080 | AVIF q55, WebP q78 | `(min-width: 48em) 50vw, 100vw` | variante 540 AVIF ≤ 50 Ko |
 | `og` | Open Graph | 1200 × 630 | 1200 | JPEG q80 progressif | — | ≤ 300 Ko |
@@ -513,7 +516,7 @@ Calés sur les maquettes (T-P0-01). Le collage et les images plein cadre changen
    La couleur dominante est servie par une feuille générée, `src/generated/images.css` (une règle `[data-image]` par entrée) : un attribut `style` en ligne violerait la CSP `style-src 'self'` (§9.2).
 7. Supprimer de `public/img/` les fichiers qui ne figurent plus dans le manifeste.
 
-**Échecs bloquants** : original introuvable, original trop petit pour `hero` (< 2400 px) ou `og`, point focal hors de [0, 1], image d'un contenu sans entrée dans le manifeste, variante au-delà de son budget de poids (dernière colonne du tableau).
+**Échecs bloquants** : original introuvable, original trop petit pour `hero` (< 2400 px, sauf originaux listés dans `UNDERSIZED_ORIGINALS` de `scripts/images/config.ts` : image principale de la Salle polyvalente des Bauges, 1792 px) ou `og`, point focal hors de [0, 1], image d'un contenu sans entrée dans le manifeste, variante au-delà de son budget de poids (dernière colonne du tableau).
 
 **Cache** : empreinte SHA-256 de l'original + configuration de l'usage, stockée dans `node_modules/.cache/images/` ; seules les images nouvelles ou modifiées sont retraitées. En CI, ce dossier est conservé entre les exécutions (cache GitHub Actions) pour tenir la durée de §13.3.
 
@@ -638,7 +641,7 @@ atelier-laume/
 │   ├── generated/                # images.json produit par le script (ignoré par Git)
 │   ├── styles/                   # global.css (ordre des couches), reset, tokens.css, global, compositions, utilities, exceptions
 │   └── lib/                      # seo.ts, jsonld.ts, format.ts, projects.ts (tri, filtres, précédent/suivant)
-├── images/originals/            # originaux : projects/<slug>/, team/, site/ (Git LFS si > 150 Mo)
+├── images/originals/            # originaux : projects/<slug>/, team/, home/, agency/ (Git LFS si > 150 Mo)
 ├── scripts/images/               # build-images.ts (Sharp), config.ts (usages), crop.ts (point focal)
 ├── public/                       # favicons, robots.txt ; img/ produit par le script (ignoré par Git)
 ├── tests/                        # e2e/, a11y/, unit/
