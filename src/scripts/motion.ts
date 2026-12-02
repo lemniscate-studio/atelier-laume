@@ -51,13 +51,21 @@ const cardsInView = () => {
     },
     { threshold: [0, 0.99] },
   );
-  for (const el of document.querySelectorAll('.project-card')) io.observe(el);
+  const cards = document.querySelectorAll('.project-card');
+  // Carte déjà entière à l'écran : marquée avant `.js-motion`, sans attendre l'observateur
+  // (sinon sa légende se range puis revient au démarrage).
+  for (const el of cards) {
+    const r = el.getBoundingClientRect();
+    if (r.top >= 0 && r.bottom <= innerHeight) active = el;
+  }
+  active?.classList.add('is-in-view');
+  for (const el of cards) io.observe(el);
 };
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
   const start = async () => {
-    reveals();
     cardsInView();
+    reveals();
     const { default: Lenis } = await import('lenis');
     // Réglages prudents : lissage court. Ancres laissées au navigateur (`anchors` de Lenis
     // n'annule pas le saut natif) : saut et focus natifs, Lenis se recale sur l'événement scroll.
