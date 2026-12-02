@@ -19,7 +19,8 @@ concurrency:
 jobs:
   ci:
     runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    # Large : un cache d'images froid (originaux modifiés) coûte ≈ 15 min d'encodage AVIF.
+    timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -32,14 +33,22 @@ jobs:
 
       - run: npm ci
 
+      # Restauration puis sauvegarde explicites : le cache est gardé même si une gate échoue après.
       - name: Cache des images (ADR-007)
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        id: images-cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: node_modules/.cache/images
           key: images-${{ hashFiles('images/originals/**', 'scripts/images/**') }}
           restore-keys: images-
 
       - run: npm run images
+
+      - if: steps.images-cache.outputs.cache-hit != 'true'
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: node_modules/.cache/images
+          key: images-${{ hashFiles('images/originals/**', 'scripts/images/**') }}
       - run: npm run check
       - run: npm test
       - run: npm run build
