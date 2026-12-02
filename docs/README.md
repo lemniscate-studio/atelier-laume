@@ -2,7 +2,7 @@
 
 Version 0.1 · 29 novembre 2026 · statut : brouillon
 
-Prototype statique du site de l'Atelier Laume, client fictif d'une étude de cas : Astro 7 sans framework JS, contenu en collections typées qui reproduisent un modèle Payload, images recadrées et optimisées par un script Sharp au build, hébergé sur un CDN européen, public mais non indexé. Cibles : WCAG 2.2 AA, Lighthouse mobile 100 sur chaque gabarit, ≤ 12 Ko de JavaScript par page, fonctionnement complet sans JavaScript.
+Prototype statique du site de l'Atelier Laume, client fictif d'une étude de cas : Astro 7 sans framework JS, contenu en collections typées qui reproduisent un modèle Payload, images recadrées et optimisées par un script Sharp au build, hébergé sur un CDN européen, public mais non indexé. Cibles : WCAG 2.2 AA, Lighthouse mobile 100 sur chaque gabarit (Performance ≥ 98 sur les gabarits à image), ≤ 12 Ko de JavaScript par page, fonctionnement complet sans JavaScript.
 
 ## Contenu
 

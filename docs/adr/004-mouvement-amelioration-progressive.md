@@ -4,7 +4,7 @@ Statut : proposé · 29 novembre 2026
 
 ## Contexte
 
-La direction artistique retenue (style monographie, image dominante) prévoit un défilement doux et des animations discrètes, qui ne détournent pas l'attention. Les cibles restent Lighthouse 100, TBT ≤ 50 ms et WCAG 2.2 AA.
+La direction artistique retenue (style monographie, image dominante) prévoit un défilement doux et des animations discrètes, qui ne détournent pas l'attention. Les cibles restent Lighthouse 100 (Performance ≥ 98 sur les gabarits à image, spec §11.1), TBT ≤ 50 ms et WCAG 2.2 AA.
 
 ## Décision
 
