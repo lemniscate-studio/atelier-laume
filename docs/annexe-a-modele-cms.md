@@ -41,8 +41,8 @@ erDiagram
 | `hasPage` | checkbox « Publier une fiche » | — | si coché, les champs de fiche deviennent requis |
 | `summary` | textarea | si fiche | ≤ 100 car. ; « reprise dans la description pour les moteurs » |
 | `cover` | upload → `media` | oui | ≥ 2400 px de large ; « sans texte incrusté » |
-| `facts` | group | si fiche | `client` (masqué et vidé si `type = house`), `programme`, `surface` (m²), `delivery` (date, mois), `mission` (facultatif), `cost` (masqué si `type = house`), `award` |
-| `story` | richText (paragraphes, gras, italique, liens) | si fiche | 2–3 paragraphes ; pas de titre |
+| `facts` | group | si fiche | `client` (masqué et vidé si `type = house`), `programme` (≤ 120), `surface` (m²), `delivery` (date, mois), `mission` (facultatif, non affiché), `structure` (≤ 160, facultatif), `cost` (masqué si `type = house`), `award` |
+| `story` | richText (paragraphes, gras, italique, liens) | si fiche | au plus 5 paragraphes ; pas de titre |
 | `wood` | group : `summary` (≤ 120) + array `items` (`label`, `text`) | — | 3–8 lignes ; section rendue si remplie |
 | `storyImage` | upload → `media` | — | image à côté de la fiche technique |
 | `gallery` | array : `image` (upload), `caption` (≤ 100), `kind` (select `render` · `drawing`) | si fiche | 4–10 entrées ; crédit IA ajouté automatiquement aux `render` |

@@ -1,5 +1,5 @@
 ---
-// | `/projets/[slug]/` | `projects` où `hasPage: true` (2) | ProjectPage | image principale | `motion` | `getStaticPaths` ; fil d'Ariane |
+// | `/projets/[slug]/` | `projects` où `hasPage: true` (6) | ProjectPage | image principale | `motion` | `getStaticPaths` ; fil d'Ariane |
 import type { GetStaticPaths } from 'astro';
 import { getCollection, render } from 'astro:content';
 import BaseLayout from '@/layouts/BaseLayout.astro';
@@ -7,6 +7,8 @@ import FactSheet from '@/components/blocks/FactSheet.astro';
 import Gallery from '@/components/blocks/Gallery.astro';
 import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
 import { getPage } from '@/lib/content';
+import manifest from '@/generated/images.json';
+import type { Manifest } from '../../../scripts/images/config.ts';
 
 export const getStaticPaths = (async () =>
   (await getCollection('projects', (p) => p.data.hasPage)).map((project) => ({
@@ -19,6 +21,27 @@ const { data } = project;
 const { Content } = await render(project);
 const labels = await getPage('projectsPage');
 const site = await getPage('site');
+const ogImage = (manifest as Manifest)[data.cover.src]?.og?.fallback;
+const url = (path: string) => new URL(path, Astro.site).href;
+const projects = site.nav.find((item) => item.href === '/projets/');
+const jsonLd = [
+  {
+    '@type': 'CreativeWork',
+    name: data.title,
+    description: data.summary,
+    image: ogImage && url(ogImage),
+    dateCreated: String(data.year),
+    creator: { '@id': `${url('/')}#organization` },
+  },
+  {
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { name: site.name, item: url('/') },
+      ...(projects ? [{ name: projects.label, item: url(projects.href) }] : []),
+      { name: data.title, item: url(Astro.url.pathname) },
+    ].map((crumb, i) => ({ '@type': 'ListItem', position: i + 1, ...crumb })),
+  },
+];
 ---
 
 <BaseLayout
@@ -26,6 +49,7 @@ const site = await getPage('site');
   description={data.seo?.description ?? data.summary}
   ogImage={data.cover.src}
   ogImageAlt={data.coverAlt}
+  jsonLd={jsonLd}
 >
   <article class="project">
     <header class="project__hero" data-theme="image">
@@ -150,7 +174,8 @@ const site = await getPage('site');
     }
 
     @container project (inline-size > 48rem) {
-      .project__story {
+      /* Sans image secondaire (Salle polyvalente des Bauges), le texte garde une seule colonne. */
+      .project__story:has(.project__story-image) {
         grid-template-columns: 1fr 1fr;
       }
 

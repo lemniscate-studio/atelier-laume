@@ -1,6 +1,6 @@
 # ADR-002 — Hébergement sur un CDN statique européen
 
-Statut : proposé · 29 novembre 2026
+Statut : accepté · 2 décembre 2026 (proposé le 29 novembre)
 
 ## Contexte
 
@@ -19,10 +19,11 @@ Le site est entièrement statique. Le brief de l'agence demande un hébergement 
 
 ## Décision
 
-Stockage statique + CDN d'un fournisseur européen. Option recommandée : **Bunny.net** (Storage + Pull Zone, société slovène), qui coche les critères pour ≈ 1 € par mois. Alternative équivalente : **Scaleway** (Object Storage en site web + Edge Services, France). Le choix final se fait en P0 (T-P0-05) après vérification des critères **[vérifier fonctionnalités et tarifs à date]**.
+Stockage statique + CDN d'un fournisseur européen. Option recommandée : **Bunny.net** (Storage + Pull Zone, société slovène), qui coche les critères pour ≈ 1 € par mois. Alternative équivalente : **Scaleway** (Object Storage en site web + Edge Services, France). **Retenu le 2 décembre 2026 : Bunny.net**, sur le sous-domaine `atelier-laume.lemniscate.studio`. Déploiement par `scripts/deploy.ts` (API Storage, upload différentiel, purge de la Pull Zone), job `deploy` de `.github/workflows/ci.yml`.
 
 ## Conséquences
 
+- Limite connue : la purge passe par la clé API du compte Bunny, qui n'est pas limitée à une zone ; elle vit dans l'environnement `production` seulement, avec rotation annuelle.
 - Les règles d'en-têtes et de cache se configurent dans l'interface du CDN, documentées dans `docs/runbooks/mise-en-place.md` et contrôlées par les smoke tests du déploiement.
 - Le domaine et ses boîtes mail (dans la simulation : OVH) ne sont pas touchés : seul un CNAME pointe vers le CDN.
 

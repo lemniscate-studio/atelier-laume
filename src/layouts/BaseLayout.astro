@@ -1,7 +1,8 @@
 ---
 /**
  * Coque de toutes les pages : head, SEO, Open Graph, `noindex` (ADR-003), lien d'évitement, landmarks.
- * JSON-LD en T-P3-01.
+ * JSON-LD (spec §11b) : WebSite et Organization partout, sans adresse ni téléphone ; les pages
+ * ajoutent leurs nœuds par `jsonLd`.
  */
 import '@/styles/global.css';
 import fontUrl from '@/assets/fonts/CabinetGrotesk-Variable.woff2?url';
@@ -20,6 +21,8 @@ interface Props {
   ogImageAlt?: string | undefined;
   /** défilement doux (motion.ts) ; coupé sur les pages texte et la 404 (spec §8.4) */
   motion?: boolean | undefined;
+  /** nœuds JSON-LD propres à la page, ajoutés au graphe commun */
+  jsonLd?: Record<string, unknown>[] | undefined;
 }
 
 const site = await getPage('site');
@@ -29,10 +32,28 @@ const {
   ogImage = site.ogImage.src,
   ogImageAlt = site.ogImageAlt,
   motion = true,
+  jsonLd = [],
 } = Astro.props;
 const og = (manifest as Manifest)[ogImage]?.og;
 if (!og) throw new Error(`Image Open Graph absente du manifeste : ${ogImage}`);
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const home = new URL('/', Astro.site).href;
+const graph = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    { '@type': 'WebSite', '@id': `${home}#site`, url: home, name: site.name, inLanguage: 'fr-FR' },
+    {
+      '@type': 'Organization',
+      '@id': `${home}#organization`,
+      name: site.name,
+      url: home,
+      logo: new URL('/apple-touch-icon.png', Astro.site).href,
+    },
+    ...jsonLd,
+  ],
+};
+// `<` échappé : aucune chaîne du contenu ne peut fermer la balise script.
+const ldJson = JSON.stringify(graph).replaceAll('<', '\\u003c');
 ---
 
 <!doctype html>
@@ -54,8 +75,12 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
     <meta property="og:image:width" content={String(og.width)} />
     <meta property="og:image:height" content={String(og.height)} />
     <meta property="og:image:alt" content={ogImageAlt} />
+    <meta name="twitter:card" content="summary_large_image" />
     <link rel="preload" href={fontUrl} as="font" type="font/woff2" crossorigin />
+    <link rel="icon" href="/favicon.ico" sizes="32x32" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <script is:inline type="application/ld+json" set:html={ldJson} />
   </head>
   <body>
     <a class="skip-link" href="#contenu">

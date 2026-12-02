@@ -18,7 +18,8 @@
     "test:e2e": "playwright test",
     "lhci": "lhci autorun",
     "links": "lychee --offline --include-fragments --root-dir \"$PWD/dist\" \"dist/**/*.html\"",
-    "size": "node scripts/size.mjs"
+    "size": "node scripts/size.mjs",
+    "deploy": "tsx scripts/deploy.ts"
   },
   "dependencies": {
     "astro": "7.4.13",

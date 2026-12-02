@@ -10,9 +10,11 @@ Prototype statique du site de l'Atelier Laume, client fictif d'une étude de cas
 |---|---|
 | [`spec.md`](spec.md) | spécification complète : périmètre, hypothèses, matrice des routes, modèle de contenu, front-end, sécurité, accessibilité, performance, SEO, exploitation, tests, structure du dépôt, risques |
 | [`adr/`](adr/) | sept décisions d'architecture |
+| [`runbooks/mise-en-place.md`](runbooks/mise-en-place.md) | hébergement Bunny.net, DNS, en-têtes, cache, variables et secrets GitHub |
 | [`roadmap.md`](roadmap.md) | 39 tâches ordonnées, chemin critique, jalons M1 à M6 |
 | [`checklists.md`](checklists.md) | exigences vérifiables par phase, Go/No-Go |
 | [`annexe-a-modele-cms.md`](annexe-a-modele-cms.md) | modèle de contenu cible sous Payload (non déployé), pour l'étude de cas |
+| [`fiches-projet/`](fiches-projet/) | copie des 15 fiches projet : fiche technique, texte, images retenues, frontmatter prêt à saisir, écarts avec la spec |
 
 ## Décisions
 
@@ -28,7 +30,7 @@ Prototype statique du site de l'Atelier Laume, client fictif d'une étude de cas
 
 ## À trancher avant de commencer
 
-1. Sous-domaine et compte d'hébergement (spec §2.2, T-P0-05).
+1. ~~Sous-domaine et compte d'hébergement~~ : `atelier-laume.lemniscate.studio` sur Bunny.net (ADR-002, [runbook](runbooks/mise-en-place.md)).
 2. Licence de Cabinet Grotesk pour l'auto-hébergement (T-P0-03).
 3. Trois points de copie encore ouverts : phrase d'accompagnement de l'accueil, propositions pour le pied de page, version du statement de l'agence.
 
