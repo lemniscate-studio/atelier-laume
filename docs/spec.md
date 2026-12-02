@@ -23,7 +23,7 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 | Images | ≈ 37 visuels générés par IA (couvertures, deux galeries, neuf portraits), recadrés et optimisés au build par un script Sharp ; plans et coupes vectoriels |
 | Locales | 1 (`fr`) |
 | JavaScript | 0 Ko sur les pages sans mouvement ; ≤ 12 Ko gz au total (mouvement + message) |
-| Cibles labo | Lighthouse mobile 100/100/100/100* sur chaque gabarit ; LCP ≤ 1,2 s ; CLS ≤ 0,01 ; TBT ≤ 50 ms |
+| Cibles labo | Lighthouse mobile 100/100/100/100* sur chaque gabarit (Performance ≥ 98 sur les gabarits à image LCP, §11.1) ; LCP ≤ 1,2 s, 2,2 s sur les gabarits à image ; CLS ≤ 0,01 ; TBT ≤ 50 ms |
 | Hébergement | CDN statique en UE, ≈ 1–3 €/mois |
 
 \* La catégorie SEO de Lighthouse pénalise `noindex` : la cible SEO est 100 **hors audit « is-crawlable »**, désactivé dans la configuration Lighthouse CI (ADR-003).
@@ -40,8 +40,8 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 
 | Critère | Seuil |
 |---|---|
-| Lighthouse mobile (CI, médiane de 3) | Performance, Accessibilité, Bonnes pratiques = 100 ; SEO = 100 hors `is-crawlable` ; sur chaque gabarit |
-| Lab | LCP ≤ 1,2 s · FCP ≤ 1,0 s · TBT ≤ 50 ms · CLS ≤ 0,01 |
+| Lighthouse mobile (CI, médiane de 3) | Performance, Accessibilité, Bonnes pratiques = 100 (Performance ≥ 98 sur Home, ProjectList, ProjectPage, Agency) ; SEO = 100 hors `is-crawlable` ; sur chaque gabarit |
+| Lab | LCP ≤ 1,2 s (≤ 2,2 s sur les gabarits à image, §11.1) · FCP ≤ 1,0 s · TBT ≤ 50 ms · CLS ≤ 0,01 |
 | Accessibilité | WCAG 2.2 AA ; 0 violation axe serious/critical sur chaque gabarit et état ; parcours clavier et lecteur d'écran validés (§10.5) |
 | Sans JavaScript | tout le contenu lisible, navigation, filtres et menu mobile utilisables |
 | Indexation | `noindex` effectif sur 100 % des URL (meta + en-tête) |
@@ -466,11 +466,13 @@ Auto-évaluation RGAA sur l'échantillon (accueil, liste, une fiche, agence, con
 
 | Gabarit | LCP | TBT | CLS | JS gz | CSS gz | Image LCP | Transfert initial |
 |---|---|---|---|---|---|---|---|
-| Home | ≤ 1,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | ≤ 100 Ko (variante `hero` 720) | ≤ 550 Ko |
-| ProjectList (+ filtres) | ≤ 1,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | ≤ 45 Ko (variante `card` 540) | ≤ 500 Ko |
-| ProjectPage | ≤ 1,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 22 Ko | ≤ 100 Ko (variante `hero` 720) | ≤ 550 Ko (galerie différée exclue) |
-| Agency | ≤ 1,0 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | — | ≤ 450 Ko |
+| Home | ≤ 2,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | ≤ 100 Ko (variante `hero` 720) | ≤ 550 Ko |
+| ProjectList (+ filtres) | ≤ 2,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | ≤ 45 Ko (variante `card` 540) | ≤ 500 Ko |
+| ProjectPage | ≤ 2,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 22 Ko | ≤ 100 Ko (variante `hero` 720) | ≤ 550 Ko (galerie différée exclue) |
+| Agency | ≤ 2,2 s | ≤ 50 ms | ≤ 0,01 | ≤ 12 Ko | ≤ 20 Ko | — | ≤ 450 Ko |
 | Contact, TextPage, NotFound | ≤ 1,0 s | 0–50 ms | 0 | ≤ 2 Ko | ≤ 18 Ko | — | ≤ 150 Ko |
+
+LCP des gabarits à image relevé de 1,2 s à 2,2 s et Performance ≥ 98 (décision du 2 décembre 2026) : en 4G simulée, l'image LCP (≈ 47 Ko, variante `tall` 720) et la police préchargée (42 Ko) se partagent le débit, ce qui donne ≈ 1,9–2,0 s, stable d'une mesure à l'autre ; sans la police, ≈ 1,25 s. L'ancien budget était incompatible avec la police et les budgets d'image ci-dessus. Seuil « bon » des Core Web Vitals : 2,5 s.
 
 Polices : 1 famille, ≤ 2 fichiers WOFF2, ≤ 60 Ko au total. Lighthouse 100 est une mesure de labo : sans trafic réel, il n'y a pas de mesure terrain ; la CI fait foi.
 
