@@ -16,7 +16,7 @@ Lemniscate n’est pas soumis à l’obligation légale d’accessibilité numé
 
 ## État de conformité
 
-Totalement conforme.
+Partiellement conforme.
 
 ## Contenus non accessibles
 
