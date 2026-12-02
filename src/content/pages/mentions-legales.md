@@ -1,30 +1,40 @@
 ---
 title: Mentions légales
-warning: 'L’Atelier Laume est un client fictif, imaginé par Lemniscate pour une étude de cas. Les mentions ci-dessous désignent l’éditeur et l’hébergeur réels de ce prototype.'
+warning: 'Ce site est une étude de cas réalisée par Lemniscate. L’Atelier Laume, son équipe, ses projets et ses coordonnées sont fictifs. Les communes citées existent ; les bâtiments présentés n’ont pas été construits.'
 updated: 2026-12-02
 seo:
   title: Mentions légales · Atelier Laume
-  description: 'Éditeur et hébergeur du prototype de site de l’Atelier Laume, client fictif d’une étude de cas de Lemniscate.'
+  description: 'Éditeur, hébergeur et crédits du site de l’Atelier Laume, agence fictive d’une étude de cas réalisée par Lemniscate.'
 ---
 
 ## Éditeur
 
-Ce site est un prototype publié par Lemniscate, studio web, pour une étude de cas.
+Chérif Touré, entrepreneur individuel (EI), sous le nom commercial Lemniscate
 
-[À compléter : forme juridique, adresse, numéro SIREN ou SIRET de Lemniscate.]
+SIRET : 130 754 781 00016
 
-Directeur de la publication : [à compléter : nom].
+Adresse : 33, rue Pierre Oliveau, 85000 La Roche-sur-Yon
 
-Contact : par le site du studio, www.lemniscate.studio.
+Téléphone : +33 6 41 34 36 95
 
-## Hébergeur
+E-mail : cherif@lemniscate.studio
 
-BUNNYWAY, informacijske storitve d.o.o. (Bunny.net), Dunajska cesta 165, 1000 Ljubljana, Slovénie.
+## Directeur de la publication
 
-## Contenus
+Chérif Touré
 
-L’Atelier Laume, son équipe, ses projets et ses coordonnées sont fictifs. Toute ressemblance avec une agence existante serait fortuite. Les photographies de bâtiments et les portraits sont générés par intelligence artificielle ; les personnes représentées n’existent pas.
+## Hébergement
+
+BUNNYWAY, informacijske storitve d.o.o. (bunny.net), Dunajska cesta 165, 1000 Ljubljana, Slovénie. Pages servies depuis Francfort (Allemagne) et Londres (Royaume-Uni).
+
+## Conception et réalisation
+
+Lemniscate, studio de design et de développement web — lemniscate.studio
+
+## Crédits
+
+Visuels générés par intelligence artificielle ; les personnes, les bâtiments et les intérieurs représentés n’existent pas. Typographie : Cabinet Grotesk, Indian Type Foundry, sous licence ITF Free Font License (FFL).
 
 ## Propriété intellectuelle
 
-Les textes, les images et le code de ce site appartiennent à Lemniscate. Le caractère Cabinet Grotesk est diffusé par Indian Type Foundry.
+Les textes, la mise en page et le code de ce site appartiennent à Lemniscate. Toute reproduction demande une autorisation écrite. Toute ressemblance de l’Atelier Laume ou de son équipe avec une agence ou des personnes existantes serait fortuite.

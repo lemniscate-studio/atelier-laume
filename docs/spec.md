@@ -90,8 +90,8 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 ### 3.2 RGPD
 
 - Le prototype ne recueille **aucune donnée personnelle** : pas de formulaire, pas de cookie, pas de stockage local, pas de mesure d'audience, aucun lien `mailto:` ou `tel:` actif.
-- Seul traitement : les **journaux techniques du CDN** (IP, user-agent, URL), en UE, durée selon l'hébergeur (≤ 30 jours visé). Responsable : le studio, éditeur du prototype.
-- La page `/confidentialite/` publie le texte **fictif** de l'agence (copie) avec l'avertissement « aucune donnée n'est collectée » en tête. Les mentions légales nomment l'hébergeur réel du prototype.
+- Seul traitement : les **journaux techniques du CDN** (IP anonymisée, navigateur, URL, pays), servis depuis Francfort et Londres (décision d'adéquation pour le Royaume-Uni), conservés 3 jours. Responsable : le studio, éditeur du prototype.
+- Les trois pages légales décrivent l'éditeur **réel**, Lemniscate, et non l'agence fictive (copie : [`Pages légales.md`](Pages%20légales.md)) ; seules les mentions légales portent un avertissement en tête.
 - Pas de bannière de consentement : rien ne la justifie (aucun traceur).
 
 ---
@@ -252,13 +252,13 @@ Fichiers `src/content/pages/<id>.yml` (et `.md` pour les pages légales), charg�
 | `agency` | H1 sur image, intertitre de l'équipe, modèle du texte alternatif des portraits, phrase et lien « Nous rejoindre » |
 | `joinUs` | H1, paragraphe, intertitres, état vide, candidature spontanée |
 | `contact` | H1, phrase, coordonnées (référence à `site`), « Pour un premier message », « Avant de nous écrire » (deux listes + renvoi), bloc collectivités, message du prototype (ADR-005) |
-| `legal` | 3 fichiers Markdown : `mentions-legales.md`, `confidentialite.md`, `accessibilite.md` (frontmatter : titre, avertissement, date de mise à jour) |
+| `legal` | 3 fichiers Markdown : `mentions-legales.md`, `confidentialite.md`, `accessibilite.md` (frontmatter : titre, avertissement facultatif, date de mise à jour) |
 
 Chaque singleton porte un groupe `seo` `{title, description}` (valeurs de l'onglet « Communs » de la copie).
 
 ### 7.5 Texte riche
 
-Markdown restreint : paragraphes, `h2`/`h3` (pages légales seulement), gras, italique, liens, listes. Un lint de contenu (Vitest) refuse : `h1` dans un corps, saut de niveau de titre, lien au texte générique (« cliquez ici », « en savoir plus »), lien `mailto:`/`tel:` (ADR-005).
+Markdown restreint : paragraphes, `h2`/`h3` (pages légales seulement), gras, italique, liens, listes. GFM est désactivé (`markdown.gfm: false`) : une adresse e-mail reste du texte. Un lint de contenu (Vitest) refuse : `h1` dans un corps, saut de niveau de titre, lien au texte générique (« cliquez ici », « en savoir plus »), lien `mailto:`/`tel:` (ADR-005).
 
 ### 7.6 Sans objet
 

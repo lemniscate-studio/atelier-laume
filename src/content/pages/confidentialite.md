@@ -1,22 +1,33 @@
 ---
-title: Politique de confidentialité
-warning: 'L’Atelier Laume est un client fictif. Ce prototype ne collecte aucune donnée personnelle : aucun formulaire, aucun cookie, aucune mesure d’audience.'
+title: Confidentialité
 updated: 2026-12-02
 seo:
-  title: Politique de confidentialité · Atelier Laume
-  description: 'Ce prototype ne collecte aucune donnée personnelle : ni formulaire, ni cookie, ni mesure d’audience, ni service tiers.'
+  title: Confidentialité · Atelier Laume
+  description: 'Ni cookie, ni formulaire, ni mesure d’audience : le seul traitement de données est celui des journaux de l’hébergeur, conservés 3 jours.'
 ---
 
-## Ce que ce site collecte
+Ce site ne dépose aucun cookie et ne contient aucun formulaire. Les coordonnées de l’Atelier Laume sont fictives : aucun message ne peut lui être envoyé. Il n’y a pas de mesure d’audience. Le seul traitement est celui de l’hébergeur, décrit ci-dessous.
 
-Rien. Le site n’a ni formulaire, ni compte, ni cookie, ni outil de mesure d’audience. Les polices et les images sont servies depuis le même domaine : aucun service tiers n’est appelé pendant la visite.
+## Responsable du traitement
 
-Les coordonnées affichées sont fictives et ne sont pas des liens : un clic ouvre un message qui l’explique.
+Chérif Touré, EI (Lemniscate) — cherif@lemniscate.studio
 
-## Journaux techniques
+## Journaux de l’hébergeur
 
-Pour acheminer les pages et protéger le service, l’hébergeur, Bunny.net (Slovénie, Union européenne), traite l’adresse IP des visiteurs dans ses journaux techniques. Lemniscate n’exploite pas ces journaux.
+- **Ce qui est traité** : adresse IP anonymisée (sa dernière partie est effacée), date et heure, page demandée, navigateur, pays.
+- **Pourquoi** : afficher les pages et protéger le site contre les abus.
+- **Base légale** : intérêt légitime (article 6.1.f du RGPD).
+- **Prestataire** : bunny.net (BunnyWay, Slovénie), serveurs de Francfort et de Londres.
+- **Conservation** : 3 jours, puis suppression automatique.
+
+## Royaume-Uni
+
+Les serveurs de Londres sont hors de l’Union européenne. Le Royaume-Uni bénéficie d’une décision d’adéquation de la Commission européenne, qui permet d’y traiter ces données avec le même niveau de protection.
 
 ## Vos droits
 
-Aucune donnée n’étant collectée, il n’y a rien à consulter, rectifier ou effacer. Pour toute question, écrivez à Lemniscate par son site, www.lemniscate.studio. Vous pouvez aussi saisir la CNIL.
+Vous pouvez accéder à vos données, les faire rectifier ou effacer, vous opposer à leur traitement ou en limiter l’usage. Écrivez à cherif@lemniscate.studio ; vous recevez une réponse sous un mois.
+
+## Réclamation
+
+Si la réponse ne vous satisfait pas, vous pouvez saisir la CNIL (cnil.fr).

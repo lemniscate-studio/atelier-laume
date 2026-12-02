@@ -28,6 +28,8 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   devToolbar: { enabled: false },
   server: { headers },
+  // Sans GFM, une adresse e-mail du contenu reste du texte : jamais de lien `mailto:` (ADR-005).
+  markdown: { gfm: false },
   // Une seule feuille pour tout le site (≈ 8 Ko gz) : une requête bloquante, mise en cache entre les pages.
   vite: { build: { cssCodeSplit: false } },
 });
