@@ -14,6 +14,7 @@ Prototype statique du site de l'Atelier Laume, client fictif d'une étude de cas
 | [`roadmap.md`](roadmap.md) | 39 tâches ordonnées, chemin critique, jalons M1 à M6 |
 | [`checklists.md`](checklists.md) | exigences vérifiables par phase, Go/No-Go |
 | [`annexe-a-modele-cms.md`](annexe-a-modele-cms.md) | modèle de contenu cible sous Payload (non déployé), pour l'étude de cas |
+| [`Pages légales.md`](Pages%20légales.md) | copie des mentions légales, de la confidentialité et de la déclaration d'accessibilité (éditeur réel : Lemniscate) |
 | [`fiches-projet/`](fiches-projet/) | copie des 15 fiches projet : fiche technique, texte, images retenues, frontmatter prêt à saisir, écarts avec la spec |
 
 ## Décisions

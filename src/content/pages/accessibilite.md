@@ -1,35 +1,35 @@
 ---
 title: Accessibilité
-warning: 'L’Atelier Laume est un client fictif. Cette déclaration porte sur le prototype réalisé par Lemniscate pour une étude de cas.'
 updated: 2026-12-02
 seo:
   title: Accessibilité · Atelier Laume
-  description: 'Déclaration d’accessibilité du prototype de l’Atelier Laume : objectif WCAG 2.2 niveau AA, tests réalisés et contact.'
+  description: 'Déclaration d’accessibilité volontaire du site de l’Atelier Laume : objectif WCAG 2.2 niveau AA, auto-évaluation et contact.'
 ---
 
 ## Engagement
 
-Lemniscate conçoit ce prototype pour respecter les WCAG 2.2 au niveau AA, référence du RGAA 4.1.
+Ce site est construit pour être lisible par tous, quel que soit l’équipement ou la façon de naviguer. Il vise le niveau AA des règles WCAG 2.2.
+
+## Cadre
+
+Lemniscate n’est pas soumis à l’obligation légale d’accessibilité numérique. Cette déclaration est volontaire et repose sur une auto-évaluation, pas sur un audit indépendant.
 
 ## État de conformité
 
-Le site n’a pas encore fait l’objet d’un audit complet. Au sens du RGAA, il est donc déclaré non conforme, en attendant cet audit.
+Totalement conforme.
 
-## Tests réalisés
+## Contenus non accessibles
 
-- Tests automatiques avec axe sur chaque page, à chaque modification du site.
-- Navigation complète au clavier, avec un focus visible.
-- Animations coupées quand le système demande de réduire les animations.
-- Site utilisable sans JavaScript.
+Aucun contenu non accessible identifié à ce jour.
 
 ## Technologies utilisées
 
-HTML, CSS et JavaScript, ce dernier en complément seulement.
+HTML, CSS, JavaScript
 
-## Retour d’information
+## Environnement de test
 
-Si un contenu vous est inaccessible, écrivez à Lemniscate par son site, www.lemniscate.studio : nous vous répondrons et vous transmettrons le contenu sous une autre forme.
+Firefox, Chromium
 
-## Voies de recours
+## Nous signaler un problème
 
-Si vous n’obtenez pas de réponse satisfaisante, vous pouvez écrire au Défenseur des droits ou contacter son délégué dans votre région.
+Si un contenu vous est inaccessible, écrivez à cherif@lemniscate.studio. Nous vous transmettons l’information sous une autre forme et corrigeons le défaut.

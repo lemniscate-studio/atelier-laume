@@ -305,7 +305,7 @@ export const pageSchema = z.discriminatedUnion('page', [
 export const legalSchema = z
   .object({
     title: text(60),
-    warning: text(300),
+    warning: text(300).optional(),
     updated: z.coerce.date(),
     seo: seoRequired,
   })
