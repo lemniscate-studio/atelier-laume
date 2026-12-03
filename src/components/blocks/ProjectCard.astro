@@ -120,8 +120,9 @@ const href = projectHref(project);
     }
 
     /* Écrans sans survol : légende visible d'office (sans JS, « réduire les animations »).
-       Avec motion.ts, elle ne monte que quand la carte est entièrement à l'écran (.is-in-view)
-       et se range quand la carte en est sortie. */
+       Sinon (motion.ts), rangée dès le premier rendu : elle ne monte que quand la carte est
+       entièrement à l'écran (.is-in-view), y compris la première au chargement, et se range
+       quand la carte en est sortie. */
     @media (hover: none) {
       .project-card__image {
         clip-path: inset(var(--pad) var(--pad) 0);
@@ -130,12 +131,14 @@ const href = projectHref(project);
       .project-card__caption {
         translate: none;
       }
+    }
 
-      :global(.js-motion) .project-card:not(.is-in-view, :focus-within) .project-card__image {
+    @media (hover: none) and (scripting: enabled) and (prefers-reduced-motion: no-preference) {
+      .project-card:not(.is-in-view, :focus-within) .project-card__image {
         clip-path: inset(0);
       }
 
-      :global(.js-motion) .project-card:not(.is-in-view, :focus-within) .project-card__caption {
+      .project-card:not(.is-in-view, :focus-within) .project-card__caption {
         translate: 0 100%;
       }
     }

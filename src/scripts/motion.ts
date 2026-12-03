@@ -31,35 +31,30 @@ const reveals = () => {
 };
 
 // Écrans sans survol : état « survol » sur une seule carte de projet à la fois, la dernière
-// entrée entièrement à l'écran ; retiré quand elle en est complètement sortie.
+// entrée entièrement à l'écran parmi celles qui le sont encore ; aucune si aucune ne l'est.
 const cardsInView = () => {
   if (!matchMedia('(hover: none)').matches) return;
+  const full: Element[] = []; // cartes entièrement à l'écran, dans l'ordre d'entrée
   let active: Element | undefined;
   const io = new IntersectionObserver(
     (entries) => {
       for (const e of entries) {
+        const i = full.indexOf(e.target);
+        if (i !== -1) full.splice(i, 1);
         // 0,99 et non 1 : les positions fractionnaires donnent parfois 0,999.
-        if (e.intersectionRatio >= 0.99 && e.target !== active) {
-          active?.classList.remove('is-in-view');
-          active = e.target;
-          active.classList.add('is-in-view');
-        } else if (!e.isIntersecting && e.target === active) {
-          active.classList.remove('is-in-view');
-          active = undefined;
-        }
+        if (e.intersectionRatio >= 0.99) full.push(e.target);
       }
+      const next = full.at(-1);
+      if (next === active) return;
+      active?.classList.remove('is-in-view');
+      next?.classList.add('is-in-view');
+      active = next;
     },
     { threshold: [0, 0.99] },
   );
-  const cards = document.querySelectorAll('.project-card');
-  // Carte déjà entière à l'écran : marquée avant `.js-motion`, sans attendre l'observateur
-  // (sinon sa légende se range puis revient au démarrage).
-  for (const el of cards) {
-    const r = el.getBoundingClientRect();
-    if (r.top >= 0 && r.bottom <= innerHeight) active = el;
-  }
-  active?.classList.add('is-in-view');
-  for (const el of cards) io.observe(el);
+  // Légendes rangées en CSS dès le premier rendu : la première carte ne monte sa légende
+  // qu'une fois entière à l'écran, par l'observateur comme les autres.
+  for (const el of document.querySelectorAll('.project-card')) io.observe(el);
 };
 
 if (!matchMedia('(prefers-reduced-motion: reduce)').matches) {
