@@ -48,6 +48,11 @@ const typeLabels = {
       font-size: var(--step-6);
     }
 
+    /* Dernière vignette de la sélection : même largeur (5 colonnes), départ en colonne 4. */
+    .home :global(.collage__list > li:last-child) {
+      --col: 4 / 9;
+    }
+
     .home :global(.arrow-link) {
       margin-block-start: var(--space-l);
     }
