@@ -1,6 +1,6 @@
 ---
 /**
- * Galerie de fiche : `figure` + `figcaption` par image, crédit IA sous chaque rendu (FE-005).
+ * Galerie de fiche : `figure` + `figcaption` par image (FE-005).
  * Rythme des maquettes : deux demi-largeurs, une pleine largeur, puis centrée / large en alternance.
  */
 import ResponsiveImage from '@/components/ui/ResponsiveImage.astro';
@@ -12,9 +12,8 @@ type Item =
 interface Props {
   items: Item[];
   label: string;
-  aiCredit: string;
 }
-const { items, label, aiCredit } = Astro.props;
+const { items, label } = Astro.props;
 const drawings = import.meta.glob<string>('/src/assets/drawings/*.svg', {
   query: '?raw',
   import: 'default',
@@ -39,7 +38,6 @@ const drawings = import.meta.glob<string>('/src/assets/drawings/*.svg', {
           )}
           <figcaption>
             {item.caption}
-            {item.kind === 'render' && <span class="gallery__credit"> · {aiCredit}</span>}
           </figcaption>
         </figure>
       </li>

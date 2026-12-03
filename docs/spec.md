@@ -62,7 +62,7 @@ Un site statique Astro 7, sans JavaScript de framework, qui sert de prototype co
 | H2 | **6 fiches** sont publiées, les six projets de l'accueil (`docs/fiches-projet/`) ; les 9 autres projets n'ont qu'une carte, **non cliquable** | si plus de fiches : contenu et images à produire, aucun code à changer (`hasPage`) | studio |
 | H3 | `/nous-rejoindre/` et les trois pages légales sont construites avec le **gabarit texte** à partir de la copie, sans maquette dédiée | sinon liens morts dans la navigation et le pied de page | studio |
 | H4 | Police **Cabinet Grotesk** (Indian Type Foundry), auto-hébergée ; licence permettant l'usage web **[vérifier la licence ITF]** ; version variable si disponible, sinon 2 graisses | licence inadaptée : changer de police avant P1 | studio |
-| H5 | Toutes les images de bâtiments et les portraits sont **générés par IA** et signalés comme tels (légende, pied de page, mentions légales) ; les plans et coupes sont des **dessins vectoriels simples** | images réelles : droits et crédits à gérer | studio |
+| H5 | Toutes les images de bâtiments et les portraits sont **générés par IA** et signalés comme tels (pied de page, mentions légales) ; les plans et coupes sont des **dessins vectoriels simples** | images réelles : droits et crédits à gérer | studio |
 | H6 | Aucun outil de mesure d'audience ni aucun tiers (polices, cartes, vidéos, réseaux) | un tiers ajouté exige une entrée CSP, une ligne d'inventaire (§9.6) et une revue RGPD | studio |
 | H7 | Le mouvement (défilement doux, apparitions, transitions de page) suit la direction artistique du studio, dans les budgets de §11 | animations plus lourdes : ADR-004 à réviser, budget JS à justifier | studio |
 
@@ -220,7 +220,7 @@ Fichiers `src/content/projects/<slug>.md` (frontmatter YAML + corps Markdown pou
 | `cost` | number \| absent | € HT ; **interdit si `type: house`** |
 | `award` | string \| absent | ex. « Prix régional de la construction bois, 2022 » |
 
-Règle d'affichage : ordre de la copie (localisation, programme, surface, livraison, structure, maître d'ouvrage, coût, distinction) ; un champ absent n'est pas rendu (ni libellé, ni tiret). `surface` reste un nombre : pour Maison et atelier, 240 (150 m² de maison et 90 m² d'atelier), sans fiche affichée. Le crédit « Visuel généré par IA » s'affiche sous chaque image de type `render`, jamais sous un `drawing`.
+Règle d'affichage : ordre de la copie (localisation, programme, surface, livraison, structure, maître d'ouvrage, coût, distinction) ; un champ absent n'est pas rendu (ni libellé, ni tiret). `surface` reste un nombre : pour Maison et atelier, 240 (150 m² de maison et 90 m² d'atelier), sans fiche affichée.
 
 ### 7.2 Collection `team`
 

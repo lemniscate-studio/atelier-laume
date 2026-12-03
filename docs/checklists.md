@@ -35,7 +35,7 @@ Une ligne par exigence vérifiable. **Blocker** : la gate ou la revue de phase r
 
 - [ ] **FE-003** · Les 15 routes de la matrice §5 existent, prérendues, chacune avec son commentaire de matrice ; aucun JS sur Contact (hors message), TextPage et 404 — *vérif.* : test de build listant `dist/` + taille JS par page · P3 · Blocker · CI
 - [ ] **FE-004** · Aucun texte éditorial en dur dans les composants : tout vient des collections — *vérif.* : règle de lint (chaînes françaises interdites dans `.astro` hors liste blanche) · P3 · Blocker · CI
-- [ ] **FE-005** · Carte cliquable seulement si `hasPage` ; fiche technique sans champ absent ; crédit « Visuel généré par IA » sous chaque `render`, jamais sous un `drawing` ; précédent/suivant parmi les projets avec fiche — *vérif.* : tests Playwright · P3 · Blocker · CI
+- [ ] **FE-005** · Carte cliquable seulement si `hasPage` ; fiche technique sans champ absent ; précédent/suivant parmi les projets avec fiche — *vérif.* : tests Playwright · P3 · Blocker · CI
 - [ ] **A11Y-003** · axe : 0 violation serious/critical sur chaque gabarit et état (menu ouvert, message ouvert, filtre actif, reduced-motion) — *vérif.* : Playwright + axe · P3 · Blocker · CI
 - [ ] **A11Y-004** · Parcours clavier complet par composant : menu mobile (Échap, retour du focus), tuiles, filtres, galerie, navigation entre fiches, lien d'évitement ; focus jamais masqué par l'en-tête — *vérif.* : test manuel consigné + Playwright · P3 · Blocker · studio
 - [ ] **A11Y-005** · Zoom 200 % et reflow 320 px sans perte ni défilement horizontal sur chaque gabarit, titres d'affirmation compris ; espacement du texte (1.4.12) — *vérif.* : test manuel consigné · P3 · Blocker · studio

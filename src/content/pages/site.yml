@@ -35,7 +35,7 @@ studyNotice: Site d’étude réalisé par Lemniscate. L’Atelier Laume est un 
 copyright: © Atelier Laume 2027
 studyDialog:
   title: Projet fictif
-  text: 'Ces coordonnées ne mènent nulle part : l’Atelier Laume est un client fictif, imaginé par Lemniscate pour une étude de cas. Les projets n’ont jamais été construits et les images sont générées par IA. Le site, lui, est réel : c’est le travail que le studio livre à ses clients.'
+  text: 'Ces coordonnées ne mènent nulle part : l’Atelier Laume est un client fictif, imaginé par Lemniscate pour une étude de cas. Les projets n’ont jamais été construits. Le site, lui, est réel : c’est le travail que le studio livre à ses clients.'
   cta:
     label: Découvrir Lemniscate
     href: https://www.lemniscate.studio/?utm_source=atelier-laume

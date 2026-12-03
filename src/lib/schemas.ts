@@ -235,7 +235,6 @@ export const projectsPageSchema = z
         award: text(30),
       })
       .strict(),
-    aiCredit: text(40),
     galleryLabel: text(40),
     seo: seoRequired,
   })

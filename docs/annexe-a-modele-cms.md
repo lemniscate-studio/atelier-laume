@@ -60,7 +60,7 @@ Hooks : génération du slug ; nettoyage de `client` et `cost` si `type = house`
 
 ## A.5 Collection `media`
 
-Upload d'images (JPEG, PNG, WebP, AVIF ; SVG refusé), `alt` obligatoire (5–180 car., « décrivez ce que montre l'image ») sauf si `decorative` est coché, `credit` prérempli « Visuel généré par IA » ; métadonnées supprimées à l'upload ; variantes générées à l'upload.
+Upload d'images (JPEG, PNG, WebP, AVIF ; SVG refusé), `alt` obligatoire (5–180 car., « décrivez ce que montre l'image ») sauf si `decorative` est coché ; métadonnées supprimées à l'upload ; variantes générées à l'upload.
 
 ## A.6 Globals
 
