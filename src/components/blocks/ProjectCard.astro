@@ -79,6 +79,10 @@ const href = projectHref(project);
       line-height: var(--leading-tight);
       translate: 0 100%;
       transition: translate var(--duration-slow) var(--ease-out);
+
+      /* Calque composité : la montée de la légende (dont celle de la première carte au
+         démarrage, sur mobile) n'est pas comptée comme décalage de mise en page (CLS). */
+      will-change: translate;
     }
 
     .project-card__title {
