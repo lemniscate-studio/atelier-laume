@@ -47,7 +47,6 @@ notFound:
   title: Cette page n’existe pas
   text: L’adresse est peut-être mal saisie, ou la page a changé de place. Les projets et l’agence sont à un clic.
   links:
-    - { label: Voir les projets, href: /projets/ }
     - { label: Retour à l’accueil, href: / }
 seo:
   title: Atelier Laume, architectes à Chambéry
